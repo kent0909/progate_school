@@ -61,6 +61,10 @@ p('| 列 | 工場（世界の平均） | 湾岸（世界の平均） | 湾岸で
 for (const g of ['KO2', 'KO2T']) for (const sp of spans) for (const so of seeds) { const k = `P_${g}_${sp}_so${so}`, s4 = S4[k]; if (!s4) { p(`| ${k} | （出力なし） |`); continue; }
   const avg = (a) => (a.reduce((x, y) => x + y, 0) / a.length).toFixed(1); const non = s4.kWorld.map((v, i) => v - s4.wWorld[i]);
   p(`| ${k} | ${avg(s4.kWorld)} | ${avg(s4.wWorld)} | ${avg(non)} | ${non.filter((v) => v > 0).length}/${non.length} | ${S[k].kojo.kTop} |`); }
+p('\n## 2.5 東雲2丁目の順位と、湾岸ごとの上位30%に入った世界の数（KO2・KO2T の40列。論証 R-F16 の「暗記」を段の比ごとに）\n');
+p('| 組 | 段の比 | seed | 東雲2丁目の順位（平均の利益、全候補地のうち） | 働き手のいちばん多い湾岸を選ぶ規則 | 湾岸ごとの上位30%に入った世界の数（12のうち） |'); p('|---|---|---|---|---|---|');
+for (const g of ['KO2', 'KO2T']) for (const sp of spans) for (const so of seeds) { const k = `P_${g}_${sp}_so${so}`, s4 = S4[k]; if (!s4) { p(`| ${g} | ${sp} | ${so} | （出力なし） |`); continue; }
+  p(`| ${g} | ${sp} | ${so} | ${s4.shinRank}/${s4.nSites} | ${s4.topW} ${s4.hitTopW}% | ${Object.entries(s4.perW).map(([t, n]) => t.replace('丁目', '') + ' ' + n).join('・')} |`); }
 // 3. オーナーへの報告の材料
 p('\n## 3. オーナーへの報告の材料（決定8。数だけ。分かったこと・分かっていないことの分けは設計の案 0v4.8）\n');
 p('| 組 | 段の比 | 工場の上位30%（seed 6・18・30・42・54） | 最小〜最大 | ⑪k ○ の seed | 湾岸の上位/数（seed ごと） | H1w（W0）○ の seed | H3w ○ の seed | hitW（seed ごと） | 働き手のいちばん多い湾岸の当たり（seed ごと） | ⑫a のほかで壊れた検査（seed ごと） |'); p('|---|---|---|---|---|---|---|---|---|---|---|');
