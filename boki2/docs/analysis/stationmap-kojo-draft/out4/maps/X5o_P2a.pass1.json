@@ -1,0 +1,88 @@
+{
+ "rule": "X5o",
+ "replace": "P2a",
+ "removed": [
+  {
+   "st": "s119",
+   "stName": "新木場",
+   "town": "新木場4丁目",
+   "no": "調査 13108-009-002"
+  },
+  {
+   "st": "s262",
+   "stName": "葛西臨海公園",
+   "town": "臨海町3丁目",
+   "no": "公示 13123-009-004"
+  },
+  {
+   "st": "s374",
+   "stName": "台場",
+   "town": "港南5丁目",
+   "no": "調査 13103-009-001"
+  },
+  {
+   "st": "s438",
+   "stName": "整備場",
+   "town": "東糀谷6丁目",
+   "no": "公示 13111-009-001"
+  },
+  {
+   "st": "s449",
+   "stName": "栄町",
+   "town": "堀船2丁目",
+   "no": "調査 13117-009-001"
+  }
+ ],
+ "replaced": [
+  {
+   "st": "s438",
+   "stName": "整備場",
+   "from": "東糀谷6丁目",
+   "to": "東糀谷2丁目",
+   "toType": "shoten",
+   "toNo": "公示 13111-005-003",
+   "radius": "SITE_M2",
+   "d": 1127
+  },
+  {
+   "st": "s449",
+   "stName": "栄町",
+   "from": "堀船2丁目",
+   "to": "上中里1丁目",
+   "toType": "jutaku",
+   "toNo": "公示 13117-000-012",
+   "radius": "SITE_M",
+   "d": 935
+  }
+ ],
+ "moved": [],
+ "dropped": [
+  {
+   "st": "s119",
+   "town": "新木場4丁目"
+  },
+  {
+   "st": "s262",
+   "town": "臨海町3丁目"
+  },
+  {
+   "st": "s374",
+   "town": "港南5丁目"
+  }
+ ],
+ "p1_pre_excluded": [],
+ "counts": {
+  "sites": 978,
+  "types": {
+   "shogyo": 210,
+   "hanka": 36,
+   "office": 106,
+   "jutaku": 331,
+   "shoten": 275,
+   "kojo": 20
+  },
+  "quiet": 98,
+  "short_total": 17,
+  "stations_zero": 12
+ }
+}
