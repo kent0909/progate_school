@@ -51,3 +51,5 @@ for r in rows:
 P('\n## 4. 違う所の全部（id・町・属性・割り当てた駅・今の walk・元の最寄り駅・元の歩き）\n')
 for r in rows:
   if r[3] in ('diff_in', 'diff_out', 'nofound'): P(f"- {r[0]['id']} {r[0]['town']}（{r[0]['type']}）{ST[r[0]['st']]['name']} {r[0]['walk']}m → 元 {r[1]} {r[2]}m（{r[3]}）")
+# 規則の表（rules4.js）が読む：候補地ごとの元の記録の最寄り駅と歩き、10.1 の歩き（walkO）
+json.dump({r[0]['id']: {'near': r[1], 'walkRec': r[2], 'cls': r[3], 'walkO': (r[2] if r[3] in ('same', 'diff_in') else r[0]['walk'])} for r in rows}, open(os.path.join(HERE, 'site-rec.json'), 'w', encoding='utf8'), ensure_ascii=False)
