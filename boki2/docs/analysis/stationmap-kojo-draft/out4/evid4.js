@@ -13,7 +13,7 @@ let e = L.findIndex((l, i) => i > h && /^## /.test(l)); if (e < 0) e = L.length;
 const rows = L.slice(h, e).filter((l) => /^\| (J|R)-[FQ]\d+/.test(l));
 console.log(`行の数：${rows.length}`);
 let bad = 0; const ids = [];
-for (const r of rows) { const c = r.split('|').map((x) => x.trim()); const id = c[1]; ids.push(id.replace(/（.*$/, ''));
+for (const r of rows) { const c = r.split(/(?<!\\)\|/).map((x) => x.trim().replace(/\\\|/g, '|')); const id = c[1]; ids.push(id.replace(/（.*$/, ''));
   for (const m of c[3].matchAll(/(judge|reasoning):(\d+)「([^」]+)」/g)) { const line = AL[m[1]][+m[2] - 1] || ''; const q = m[3].replace(/…/g, ''); const parts = q.split(/\s*…\s*/); if (!m[3].split('…').every((p) => line.includes(p.trim()))) { bad++; console.log(`✗ ${id}：${m[1]}:${m[2]} に「${m[3]}」がない`); } }
   if (!/(judge|reasoning):\d+「/.test(c[3])) { bad++; console.log(`✗ ${id}：原文の語句（ファイル:行「語句」）がない`); }
   for (const m of c[4].matchAll(/(out[34]\/[\w.\-]+|out\/[\w.\-]+|PLAN(?:-after)?\.md):「([^」]+)」/g)) { const f = m[1].startsWith('PLAN') ? path.join(__dirname, '..', m[1]) : m[1].startsWith('out/') ? path.join(__dirname, '../../stationmap-kojo-v03-reasoning', m[1]) : path.join(__dirname, '..', m[1]); const t = fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : ''; if (!t.includes(m[2])) { bad++; console.log(`✗ ${id}：${m[1]} に「${m[2]}」がない`); } }
