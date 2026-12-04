@@ -227,7 +227,7 @@
 | R-Q7 | 採る | 同 254行「引数を消したかを確かめる項がない」 | `grep -c -- "--replace" out4/stations-build-x4.py` → 4（試しの写しには引数がある） | 2.2・受け入れ9・5章8 |
 | J-F3 | 採る | `STATIONMAP-KOJO-v03-judge.md` 23行「案α で湾岸の type を変えると、KO の K1・K2・K3・K5 が湾岸に効くかどうかを Codex が決めることになる」 | `kojodata3.js` 25行（`kojo = T.sites.filter(type==='kojo')`）を開いた | 0章 D3（案β）・2.7 |
 | J-F4 | 採る | 同 24行「外す点に day が null の点（新木場4・有明3 の工場）があるので、引き算は新しい null の数にならない（A_P2a：3−4＝−1」 | `out4/nullday4.md`：「out3/A_P2a \| 3 \| 2 \| 1 \| s334-1 東海2丁目（kojo） \| -1」 | 受け入れ5 |
-| J-F6 | 採る | `STATIONMAP-KOJO-v03-judge.md` 26行「メッシュの値のない工場の点（東海2丁目）を住工混在に数えている（`mapcount.js` 9行」 | `out4/r1z4.md` の L_P2a・Uo_P2a の行の前に出た「count.txt §6 にない kojo の候補地 s334-1 東海2丁目」 | 4章の表の下の注 |
+| J-F6 | 採る | `STATIONMAP-KOJO-v03-judge.md` 26行「メッシュの値のない工場の点（東海2丁目）を住工混在に数えている（`mapcount.js` 9行」 | `out4/maps4.md` の Uo_P2a：「湾岸（R1）に残る：東雲2丁目｜メッシュの値がない工場：東海2丁目」と、表の Uo_P2a の住工混在 15（工場17−湾岸1−事務所街1） | 4章の表の下の注 |
 | J-F8 | 採る | 同 28行「1.1 の見出し「設計の案 版0.3 の 2章」（規則は 0v3.2）、2.7 の「設計の案 版0.3 の 3.3 の湾岸の検査」」 | （上の R-Q2 と同じ grep） | 1.1 の見出し・2.7 |
 | J-F12（一部） | 採る（この依頼書の分） | `STATIONMAP-KOJO-v03-judge.md` 32行「依頼書の資料の内訳の「板橋区高島平六丁目地内」は計画書の**変更前**の位置」 | 読了ノート `tokyo-seihokubu-ryutsu-keikakusho.md` の anchors「板橋区高島平六丁目及び高島平七丁目各地内」 | 資料の内訳の西北部の語句 |
 
