@@ -31,9 +31,9 @@ for tag, arr in (('無作為', pick), ('X5o', x5o)):
         if k == 'same': ok = m is None; line = '（4章に無い＝同じ）' if m is None else m.group(0)
         else: ok = bool(m) and m.group(3) == near and m.group(4) == str(w2) and m.group(5) == k and m.group(2) == str(s['walk']); line = m.group(0)[2:] if m else '見つからない'
         print(f"| {tag} | {s['id']} | {s['town']} | {s['type']} | {s['l01']} | {st[s['st']]} | {s['walk']} | {near} | {w} | {k} | {line} | {'○' if ok else '×'} |")
-# 足し：違う所（319）から無作為に10（random.Random(1204)）と東雲2丁目
+# 足し：違う所（319）から無作為に20（random.Random(1204)。k=10 のときの10個はこの20の頭の10と同じ）と東雲2丁目
 diff = [s for s in T['sites'] if cls(s)[0] in ('diff_in', 'diff_out')]; print('\n違う所', len(diff))
-for s in random.Random(1204).sample(diff, 10) + [s for s in T['sites'] if s['id'] == 's142-2']:
+for s in random.Random(1204).sample(diff, 20) + [s for s in T['sites'] if s['id'] == 's142-2']:
     k, src, near, w = cls(s); w2 = {0: 30, 1: 80}.get(w, w) if src == 'L02' else w
     m = re.search(r'^- %s %s（[a-z]+）(\S+) (\d+)m → 元 (\S+) (\S+)m（(\w+)）$' % (re.escape(s['id']), re.escape(s['town'])), md, re.M)
     ok = bool(m) and m.group(3) == near and m.group(4) == str(w2) and m.group(5) == k and m.group(2) == str(s['walk'])
