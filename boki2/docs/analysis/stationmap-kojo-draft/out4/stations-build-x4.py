@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # 版0.4 の試しの写し（直しの担当、12/4。PLAN.md 10.1・10.3）。元は ../stations-build-x.py（書き換えない）。足したのは規則 X5o（元の記録の最寄り駅がこの地図にあれば元の記録の歩き）と Uo（U の X5 を X5o に）だけ。ROOT の場所を1段上に。
-# 版0.3 の試しの写し（戦略構想 Opus 5.5、11/25）。元は boki2/tools/stations-build.py（書き換えない）。PLAN.md 10章。
+# 版0.3 の試しの写し（戦略構想、11/25）。元は boki2/tools/stations-build.py（書き換えない）。PLAN.md 10章。
 # 足したもの：--exclude 規則（工場の候補地のうち「店が出せない」所）・--replace 入れ替えの手順（P1 全部作り直し／P2a 同じ駅で入れ替え・なければ減らす／P2b 同じ駅で入れ替え・なければ近くの別の駅／P3 減らすだけ）・
 #   --ffall（候補地の day・food を読む JSON。新しい点の値を足したもの）・--xreport（入れ替えの記録の JSON）。--exclude を省けば元と同じ出力（バイト一致を run3.sh で確かめる）。
 # 出店の地図（東京23区）のデータを作る。出力：boki2/js/data/tokyo23.js（SIMDATA.tokyo23）

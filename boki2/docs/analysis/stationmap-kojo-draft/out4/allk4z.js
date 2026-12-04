@@ -1,13 +1,13 @@
 // 版0.4 の足し（PLAN-after.md 10.B の X2）：allk4.js の写しに、PREFFIX で地図全体の較正の P_ref を上書きする1行（58行の次）だけを足した。
 // 版0.4 の試し（直しの担当、12/4）。元は allk3.js（書き換えない）。変えたのは PLAN.md 10.3 の3つだけ：require の場所、over.kojo.cut で R1 の線を動かす1か所（論証の検査役の allk3r.js と同じ）、最後の SUMMARY4 の行（合否の線を持たない報告）。
-// 版0.3 の試し（戦略構想 Opus 5.5、11/25）。元は allk2.js（書き換えない）。変えたのは：require を libk3.js・kojodata3.js に（TOKYO23 で地図を差し替えられる）、メッシュのない kojo の候補地を型に入れない2行、湾岸の種類の報告（⑪w・H1w・H2w・H3w・暗記の当たり・SUMMARY3 の行）。線は PLAN.md 9章（この台本と out3/ より前に書いた）。省いた地図では allk2.js と同じ数（SUMMARY の行が同じ）。
-// 工場の仕組みの回し直し（戦略構想 Opus 5.5、11/17）。論証の検査役の ../stationmap-kojo-reasoning/allk-r.js を、require の場所だけ変えて写したもの（PLAN.md 7.2）。
-// 論証の検査役（Opus 5.5、11/17）が ../stationmap-kojo-draft/allk.js を写して足した台本。元の台本は書き換えない。
+// 版0.3 の試し（戦略構想、11/25）。元は allk2.js（書き換えない）。変えたのは：require を libk3.js・kojodata3.js に（TOKYO23 で地図を差し替えられる）、メッシュのない kojo の候補地を型に入れない2行、湾岸の種類の報告（⑪w・H1w・H2w・H3w・暗記の当たり・SUMMARY3 の行）。線は PLAN.md 9章（この台本と out3/ より前に書いた）。省いた地図では allk2.js と同じ数（SUMMARY の行が同じ）。
+// 工場の仕組みの回し直し（戦略構想、11/17）。論証の検査役の ../stationmap-kojo-reasoning/allk-r.js を、require の場所だけ変えて写したもの（PLAN.md 7.2）。
+// 論証の検査役（11/17）が ../stationmap-kojo-draft/allk.js を写して足した台本。元の台本は書き換えない。
 // 足したのは環境変数2つだけ（省けば元と同じ数）：
 //   DAYNULL1=1 … day が null の工場の候補地（新木場4・有明3）の day を、属性の中央値でなく 1（住む人なし）で埋める
 //   KTFLAT=1  … K1 の働き手の項 P_w の段の倍率 T を、その候補地の段でなく R1 の7か所の T の平均に置く（働き手の数は駅の大きさに依らない、という読み）
 //   P2ALL=1   … 全候補地・全くじでパート2人の通しの利益も回し、「パート1人と2人の良いほう」で並べた上位30%に入る工場の数を出す（⑧の p2 とは別の欄）
-// 工場の仕組みの試し（戦略構想 Opus 5.5、11/17）。元は ../stationmap-v072-draft/all72.js（書き換えない）。正本ではない。計画と線は PLAN.md（この台本より前に書いた）。
+// 工場の仕組みの試し（戦略構想、11/17）。元は ../stationmap-v072-draft/all72.js（書き換えない）。正本ではない。計画と線は PLAN.md（この台本より前に書いた）。
 // 足したもの：over.kojo（PLAN.md 2章の K1〜K7 の切り替え。省けば all72.js と同じ数）、⑤の中央値、工場の検査 ⑪k・H1・H2・H3（PLAN.md 3.1）、型ごとの報告、壊れの比べに使う判定の組 passB（PLAN.md 3.2）。
 // over.kojo の形：{ set:'R1'|'R4'|'R3'|'R2', K1:{mC,c}, void:{e}, big:s, night:n, ret:[retain,churn] }
 // 数字の論証の本体：版0.6 の 4章の置き値を、いまの world.js の式で全981候補地に当て、6章の検査①〜⑨（⑩と効きの向きは dir6.js）を出す。
@@ -16,9 +16,9 @@
 // ライバルのくじ（軒数・型・昼だけ）・家賃のばらつき・開店のあとの参入。'{"noise":true}' で週の揺れも入れる。くじは候補地ごとに K 回。
 // 使い方：node all6.js [K] [置き値の上書きの JSON]   例：node all6.js 6 '{"b":0.4}'
 // 環境変数：SAVE＝くじごとの結果を JSON で書くパス。PARTS2=0 で検査⑧を省く。SEEDOFF＝くじの seed をずらす（K を増やした確かめ用）。
-// 版0.7.1 の試しの写し（戦略構想・管理 Opus 5.5、11/10）。元は ../stationmap-v06-reasoning/all6r.js。足したもの：lib71.js の切り替え（decay の効き・demandSignal）と、
+// 版0.7.1 の試しの写し（戦略構想・管理、11/10）。元は ../stationmap-v06-reasoning/all6r.js。足したもの：lib71.js の切り替え（decay の効き・demandSignal）と、
 // 検査 ⑪（属性ごと）・⑫（段ごと・需要の逆転）・⑬（上位50で開店の前に1軒以上）・⑭（赤字のくじ）、⑥ に「属性Xだけ」の6本。線は PLAN.md 2章（回す前に書いた）。
-// 版0.7.2 の試し（Opus 5.5、11/10）。元は ../stationmap-v071-draft/all71.js。足したもの：calMode 'map'（地図全体の較正）、⑤の2つの量、直しの案 ⑪'・⑫a'・⑬'・⑥'（後づけ。PLAN.md 2章）、段×開店の前の軒数の利益の中央値。
+// 版0.7.2 の試し（11/10）。元は ../stationmap-v071-draft/all71.js。足したもの：calMode 'map'（地図全体の較正）、⑤の2つの量、直しの案 ⑪'・⑫a'・⑬'・⑥'（後づけ。PLAN.md 2章）、段×開店の前の軒数の利益の中央値。
 const L = require('../libk3.js');
 const KD = require('../kojodata3.js');
 const K = +(process.argv[2] || 6); const over = JSON.parse(process.argv[3] || '{}');

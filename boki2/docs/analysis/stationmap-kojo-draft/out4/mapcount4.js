@@ -1,5 +1,5 @@
 // 版0.4（直しの担当、12/4）：mapcount.js の写し。数えるのは out4/maps（X5o_P2a・Uo_P2a）。変えたのは場所の3つだけ。
-// 版0.3（戦略構想 Opus 5.5、11/25）：入れ替えた地図を、元の tokyo23.js と比べて数える（PLAN.md 9.2）。使い方：node mapcount.js > out3/maps.md
+// 版0.3（戦略構想、11/25）：入れ替えた地図を、元の tokyo23.js と比べて数える（PLAN.md 9.2）。使い方：node mapcount.js > out3/maps.md
 const fs = require('fs'), path = require('path'); const root = path.resolve(__dirname, '../../../..');
 const load = (f) => { const t = fs.readFileSync(f, 'utf8'); return JSON.parse(t.slice(t.indexOf('SIM.tokyo23 = ') + 14, t.lastIndexOf(';\n})('))); };
 const KD = require('../kojodata3.js');
