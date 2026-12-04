@@ -1,0 +1,2 @@
+Z_KO2_s79_so6 と out4/P_KO2_s79_so6 の SUMMARY・SUMMARY3・SUMMARY4 の行の diff（空なら同じ）：
+本文の全部の diff の行数：0
