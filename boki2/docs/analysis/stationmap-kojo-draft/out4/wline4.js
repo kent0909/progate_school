@@ -12,7 +12,7 @@ const f = (r) => (r.na ? '判定なし' : `${r.a ? '○' : '×'}${r.b ? '○' : 
 const both = (r) => (r.na ? 'na' : r.a && r.b ? 'ok' : 'ng');
 const rows = []; let mism = 0;
 for (const [lab, dir] of DIRS) { if (!fs.existsSync(dir)) continue;
-  for (const fn of fs.readdirSync(dir).filter((x) => /\.txt$/.test(x)).sort()) { const t = fs.readFileSync(path.join(dir, fn), 'utf8'); const m = t.match(/^SUMMARY3 (.*)$/m); if (!m) continue;
+  for (const fn of fs.readdirSync(dir).filter((x) => /\.txt$/.test(x) && !(dir === __dirname && /^(X1_|X2_|repro|summary)/.test(x))).sort()) { const t = fs.readFileSync(path.join(dir, fn), 'utf8'); const m = t.match(/^SUMMARY3 (.*)$/m); if (!m) continue;
     const s = JSON.parse(m[1]); const n = s.wN, w = s.wTop, hit = s.hitW; const r = Object.fromEntries(Object.keys(W).map((k) => [k, W[k](n, w, hit)]));
     const same = r.W0.a === s.wpass['⑪w'] && r.W0.b === s.wpass['H1w']; if (!same) mism++;
     rows.push({ lab, fn: fn.replace('.txt', ''), n, w, hit, r, same, h3: s.wpass['H3w'] }); } }

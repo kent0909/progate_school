@@ -34,7 +34,7 @@ const done = jobs.filter((n) => S4[n]); const missing = jobs.filter((n) => !S4[n
 p('# out4/ の表（版0.4。day＝1・K12・γ・正本ではない。table4.js が SUMMARY・SUMMARY3・SUMMARY4 から作った）\n');
 p(`- **回した本数：${done.length}／${jobs.length}**（jobs4.txt の行。SUMMARY4 のある出力）。**回していない（出力のない）組：${missing.length} 本**${missing.length ? '：' + missing.join('・') : ''}`);
 p('- PLAN.md 10.4 で「回さない」と書いた組（回していない）：KO2T の入れ替えた地図・入れ替えた地図の seed 18〜54・P2b・P3・P1 の地図・m_C の幅・型の分け方 R4・R3・R2・P2ALL・K6 を足した組。');
-p('- 線：⑪k は工場25か所（入れ替えた地図では残る工場の数）のうち上位30%に max(3,⌈0.1n⌉) 以上（版0.2 のまま）。⑪w・H1w の4案は PLAN.md 10.2（W0＝版0.3 のまま）。セルは「⑪w の○×・H1w の○×」。壊れは同じ地図・段の比・seed・capLunch の K0 と対で、K0 で○の検査が×になったもの（⑫a は別に 7.3 の形で）。');
+p('- 線：⑪k は工場 n か所のうち上位30%に max(2,⌈0.1n⌉) 以上（allk3.js・allk4.js の kpass の式のまま。今の地図の25か所では3、入れ替えた地図で n≦20 では2。PLAN.md 3.1 の「3以上」は25か所の形で、入れ替えた地図の線は PLAN に書いていない。9.1 に線3で数えた列も出す）。⑪w・H1w の4案は PLAN.md 10.2（W0＝版0.3 のまま）。セルは「⑪w の○×・H1w の○×」。壊れは同じ地図・段の比・seed・capLunch の K0 と対で、K0 で○の検査が×になったもの（⑫a は別に 7.3 の形で）。');
 // 0.1 確かめ（同じになるはずの組）
 p('\n## 0. 台本の確かめ（同じになるはずの組。SUMMARY4 と「版0.4 の報告」の行を除いて、出力の全文が同じか）\n');
 p('| out4 の列 | 比べる相手 | 同じか |'); p('|---|---|---|');
@@ -81,9 +81,9 @@ table('8. R1 の day の線（V。seed 6。線 0.8 は資料のない置き値�
 const MAPS = ['X1', 'X2', 'X2b', 'X3', 'X4', 'X5o', 'L', 'A', 'Uo'];
 table('9. 入れ替えた地図（Q。P2a・seed 6。規則は決定6 でまだ選ばない）', MAPS.flatMap((m) => ['K0', 'KO2'].flatMap((g) => spans.map((sp) => `Q_${m}_${g}_${sp}`))));
 p('\n### 9.1 規則ごとの KO2 の工場の上位30%と湾岸（決定6 (iv)）\n');
-p('| 地図（規則） | 工場の数 | 湾岸の数 | KO2 の工場の上位30%（2.14・4.5・6.5・7.9） | ⑪k ○ の段の比 | KO2 の湾岸の上位/数（4つ） | H1w（W0）○ | H3w ○ | 働き手のいちばん多い湾岸と当たり（4つ） | 壊れた検査（4つ） |'); p('|---|---|---|---|---|---|---|---|---|---|');
+p('| 地図（規則） | 工場の数 | 湾岸の数 | KO2 の工場の上位30%（2.14・4.5・6.5・7.9） | ⑪k ○ の段の比（kpass、max(2,⌈0.1n⌉)） | 線3 で数えると ○ の段の比 | KO2 の湾岸の上位/数（4つ） | H1w（W0）○ | H3w ○ | 働き手のいちばん多い湾岸と当たり（4つ） | 壊れた検査（4つ） |'); p('|---|---|---|---|---|---|---|---|---|---|---|');
 for (const m of [['今の地図', (sp) => `P_KO2_${sp}_so6`], ...MAPS.map((m) => [m, (sp) => `Q_${m}_KO2_${sp}`])]) { const ks = spans.map(m[1]).filter((k) => S[k]); if (!ks.length) { p(`| ${m[0]} | （出力なし） |`); continue; }
-  p(`| ${m[0]} | ${S3[ks[0]].kojoN} | ${S3[ks[0]].wN} | ${ks.map((k) => S[k].kojo.kTop).join('・')} | ${ks.filter((k) => S[k].kojo.kpass['⑪k']).map(spanOf).join('・') || 'なし'} | ${ks.map((k) => S3[k].wTop + '/' + S3[k].wN).join('・')} | ${ks.filter((k) => S3[k].wpass.H1w).map(spanOf).join('・') || 'なし'} | ${ks.filter((k) => S3[k].wpass.H3w).map(spanOf).join('・') || 'なし'} | ${ks.map((k) => (S4[k].topW || '—') + ' ' + (S4[k].hitTopW == null ? '—' : S4[k].hitTopW + '%')).join('・')} | ${ks.map((k) => brk(k).join('・') || 'なし').join('｜')} |`); }
+  p(`| ${m[0]} | ${S3[ks[0]].kojoN} | ${S3[ks[0]].wN} | ${ks.map((k) => S[k].kojo.kTop).join('・')} | ${ks.filter((k) => S[k].kojo.kpass['⑪k']).map(spanOf).join('・') || 'なし'} | ${ks.filter((k) => S[k].kojo.kTop >= 3 && S[k].kojo.kpass.H1 && S[k].kojo.kpass.H2 && S[k].kojo.kpass.H3).map(spanOf).join('・') || 'なし'} | ${ks.map((k) => S3[k].wTop + '/' + S3[k].wN).join('・')} | ${ks.filter((k) => S3[k].wpass.H1w).map(spanOf).join('・') || 'なし'} | ${ks.filter((k) => S3[k].wpass.H3w).map(spanOf).join('・') || 'なし'} | ${ks.map((k) => (S4[k].topW || '—') + ' ' + (S4[k].hitTopW == null ? '—' : S4[k].hitTopW + '%')).join('・')} | ${ks.map((k) => brk(k).join('・') || 'なし').join('｜')} |`); }
 // 10. 選ぶ規則
 p('\n## 10. 選ぶ規則（PLAN.md 7.4 を KO2・KO2T に。⑪k 形と、⑪w 形を 10.2 の4案それぞれで。結果をそのまま出す）\n');
 p('| 組 | 形 | (a) 4つの段の比の seed 6 | (b) 7.9 の5 seed で○ | (c) 壊れ：seed 6 の4つ／7.9 の5 seed | 当てはめ |'); p('|---|---|---|---|---|---|');
