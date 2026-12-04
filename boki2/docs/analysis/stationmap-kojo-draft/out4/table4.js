@@ -44,7 +44,7 @@ for (const so of seeds.slice(1)) pair.push([`P_K0_s79_so${so}`, `out3:B_K0_s79_s
 for (const m of ['X1', 'X2', 'X2b', 'X3', 'X4', 'L', 'A']) for (const sp of spans) pair.push([`Q_${m}_K0_${sp}`, `out3:H_${m}_K0_${sp}`]);
 for (const sp of spans) pair.push([`S_n25_${sp}`, `out3:A_KO_${sp}`]);
 for (const sp of ['s79', 's214']) pair.push([`R_noK5_${sp}`, `out3:C_KO_noK5_${sp}`], [`T_n5_cap45_${sp}`, `P_KO2_${sp}_so6`], [`V_d80_${sp}`, `P_KO2_${sp}_so6`], [`T_n25_cap45_${sp}`, `S_n25_${sp}`]);
-const norm = (k) => RAW[k] || '';
+const norm = (k) => (RAW[k] || '').split('\n').filter((l) => !/^置き値の上書き/.test(l)).map((l) => { const m = l.match(/^(SUMMARY3?) (.*)$/); if (!m) return l; const o = JSON.parse(m[2]); delete o.over; return m[1] + ' ' + JSON.stringify(o); }).join('\n'); // 置き値の書き方（over の JSON の並び・capLunch の書き足し）だけは比べない
 let nSame = 0, nDiff = 0, nNa = 0;
 for (const [a, b] of pair) { const r = !RAW[a] || !RAW[b] ? '—（片方の出力なし）' : norm(a) === norm(b) ? '同じ' : (S[a] && S[b] && JSON.stringify(S[a]) === JSON.stringify(S[b]) ? 'SUMMARY は同じ・ほかの行が違う' : '違う'); if (r === '同じ') nSame++; else if (r.startsWith('—')) nNa++; else nDiff++; p(`| ${a} | ${b.replace('out3:', 'out3/')} | ${r} |`); }
 p(`\n- 同じ ${nSame}・違う ${nDiff}・片方なし ${nNa}`);
