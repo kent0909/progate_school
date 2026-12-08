@@ -632,6 +632,14 @@
      "expected": "ledger",
      "excluded": {},
      "parts": []
+    },
+    {
+     "id": "kojo5",
+     "desc": "町工場の町（住工混在・準工業地域）の昼の外食に効く仕組みの資料：小さな工場の従業者の規模と社員食堂の有無、昼の食事の時間帯、準工業地域で飲食店が建てられるか、住工混在の町の店と暮らし（出店の地図 DESIGN-STATIONMAP-KOJO 版0.5 の仕組み m1〜m10、オーナーの問い 12/4「残りの工場にも勝てる所を探す」）",
+     "need_notes": true,
+     "expected": "ledger",
+     "excluded": {},
+     "parts": []
     }
    ]
   },

@@ -2448,5 +2448,20 @@
   "verdict": "gray",
   "basis": "東京都都市整備局。robots.txt は research-fetch が自動で確かめる。都の公表ページで自動取得を明示に禁じる条項は見当たらない（利用規約の頁は未確認のため gray）。少数・間隔を守る（2026-11-25）",
   "checked": "2026-11-25"
+ },
+ "www.jil.go.jp": {
+  "verdict": "gray",
+  "basis": "労働政策研究・研修機構の公表報告書。robots.txt は research-fetch が自動で確かめる。自動取得を明示に禁じる条項は見当たらない（利用規約の頁は未確認のため gray）。原文は入れず要約と数字のみ（2026-12-08）",
+  "checked": "2026-12-08"
+ },
+ "www.city.ota.tokyo.jp": {
+  "verdict": "gray",
+  "basis": "大田区の公表調査報告。robots.txt は research-fetch が自動で確かめる。自動取得を明示に禁じる条項は見当たらない（サイトポリシーの頁は未確認のため gray）。原文は入れず要約と数字のみ（2026-12-08）",
+  "checked": "2026-12-08"
+ },
+ "ocu-omu.repo.nii.ac.jp": {
+  "verdict": "gray",
+  "basis": "大阪公立大学の機関リポジトリ（オープンアクセスの学位論文）。robots.txt は research-fetch が自動で確かめる。原文は入れず要約のみ（2026-12-08）",
+  "checked": "2026-12-08"
  }
 }
