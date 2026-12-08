@@ -29,3 +29,8 @@ for (const s of M) { const m = MK[s.id] || {}; console.log(`| ${s.id} | ${s.town
 const pm = M.map((s) => (MK[s.id] || {}).per1000), rm = M.map((s) => (MK[s.id] || {}).R), wm = M.map((s) => (MK[s.id] || {}).W);
 console.log(`\nM の中央：従業者 ${med(wm)}・夜間人口 ${med(rm)}・従業者1,000人あたりの飲食 ${med(pm)}（25% ${q(pm, .25)}・75% ${q(pm, .75)}）`);
 console.log('比べる相手（count.txt §6 の属性の表、手で写した数）：住宅地 従業者 1,831・夜間人口 4,988・1,000人あたり 4.6・8.8・13.9／商店街 2,496・5,584・9.0・14.7・21.9／工場25か所 1,974・3,901・1.9・6.8・12.7');
+// V4（m7 の物差し）を実数で：M の18か所と、事務所街の東神田3丁目を除く17か所
+for (const [lab, A] of [['M 18か所', M], ['M のうち住工混在の17か所（東神田3丁目を除く）', M.filter((s) => s.town !== '東神田3丁目')]]) {
+  const e = A.map((s) => MK[s.id].eat), p = A.map((s) => MK[s.id].per1000), o2 = A.map((s) => MK[s.id].osm200), o5 = A.map((s) => MK[s.id].osm500);
+  console.log(`\n${lab}：500m メッシュの宿泊飲食の事業所 中央 ${med(e)}（最小 ${Math.min(...e)}・最大 ${Math.max(...e)}）／従業者1,000人あたり 中央 ${med(p)}／OSM ラーメン店 200m が0の所 ${o2.filter((x) => x === 0).length}/${A.length}・500m が0の所 ${o5.filter((x) => x === 0).length}/${A.length}・500m の中央 ${med(o5)}・500m の平均 ${(o5.reduce((t, x) => t + x, 0) / A.length).toFixed(2)}（比べ：count.txt §6 の属性の表の OSM ラーメン 500m の平均 住宅地 2.49・商店街 4.28・工場25 1.48）`);
+}
