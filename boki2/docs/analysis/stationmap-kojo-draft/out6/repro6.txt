@@ -3,3 +3,7 @@
 rep/A_m8_mid_s79_so6.txt（SUMMARY6 を除く） と ../out5/A_m8_mid_s79_so6.txt：同じ（cmp の差 0）
 rep/X_m8_k0625_s214_so6.txt（SUMMARY6 を除く） と ../../stationmap-kojo-v05-reasoning/out/X_m8_k0625_s214_so6.txt：同じ（cmp の差 0）
 1本の時間（2本を並べて回したとき）：real 3m06s
+
+# S_KO2（allk6.js で KO2 を回し SAVE6 で保存）と out4/P_KO2 の比べ（PLAN.md 12.7）。2026-12-08T20:23:17Z
+# 比べ方：S_KO2 から「版0.5：」の行と SUMMARY5・SUMMARY6 の行（allk5・allk6 で足された行）を除き、out4/P_KO2 の全文と cmp
+20列のうち 同じ 20・違う 0

@@ -143,4 +143,10 @@ P('| 組 | 段の比 | 覚えた2か所 | 当たり | 無作為の当たり hitM
 P('|---|---|---|---|---|');
 for (const g of grps) for (const s of SPANS) { const m = memo1(g, s); if (!m) continue; P(`| ${g} | ${SPANL[s]} | ${m.two.join('・')} | ${m.hit}% | ${fmt(m.hm)}% |`); }
 P('');
+// 判定 J9：台本（allk5・allk6）の H2m は百分率を整数に丸めてから85未満を見る。丸めた値がちょうど85の列は、丸める前は 84.5〜85.49 で、丸め方で○×が変わりうる。その列を全部出す（台本は回し直さない）
+P('## 8. H2m の丸め（判定 J9）：丸めた値がちょうど85の列（丸める前の値で比べると○×が変わりうる列）');
+P('');
+const j9 = []; for (const g of grps) for (const [k, r] of Object.entries(runs[g])) { const h = r.s5.H2m || {}; if (h.F === 85 || h.W === 85) j9.push(`${g} ${k}（人通り順 ${h.F}%・働き手順 ${h.W}%）`); }
+P(j9.length ? j9.map((x) => `- ${x}`).join('\n') : `- なし（${grps.length}組の全部の列で、丸めた H2m が85の列はない。丸めは○×を変えていない）`);
+P('');
 process.stdout.write(out.join('\n') + '\n');
