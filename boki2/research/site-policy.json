@@ -1511,8 +1511,8 @@
  },
  "bunshun.jp": {
   "verdict": "gray",
-  "basis": "robots.txt は記事を許可（検索のみ禁止）。文春オンライン利用規約（bunshun.jp/list/terms）に自動取得の禁止条項なし",
-  "checked": "2026-10-22"
+  "basis": "文春オンラインの記事1本。自動取得を明示に禁じる条項は確認できていない（規約頁は未確認）。robots.txt は research-fetch が自動で確かめる。転載せず要約のみ",
+  "checked": "2026-12-08"
  },
  "news.mynavi.jp": {
   "verdict": "gray",
@@ -1976,8 +1976,8 @@
  },
  "gendai.media": {
   "verdict": "gray",
-  "basis": "robots.txt で取得を許可。規約に自動取得の明示の禁止は見つけていない（規約ページは確認していない）。1ページのみ・間隔を守って取得",
-  "checked": "2026-10-22"
+  "basis": "講談社 現代ビジネスの記事1本。自動取得を明示に禁じる条項は確認できていない（規約頁は未確認）。robots.txt は research-fetch が自動で確かめる。転載せず要約のみ",
+  "checked": "2026-12-08"
  },
  "news.livedoor.com": {
   "verdict": "gray",
@@ -2016,8 +2016,8 @@
  },
  "www.hotpepper.jp": {
   "verdict": "gray",
-  "basis": "hotpepper.jp/robots.txt は /ggs/ を禁止していない。外食総研の公開レポートPDF。規約に自動取得の明示の禁止は見つけていない（2026-10-22）",
-  "checked": "2026-10-22"
+  "basis": "ホットペッパーグルメ外食総研の公開調査PDF。自動取得を明示に禁じる条項は見当たらない（規約頁は未確認）。robots.txt は research-fetch が自動で確かめる。調査1本のみ、数字と要約だけ",
+  "checked": "2026-12-08"
  },
  "hovgaardgames.com": {
   "verdict": "gray",
@@ -2462,6 +2462,26 @@
  "ocu-omu.repo.nii.ac.jp": {
   "verdict": "gray",
   "basis": "大阪公立大学の機関リポジトリ（オープンアクセスの学位論文）。robots.txt は research-fetch が自動で確かめる。原文は入れず要約のみ（2026-12-08）",
+  "checked": "2026-12-08"
+ },
+ "www.city.itabashi.tokyo.jp": {
+  "verdict": "gray",
+  "basis": "板橋区の公表統計（平成21年経済センサス基礎調査報告）。区の公表資料で自動取得を明示に禁じる条項は見当たらない。robots.txt は research-fetch が自動で確かめる。原文は入れず数字と要約のみ",
+  "checked": "2026-12-08"
+ },
+ "www.pref.osaka.lg.jp": {
+  "verdict": "gray",
+  "basis": "大阪府の公表調査報告。府の公表資料で自動取得を明示に禁じる条項は見当たらない。robots.txt は research-fetch が自動で確かめる。原文は入れず要約のみ",
+  "checked": "2026-12-08"
+ },
+ "www.city.sumida.lg.jp": {
+  "verdict": "gray",
+  "basis": "墨田区の都市計画マスタープラン改定の公表資料。自動取得を明示に禁じる条項は見当たらない。robots.txt は research-fetch が自動で確かめる。原文は入れず要約のみ",
+  "checked": "2026-12-08"
+ },
+ "mhlw-grants.niph.go.jp": {
+  "verdict": "gray",
+  "basis": "厚生労働科学研究成果データベース（国立保健医療科学院）の公開報告書PDF。自動取得を明示に禁じる条項は見当たらない（利用規約頁は未確認）。robots.txt は research-fetch が自動で確かめる。数字と要約のみ",
   "checked": "2026-12-08"
  }
 }

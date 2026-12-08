@@ -640,6 +640,14 @@
      "expected": "ledger",
      "excluded": {},
      "parts": []
+    },
+    {
+     "id": "kojo6",
+     "desc": "住工混在の町（準工業地域・町工場の町）の人通り・昼の外食・飲食店の数は、工場の値と住宅地の値のどちらに近いか（出店の地図 DESIGN-STATIONMAP-KOJO 版0.6 の決定⑯）。町工場の町でラーメン店がうまくいく理由・事例、店舗の家賃の実データ",
+     "need_notes": true,
+     "expected": "ledger",
+     "excluded": {},
+     "parts": []
     }
    ]
   },
