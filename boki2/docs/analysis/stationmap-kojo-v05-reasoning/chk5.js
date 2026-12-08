@@ -20,7 +20,7 @@ const P = (...x) => console.log(...x);
 const base = {};
 for (const g of ['K0', 'KO2']) for (const s of SPANS) for (const so of SEEDS) {
   const t = rd(path.join(D4, `P_${g}_${s}_so${so}.txt`)); const s3 = tag(t, 'SUMMARY3');
-  base[`${g}_${s}_${so}`] = { passB: s3.passB, wTop: s3.wTop, c13: c13(t), lift: c13p(t), off: c11off(t) };
+  base[`${g}_${s}_${so}`] = { c11: Object.fromEntries(Object.entries(s3.c12a ? {} : {}).concat(Object.entries((tag(t, 'SUMMARY') || {}).c11 || {}))), passB: s3.passB, wTop: s3.wTop, c13: c13(t), lift: c13p(t), off: c11off(t) };
 }
 // 出力
 const runs = {};
@@ -136,3 +136,18 @@ const TT = window.SIMDATA.tokyo23; const KD = require(path.join(DR, 'kojodata3.j
 const Mnames = Object.keys(z.s79.mSites.reduce((o, x) => (o[x.town] = 1, o), {}));
 const Msites = TT.sites.filter((s) => s.type === 'kojo' && Mnames.includes(s.town));
 for (const k of [0.5, 0.625, 0.75, 0.875, 1.0]) { const hit = Msites.filter((s) => s.day != null && k * (1 - s.day) >= 0.5); P(`- k ${k}：${hit.length}/${Msites.length}（${hit.map((s) => `${s.town} ${s.day.toFixed(2)}`).join('・')}）`); }
+
+// 10. 押し出しと壊れ（追加の組と、比べの A・B の組）：属性ごとの上位30%の数の KO2 との差（20列の中央・最小〜最大）と、K0 と対の壊れ（書き手の数え方）
+P('');
+P('## 10. 押し出し（KO2 の同じ列との差、中央・最小〜最大）と壊れ（K0 と対、書き手の数え方の列の数）');
+P('');
+P('| 組 | 商店街 | 住宅地 | 商業 | 壊れ（検査：列の数） |');
+P('|---|---|---|---|---|');
+const num = (v) => (typeof v === 'string' ? +v.split('/')[0] : v);
+for (const g of grps.filter((g) => /^(X_|A_m4_hi|A_m7_hi|A_m8|B_m4m7|B_m4m8)/.test(g))) {
+  const d = { shoten: [], jutaku: [], shogyo: [] }; const br = {};
+  for (const [k, s5] of Object.entries(runs[g])) { const b = base[`KO2_${k}`]; const b0 = base[`K0_${k}`]; if (!b || !b.c11) continue;
+    for (const a of Object.keys(d)) d[a].push(num(s5.c11[a]) - num(b.c11[a]));
+    for (const c of CHK) if (b0.passB[c] && !s5.passB[c]) br[c] = (br[c] || 0) + 1; }
+  const f = (a) => a.length ? `${med(a)}（${Math.min(...a)}〜${Math.max(...a)}）` : '—';
+  P(`| ${g} | ${f(d.shoten)} | ${f(d.jutaku)} | ${f(d.shogyo)} | ${Object.entries(br).map(([c, n]) => c + ' ' + n).join('・') || 'なし'} |`); }
