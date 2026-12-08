@@ -31,7 +31,7 @@ towns.forEach((t, i) => {
   const d79 = ss.find((s) => s.span === 's79' && s.SO === 6), d214 = ss.find((s) => s.span === 's214' && s.SO === 6);
   rows.push({ t, kind: s0.kind, dmed, smed, gap: med(gap), nmed });
   L.push(`| ${i + 1} | ${t} | ${s0.kind} | ${s0.day} | ${s0.W} | ${s0.R == null ? '—' : s0.R} | ${d79.demL}/${d79.demN}・${d214.demL}/${d214.demN} | ${rng(ss.map((s) => s.op))} | ${med(gap)} | ${dmed.noComp} | ${dmed.noK3} | ${dmed.rentFl} | ${dmed.noCap} | ${dmed.noSplit} | ${dmed.asJut} | ${smed.jF}・${smed.jPref}・${smed.jMix}・${smed.jRet} | ` +
-    Object.entries(reach).filter(([, v]) => v > 0).map(([k, v]) => `${names[k]} ${v}`).join('・') + (Object.values(reach).every((v) => v === 0) ? 'なし' : '') + ` | ${nmed > 8 ? '>8' : nmed} | ${names[big[0]]}（${big[1]}） |`);
+    Object.entries(reach).filter(([, v]) => v > 0).map(([k, v]) => `${names[k]} ${v}`).join('・') + (Object.values(reach).every((v) => v === 0) ? 'なし' : '') + ` | ${nmed > 8 ? '>8' : +nmed.toFixed(3)} | ${names[big[0]]}（${big[1]}） |`);
 });
 L.push('');
 L.push('## 2. まとめ（上の表から数えた）');
