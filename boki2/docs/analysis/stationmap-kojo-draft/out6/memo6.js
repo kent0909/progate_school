@@ -16,7 +16,8 @@ const VALS = {
   F: (m) => m.F, W: (m) => m.W, R: (m) => (m.R == null ? 0 : m.R), eat: (m) => m.eat, osm500: (m) => m.osm500, day: (m) => m.day,
   n0: (m, k) => m.w[k][1], dem: (m, k) => m.w[k][2], rent: (m, k) => m.w[k][3],
 };
-const NAMES = Object.keys(VALS);
+// 環境 MEMO_FIXED=1：候補地ごとに決まった値（F・W・R・eat・osm500・day）だけで当てる。世界ごとの値（n0・dem・rent）はゲームの中の計算の答えに近いので外す（12/9、出力を見たあとに足した：PLAN-after 12.C）
+const NAMES = Object.keys(VALS).filter((n) => !process.env.MEMO_FIXED || !['n0', 'dem', 'rent'].includes(n));
 const runs = {};
 for (const f of fs.readdirSync(D6)) { const m = f.match(/^(.+)_(s\d+)_so(\d+)\.txt$/); if (!m || m[1] === 'C5_K0') continue; const t = fs.readFileSync(path.join(D6, f), 'utf8'); const s6 = tag(t, 'SUMMARY6'); if (!s6 || !s6.mDetail) continue; (runs[m[1]] = runs[m[1]] || {})[`${m[2]}_${m[3]}`] = s6.mDetail; }
 // 規則 rule：(m, k) → 点（大きいほど選ぶ）。世界 k ごとに上の2か所を選ぶ
@@ -28,6 +29,7 @@ const rules2 = []; for (let a = 0; a < NAMES.length; a++) for (let b = a + 1; b 
   rules2.push({ name: `${na}${da > 0 ? '↑' : '↓'}＋${nb}${db > 0 ? '↑' : '↓'}`, f: (md) => { const ra = rankScore(md, na, da), rb = rankScore(md, nb, db); const idx = new Map(md.map((m, i) => [m, i])); return (m, k) => -(ra[k][idx.get(m)] + rb[k][idx.get(m)]); } });
 }
 const out = []; const P = (x) => out.push(x);
+if (process.env.MEMO_FIXED) P('> **MEMO_FIXED＝1 の形**：使う値は候補地ごとに決まった F・W・R・eat・osm500・day だけ（世界ごとの n0・dem・rent を外した）。\n');
 P('# 暗記の見方 (ii)：カードに出しうる値だけで勝つ M を当てる（台本 `out6/memo6.js`。PLAN.md 12.9）');
 P('');
 P(`- 作った時刻：${new Date().toISOString()}。読んだ組：${Object.keys(runs).length}（SUMMARY6 の mDetail がある out6 の組だけ。版0.5 の out5 と検査役の出力には mDetail がない）`);
