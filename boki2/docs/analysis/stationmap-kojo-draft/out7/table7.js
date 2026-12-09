@@ -180,6 +180,19 @@ P('|---|---|---|---|---|---|---|---|');
 for (const g of Object.keys(V)) { const G = Object.values(runs[g]); const p3 = G.map((r) => r.s7.read.A.p3).filter(Boolean);
   P(`| ${g} | ${['T', 'H', 'A'].map((R) => rng(G.map((r) => r.s7.read[R].mTop))).join(' | ')} | ${rng(G.map((r) => r.s7.afix.mTop))} | ${rng(G.map((r) => r.s7.read.B.mTop))} | ${p3.length ? `${rng(p3.map((x) => x.top))}／${p3[0].n}` : '—'} | ${p3.length ? `${rng(p3.map((x) => x.restTop))}／${p3[0].restN}` : '—'} |`); }
 P('');
+// ---- 設計書の候補の比べの表（1行＝1候補。4つの形×地図に、T・A の上位・黒字の4つ（各 ⑬ 3通り）。B は別の列）。並べ替えだけで、判定は 2章と同じ
+P('## 11. 設計書用：1候補1行（升＝⑬ 3通り「書き手のまま/余白2/⑬\'」。○通る・△段の比しだい・×通らない）');
+P('');
+P('| 候補 | 元・較正：T上位｜T黒字｜A上位｜A黒字 | 元・固定：同じ | 直した・較正：同じ | 直した・固定：同じ | B（束）上位：4形 | 暗記 M−基準（元・較正、4つの段の比） | 押し出し T（元・較正） | いちばん減る属性（元・較正、T） | 資料 |');
+P('|---|---|---|---|---|---|---|---|---|---|');
+{ const cands = [...new Set(Object.keys(V).map(candOf))];
+  const gname = (c, map, form) => { const pre = (form === '固定' ? 'F_' : '') + (map === 'stfix' ? 'T_' : ''); const v = /^(A|B|C\d?|C4d|X)_/.test(c) && !/^(KO2|K0)$/.test(c) ? 'V_' : ''; return pre + v + c; };
+  for (const c of cands) { const cell = (map, form) => { const g = gname(c, map, form); if (!V[g]) return '—'; return ['Ttop', 'Tpos', 'Atop', 'Apos'].map((k) => V[g][k].map(sym).join('/')).join('｜'); };
+    const g0 = gname(c, 'orig', '較正'); const mm = V[g0] ? SPANS.map((s) => { const m = memoM(g0, s), b = baseMemo(g0, s); return m && b ? Math.round(m.hit - b.med) : '—'; }).join('・') : '—';
+    const worst = V[g0] ? Object.keys(AJ).map((a) => [a, med(attrDiff(g0, 'T', a))]).sort((x, y) => x[1] - y[1])[0] : null;
+    const bb = [['orig', '較正'], ['orig', '固定'], ['stfix', '較正'], ['stfix', '固定']].map(([m, f]) => { const g = gname(c, m, f); return V[g] ? V[g].Btop.map(sym).join('/') : '—'; }).join('｜');
+    P(`| ${c} | ${cell('orig', '較正')} | ${cell('orig', '固定')} | ${cell('stfix', '較正')} | ${cell('stfix', '固定')} | ${bb} | ${mm} | ${V[g0] ? fmt(med(push(g0, 'T'))) : '—'} | ${worst ? `${AJ[worst[0]]} ${fmt(worst[1])}` : '—'} | ${dataOf(c)} |`); } }
+P('');
 // ---- 版0.6 の組の数え直し（PLAN 13.4：2.14 だけで落ちる12組を自分で数え直す。table6.js と同じ判定・同じ基準 out4）
 P('## 9. 版0.6 の出力からの数え直し：「2.14 だけで落ちる」組（table6.js の判定の写し。T・上位。out6・out5・検査役 v05 の出力、基準 out4 の P_K0）');
 P('');
