@@ -1,0 +1,107 @@
+--- out6/allk6.js	2026-12-08 19:53:09.228143803 +0000
++++ out7/allk7.js	2026-12-09 14:46:03.625255729 +0000
+@@ -1,3 +1,8 @@
++// 版0.7 の試し（版0.7 の設計の担当、12/9）。元は ../out6/allk6.js（書き換えない。作り方は out7/mk-allk7.py、違いは out7/diff7.txt）。計画は ../PLAN.md 13章。
++// 足したもの（どれも省けば allk6.js と同じ数。最後に SUMMARY7 の1行が増える。out7/repro7.txt で確かめる）：
++//   over.mix.mJ:{w,only?,except?,rMin?} … M の5つの値（F 倍率・P 相場・X 客層・R 常連・C 暦）を住宅地へ w の割合で（検査役の allk6r.js の mJ と同じ式）。only／except で部分形、rMin で夜間人口 R≧rMin の M だけ（P3）
++//   over.mix.lamM:{mode:'type'|'site'} … M の λ属性を 住宅地の λ属性×1.35/2.49（type）か ×その候補地の OSM 500m の数/2.49（site）に（P4）
++//   SUMMARY7 … 並べ方 T（通し）・H（営業時間の良いほう）・A（M は値段3×時間3の良いほう、決定㉕）・B（A＋束：1,180円・量1.3倍、P5）ごとの 4本・⑬・⑬'・⑪5・属性ごとの数・黒字の数、Afix、全候補地の上位30%の世界の数（暗記の基準）
+ // 版0.6 の試し（版0.6 の設計の担当、12/8）。元は ../out5/allk5.js（書き換えない）。libk は ../out5/libk5.js をそのまま読む（写さない・書き換えない）。
+ // 足したのは PLAN.md 12章の切り替えだけ。どれも省けば allk5.js と同じ出力（最後に SUMMARY6 の1行が増えるだけ。out6/repro6.txt で確かめる）：
+ //   over.mix.m8c:{k}          … m8 の連続の式（暦も (1−ω):ω で混ぜる。PLAN 12.3）
+@@ -88,12 +93,17 @@
+   const m9hit = MX.m9 && !!mm && mm.per1000 >= 9.0;
+   if (MX.m8 && !m9hit && !(MX.m8.dayMax != null && s.day > MX.m8.dayMax)) { const om = MX.m8.k * (1 - s.day); toward('jutaku', om, P.attr.jutaku, om >= 0.5); }
+   if (MX.m8c && !m9hit) { const om = MX.m8c.k * (1 - s.day); toward('jutaku', om, P.attr.jutaku, false); Po.cal = { ...P.cal, kojo: calMix(om) }; } // 版0.6：暦も連続に混ぜる
++  if (MX.mJ && !(MX.mJ.rMin != null && (!mm || mm.R == null || mm.R < MX.mJ.rMin))) { const all5 = ['F', 'P', 'X', 'R', 'C']; const keys = MX.mJ.only || (MX.mJ.except ? all5.filter((k0) => !MX.mJ.except.includes(k0)) : all5); const w = MX.mJ.w, has = (k0) => keys.includes(k0); // 版0.7：mJ（PLAN 13.3）
++    if (has('F')) r.Fmul = (P.attr.kojo + (P.attr.jutaku - P.attr.kojo) * w) / P.attr.kojo; if (has('P')) Po.pRef = { ...P.pRef, kojo: P.pRef.kojo + (P.pRef.jutaku - P.pRef.kojo) * w }; if (has('X')) Po.mix = { ...P.mix, kojo: blend(P.mix.kojo, P.mix.jutaku, w) };
++    if (has('R')) { const b0 = blend({ a: P.ret.kojo[0], b: P.ret.kojo[1] }, { a: P.ret.jutaku[0], b: P.ret.jutaku[1] }, w); Po.ret = { ...P.ret, kojo: [b0.a, b0.b] }; } if (has('C') && w >= 0.5) Po.cal = { ...P.cal, kojo: P.cal.jutaku }; }
++  if (MX.lamM) r.lamAttrK = P.lamAttr.jutaku * (MX.lamM.mode === 'site' ? ((mm && mm.osm500) || 0) / 2.49 : 1.35 / 2.49); // 版0.7：P4
+   if (MX.mA) { r.Fmul = MX.mA.a / P.attr.kojo; } // 版0.6：人通りの属性の倍率だけを資料の値に
+   if (m9hit) toward('shoten', MX.m9.k, P.attr.shoten, true);
+   if (MX.m10) r.retOver = MX.m10.ret;
+   if (Object.keys(Po).length) r.Pover = Po;
+   return r; };
+ const kOfX = kOfM;
++const Plam = (kx) => (kx.lamAttrK == null ? P : { ...P, lamAttr: { ...P.lamAttr, kojo: kx.lamAttrK } }); // 版0.7：P4（M の λ だけ）
+ const cal = L.calibrate(P);
+ const CF = process.env.CALFIX ? JSON.parse(require('fs').readFileSync(process.env.CALFIX, 'utf8')) : null; // 版0.6（J1）：較正を固定
+ if (CF) { cal.PrefBase = cal.Pref; cal.Pref = CF.Pref; cal.mapIter = 0; cal.mapMed = null; console.log(`地図全体の較正：しない（版0.6 の J1 の形）。P_ref を ${process.env.CALFIX.split('/').pop()} の ${cal.Pref.toFixed(1)} に固定`); }
+@@ -103,8 +113,8 @@
+   const byS0 = {}; for (const s0 of L.sites) (byS0[s0.st] = byS0[s0.st] || []).push(s0);
+   const dec0 = (s) => { const a = byS0[s.st], d0 = P.d0 || 0.4; return a.reduce((t, q) => t + Math.exp(-Math.hypot(q.x - s.x, q.y - s.y) / d0), 0) / a.length; };
+   const medAt = (Pref) => { const v = []; L.sites.forEach((s, i) => { const F = L.Fsite(s, P), lam = L.lamOf(s, P), Ls = L.Lof(s, P);
+-    for (const k of KC) { const kx = kOfX(s, Pref); const riv = L.drawRivals(s, 7000 + i * 101 + k, P, kx.voidSite); const u = (L.D.rng(5000 + i * 37 + k)() * 2 - 1);
+-      v.push(L.runSite({ ...kx, attr: s.type, Pabs: Pref * F * (kx.Fmul || 1) * L.signalMul(riv.length, lam, P), decayHit: dec0(s), rivals: riv, eps: cal.eps, rent: L.rentOf(s, P, P.rentSpread ? u : 0) * (kx.rentMul || 1), P: { ...P, ...(kx.Pover || {}), noise: false }, lam, L: Ls, entrySeed: 3000 + i * 53 + k, npins: npins0[s.st] }).N); } });
++    for (const k of KC) { const kx = kOfX(s, Pref); const lamK = kx.lamAttrK == null ? lam : L.lamOf(s, Plam(kx)); const riv = L.drawRivals(s, 7000 + i * 101 + k, Plam(kx), kx.voidSite); const u = (L.D.rng(5000 + i * 37 + k)() * 2 - 1);
++      v.push(L.runSite({ ...kx, attr: s.type, Pabs: Pref * F * (kx.Fmul || 1) * L.signalMul(riv.length, lamK, P), decayHit: dec0(s), rivals: riv, eps: cal.eps, rent: L.rentOf(s, P, P.rentSpread ? u : 0) * (kx.rentMul || 1), P: { ...P, ...(kx.Pover || {}), noise: false }, lam: lamK, L: Ls, entrySeed: 3000 + i * 53 + k, npins: npins0[s.st] }).N); } });
+     v.sort((a, b) => a - b); return v[Math.floor(0.5 * (v.length - 1))]; };
+   let x0 = Math.log(cal.Pref), f0 = medAt(cal.Pref) - tgt, x1 = x0 + 0.15, f1 = medAt(Math.exp(x1)) - tgt, it = 2;
+   while (Math.abs(f1) > 0.05 && it < 10) { const x2 = x1 - f1 * (x1 - x0) / (f1 - f0); x0 = x1; f0 = f1; x1 = x2; f1 = medAt(Math.exp(x1)) - tgt; it++; }
+@@ -126,21 +136,25 @@
+ const CA = process.env.CACHE ? JSON.parse(require('fs').readFileSync(process.env.CACHE, 'utf8')) : null;
+ if (CA) { if (!CF) throw new Error('CACHE は CALFIX と組で使う'); if (CA.Pref !== cal.Pref || CA.SO !== SO || CA.K !== K || CA.overBase !== overBase || CA.envKey !== envKey || CA.out.length !== L.sites.length || PLAY) throw new Error('CACHE が合わない'); }
+ const ACT = over.act || null;
++const BUN = { price: 1180, pEff: 1180 / 1.3, cost: 90 }; // 版0.7：P5 の束（PLAN 13.3。PLAN-after 13.A）
+ for (let i = 0; i < L.sites.length; i++) {
+   if (CA && !Mset.has(L.sites[i].id)) { if (CA.out[i].id !== L.sites[i].id) throw new Error('CACHE の順が違う'); out.push(CA.out[i]); continue; }
+-  const s = L.sites[i], kx0 = kOfX(s, cal.Pref), F = L.Fsite(s, P) * (kx0.Fmul || 1) * playMul[i], lam = L.lamOf(s, P), Ls = L.Lof(s, P), draws = [];
++  const s = L.sites[i], kx0 = kOfX(s, cal.Pref), F = L.Fsite(s, P) * (kx0.Fmul || 1) * playMul[i], lam = L.lamOf(s, Plam(kx0)), Ls = L.Lof(s, P), draws = [];
+   for (let k = SO; k < SO + K; k++) {
+     const kx = kOfX(s, cal.Pref);
+-    const riv = L.drawRivals(s, 7000 + i * 101 + k, P, kx.voidSite);
++    const riv = L.drawRivals(s, 7000 + i * 101 + k, Plam(kx), kx.voidSite);
+     const u = (L.D.rng(5000 + i * 37 + k)() * 2 - 1);
+     const rent = L.rentOf(s, P, P.rentSpread ? u : 0) * (kx.rentMul || 1);
+     const base = { ...kx, attr: s.type, Pabs: cal.Pref * F * L.signalMul(riv.length, lam, P), decayHit: decayOf(s), rivals: riv, eps: cal.eps, rent, P: kx.Pover ? { ...P, ...kx.Pover } : P, lam, L: Ls, entrySeed: 3000 + i * 53 + k, npins: npinsOf[s.st], noiseSeed: i * 1000 + k * 37 };
+     const y = L.runSite(base);
+     let act = null; if (ACT && Mset.has(s.id)) { act = Math.max(y.thru, y.lunch, y.night); for (const pr of ACT.prices) { const ya = L.runSite({ ...base, P: { ...base.P, myPrice: pr } }); act = Math.max(act, ya.thru, ya.lunch, ya.night); } }
++    let aA = null, aB = null, aV = null; if (Mset.has(s.id)) { const vs = [y.thru, y.lunch, y.night]; for (const pr of [750, 950]) { const ya = L.runSite({ ...base, P: { ...base.P, myPrice: pr } }); vs.push(ya.thru, ya.lunch, ya.night); } // 版0.7：A＝9通り（決定㉕）
++      const yb = L.runSite({ ...base, P: { ...base.P, myPrice: BUN.pEff } }); const add = (n) => (BUN.price - BUN.pEff - BUN.cost) * n * 26 * 12; // 版0.7：B＝束（客には 1,180÷1.3 円の一杯、売上は 1,180円、材料 +90円/杯）
++      const vb = [yb.thru + add(yb.N), yb.lunch + add(yb.NL), yb.night === -Infinity ? -Infinity : yb.night + add(yb.NN)]; aA = Math.max(...vs); aB = Math.max(aA, ...vb); aV = vs.concat(vb).map((x) => Math.round(x)); }
+     let p2 = null; if (doP2 && y.dem > 70) { const y2 = L.runSite({ ...base, parts: 2 }); p2 = y2.thru; } const p2a = process.env.P2ALL ? L.runSite({ ...base, parts: 2 }).thru : null;
+     draws.push({ n: riv.length, riv: riv.map((r) => r.type[0] + (r.lunchOnly ? 'L' : '')).sort().join('') || '0', N: y.N, N1: y.N1, NL: y.NL, NN: y.NN, dem: y.dem, demL: y.demL, demN: y.demN,
+       op: y.thru, opL: y.opL, opN: y.opN, lunch: y.lunch, night: y.night, saveL: y.saveL, saveN: y.saveN, op1: y.op1, op2: y.op2, p2, p2a, end: y.rivalsEnd, r24: y.r24, zero3: y.zero3, endTypes: y.endTypes,
+-      entries: y.entries, entryAt: y.entryAt, pMean: y.pSum / 36, sMean: y.sSum / 36, R: y.R, rent, ...(act != null ? { act } : {}) });
++      entries: y.entries, entryAt: y.entryAt, pMean: y.pSum / 36, sMean: y.sSum / 36, R: y.R, rent, ...(act != null ? { act } : {}), ...(aA != null ? { aA, aB, aV } : {}) });
+   }
+   out.push({ id: s.id, st: s.st, name: s.stName, town: s.town, type: s.type, tier: s.tier, walk: s.walk, price: s.price, quiet: !!s.quiet, F, lam, L: Ls, rentBase: L.rentOf(s, P, 0) * (kx0.rentMul || 1), draws });
+ }
+@@ -396,4 +410,37 @@
+   if (ACT) { const v = out.map((o) => ({ id: o.id, m: Mset.has(o.id), v: mean(o.draws.map((d) => (d.act != null ? d.act : Math.max(d.op, d.lunch, d.night)))) })).sort((a, b) => b.v - a.v);
+     const ts = new Set(v.slice(0, nTop6).map((x) => x.id)); actRes = { prices: ACT.prices, mTopAct: Mo6.filter((o) => ts.has(o.id)).map((o) => o.town), lineAct: Math.round(v[nTop6 - 1].v / 1e4) }; }
+   console.log('SUMMARY6 ' + JSON.stringify({ calFix: CF ? CF.Pref : null, cache: !!CA, Pref: cal.Pref, play: PLAY, playMulM: PLAY ? Mo6.map((o) => +playMul[L.sites.findIndex((x) => x.id === o.id)].toFixed(3)) : null, act: actRes, mDetail })); }
++
++// ---- 版0.7（PLAN.md 13.1）：SUMMARY7。並べ方 T・H・A・B ごとの 4本・⑬・⑬'・⑪5・属性・黒字、Afix、暗記の基準の材料 ----
++{ const nT7 = Math.round(0.3 * out.length), ATTR7 = ['kojo', 'shogyo', 'shoten', 'jutaku', 'office', 'hanka'];
++  const Mo7 = out.filter((o) => Mset.has(o.id)), Ko7 = out.filter((o) => o.type === 'kojo'), Wo7 = Ko7.filter((o) => KS.R1.has(o.id));
++  const Wof7 = (o) => (KM[o.id] ? KM[o.id].W : 0), b3 = (d) => Math.max(d.op, d.lunch, d.night);
++  const P3s = MX && MX.mJ && MX.mJ.rMin != null ? new Set(Mo7.filter((o) => KM[o.id] && KM[o.id].R != null && KM[o.id].R >= MX.mJ.rMin).map((o) => o.id)) : null;
++  const V7 = { T: (d) => d.op, H: b3, A: (d) => (d.aA != null ? d.aA : b3(d)), B: (d) => (d.aB != null ? d.aB : b3(d)) };
++  const nAt = {}; for (const t of ATTR7) nAt[t] = out.filter((o) => o.type === t).length;
++  const read = {};
++  for (const [rk, f] of Object.entries(V7)) {
++    const mv = out.map((o) => ({ o, v: mean(o.draws.map(f)) })).sort((a, b) => b.v - a.v); const top = new Set(mv.slice(0, nT7).map((x) => x.o.id)); const val = new Map(mv.map((x) => [x.o.id, x.v]));
++    const mT = Mo7.filter((o) => top.has(o.id)); const h2 = { F: [0, 0], W: [0, 0] }; const c13 = []; let z0 = 0;
++    for (let k = 0; k < K; k++) { const w = out.map((o) => ({ o, d: o.draws[k], v: f(o.draws[k]) })).sort((a, b) => b.v - a.v); const t30 = new Set(w.slice(0, nT7).map((x) => x.o.id));
++      const wm = w.filter((x) => Mset.has(x.o.id)); const best2 = wm.slice(0, 2).filter((x) => t30.has(x.o.id)).length;
++      h2.F[0] += wm.slice().sort((a, b) => b.o.F - a.o.F).slice(0, 2).filter((x) => t30.has(x.o.id)).length; h2.F[1] += best2;
++      h2.W[0] += wm.slice().sort((a, b) => Wof7(b.o) - Wof7(a.o)).slice(0, 2).filter((x) => t30.has(x.o.id)).length; h2.W[1] += best2;
++      const t50 = w.slice(0, 50); c13.push(t50.filter((x) => x.d.n >= 1).length); z0 += t50.filter((x) => x.d.n === 0).length; }
++    const c11 = Object.fromEntries(ATTR7.map((t) => [t, out.filter((o) => o.type === t && top.has(o.id)).length]));
++    const ok5 = ATTR7.filter((t) => t !== 'kojo').every((t) => c11[t] >= Math.max(2, Math.ceil(0.1 * nAt[t])));
++    const H2raw = { F: h2.F[1] ? h2.F[0] / h2.F[1] : null, W: h2.W[1] ? h2.W[0] / h2.W[1] : null };
++    const mid7 = (a) => { const b = a.slice().sort((x, y) => x - y), n = b.length; return n ? (n % 2 ? b[(n - 1) / 2] : (b[n / 2 - 1] + b[n / 2]) / 2) : null; };
++    read[rk] = { kTop: Ko7.filter((o) => top.has(o.id)).length, mTop: mT.length, mNames: mT.map((o) => o.town), kPos: Ko7.filter((o) => val.get(o.id) > 0).length, mPos: Mo7.filter((o) => val.get(o.id) > 0).length,
++      wTop: Wo7.filter((o) => top.has(o.id)).length, H2raw, c13, lift: +((z0 / K / 50) / Math.max(1e-9, pool.filter((d) => d.n === 0).length / pool.length)).toFixed(4), c11, ok5,
++      mMed: Math.round(mid7(Mo7.map((o) => val.get(o.id))) / 1e4), wMed: Wo7.length ? Math.round(mid7(Wo7.map((o) => val.get(o.id))) / 1e4) : null, allMed: Math.round(mid7(out.map((o) => val.get(o.id))) / 1e4), topLine: Math.round(mv[nT7 - 1].v / 1e4),
++      p3: P3s ? { n: P3s.size, top: mT.filter((o) => P3s.has(o.id)).length, restN: Mo7.length - P3s.size, restTop: mT.filter((o) => !P3s.has(o.id)).length } : null }; }
++  // Afix：M は9通りのうち平均のいちばん良い1つ（全部の世界で同じ）、ほかは H
++  const fix = new Map(Mo7.map((o) => { const n = o.draws[0].aV ? 9 : 0; let bi = 0, bv = -Infinity; for (let j = 0; j < n; j++) { const m0 = mean(o.draws.map((d) => d.aV[j])); if (m0 > bv) { bv = m0; bi = j; } } return [o.id, n ? bv : mean(o.draws.map(b3))]; }));
++  const mvF = out.map((o) => ({ o, v: fix.has(o.id) ? fix.get(o.id) : mean(o.draws.map(b3)) })).sort((a, b) => b.v - a.v); const topF = new Set(mvF.slice(0, nT7).map((x) => x.o.id));
++  const afix = { mTop: Mo7.filter((o) => topF.has(o.id)).length, mNames: Mo7.filter((o) => topF.has(o.id)).map((o) => o.town) };
++  // 暗記の基準の材料：T の並べ方で、全候補地の「上位30%に入った世界の数」（0〜K を 0-9a-z の1字）と群（m＝M・w＝湾岸・ほかは属性の頭文字。kojo で M でも湾岸でもない所は k）
++  const cnt7 = new Map(out.map((o) => [o.id, 0])); for (let k = 0; k < K; k++) { const w = out.map((o) => ({ id: o.id, v: o.draws[k].op })).sort((a, b) => b.v - a.v); for (const x of w.slice(0, nT7)) cnt7.set(x.id, cnt7.get(x.id) + 1); }
++  const g7 = (o) => (Mset.has(o.id) ? 'm' : KS.R1.has(o.id) ? 'w' : o.type === 'kojo' ? 'k' : { shogyo: 's', shoten: 't', jutaku: 'j', office: 'o', hanka: 'h' }[o.type]);
++  console.log('SUMMARY7 ' + JSON.stringify({ over, SO, K, Pref: cal.Pref, read, afix, top30: out.map((o) => cnt7.get(o.id).toString(36)).join(''), grp: out.map(g7).join(''), ids: out.map((o) => o.id).join(','), towns: Mo7.map((o) => o.town) })); }
+ if (process.env.SAVE6) require('fs').writeFileSync(process.env.SAVE6, JSON.stringify({ Pref: cal.Pref, SO, K, overBase, envKey, out }));

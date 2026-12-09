@@ -1,0 +1,13 @@
+# 版0.7 の再現の確かめ（PLAN.md 13.4・13.5。out7/ の出力を回す前、2026-12-09 14:49〜14:53 UTC。出力は作業用の場所に置き out7/ には入れない）
+# allk7.js sha256 764410abfd1cb410b831c86c63b37cb25c33d5a1ddbfd583681f0da99e41b00e
+1. 新しい鍵のない組が版0.6 と同じ数になるか
+   回したもの：out6/jobs6.txt の F_C3_m7e0_m8k05_s214_so6 の行（環境・置き値をそのまま）を allk7.js で
+   比べ方：diff <(grep -v '^SUMMARY[67]' 新) <(grep -v '^SUMMARY[67]' out6/F_C3_m7e0_m8k05_s214_so6.txt)
+   結果：差なし（SUMMARY5・全候補地の行・較正の行まで同じ）
+2. P_ref を out6 の SUMMARY6 から読む形（CALFIX＝out7/cache/pref_V_*.json）が、較正から回した out6 の出力と同じ数になるか
+   回したもの：jobs7.txt の V_C3_m7e0_m8k05_s214_so6 の行
+   比べ方：diff <(grep -v '^SUMMARY[67]' 新) <(grep -v '^SUMMARY[67]' out6/C3_m7e0_m8k05_s214_so6.txt)
+   結果：1行目（較正の説明の文：「しない…153.7 に固定」と「基準 149.2 → 地図全体 153.7・4回」）だけ違い、ほかは同じ（SUMMARY5 も同じ）
+   → PLAN 13.4 のとおり、out6 に丸めない P_ref がある V の組（18組×20＝360本）は P_ref を読む形で回す。out5・検査役の out の7組（140本）は較正から回す。
+3. 検査役の出力との突き合わせ（mJ1・m1r・m2r・m1m2r。置き値の JSON は検査役の jobsx.txt と同じ文字列）
+   out7 の mJ1・m1r・m2r・m1m2r（較正の形）と ../stationmap-kojo-v06-reasoning/out の R_*、固定の形 F_* と F_R_* を、SUMMARY6・SUMMARY7 の行を除いて diff する。結果は回したあとで下に足す（table7.js の repro の節）。

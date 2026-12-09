@@ -1,0 +1,25 @@
+2,3c2,3
+< # 1本を回す（run6.sh の xargs から呼ぶ）。$1 名 $2 SEEDOFF $3 環境（KEY=VAL をカンマで。- はなし）$4 置き値の JSON
+< # 出力が既にあれば回さない。CACHE・CALFIX の保存がまだなければ、できるまで待つ（保存を書く組の .txt ができたら完成）。
+---
+> # 1本を回す（run7.sh の xargs から呼ぶ）。$1 名 $2 SEEDOFF $3 環境（KEY=VAL をカンマで。- はなし）$4 置き値の JSON
+> # out6/one6.sh の写し。変えた所：SUMMARY7 で終わりを見る・allk7.js を回す・保存の .txt を保存の親のフォルダで探す・pref_*.json（mkjobs7.js が書く）は .txt を待たない。
+7c7
+< [ -s "$O/$N.txt" ] && grep -q "^SUMMARY6" "$O/$N.txt" && exit 0
+---
+> [ -s "$O/$N.txt" ] && grep -q "^SUMMARY7" "$O/$N.txt" && exit 0
+9c9
+< for kv in $EV; do case $kv in CALFIX=*|CACHE=*) f=${kv#*=}; t="$O/$(basename "$f" .json).txt"; while [ ! -s "$t" ] || [ ! -s "$f" ]; do sleep 20; done ;; esac; done
+---
+> for kv in $EV; do case $kv in CALFIX=*|CACHE=*) f=${kv#*=}; case $(basename "$f") in pref_*) t=$f ;; *) t="$(dirname "$(dirname "$f")")/$(basename "$f" .json).txt" ;; esac; while [ ! -s "$t" ] || [ ! -s "$f" ]; do sleep 20; done ;; esac; done
+11c11
+< env SEEDOFF=$SO $EV node allk6.js 12 "$J" > "$O/$N.tmp" 2>"$O/$N.err" && mv "$O/$N.tmp" "$O/$N.txt"
+---
+> env SEEDOFF=$SO $EV node allk7.js 12 "$J" > "$O/$N.tmp" 2>"$O/$N.err" && mv "$O/$N.tmp" "$O/$N.txt"
+
+### run6.sh の xargs の行と run7.sh の xargs の行
+1c1,2
+< xargs -d '\n' -P 4 -n 1 sh -c 'set -f; set -- $0; sh "'"$O"'/one6.sh" "$1" "$2" "$3" "$4"' < "$J"
+---
+> # out6/run6.sh の写し。変えた所：jobs の作り方を mkjobs7.js（node）に移した・one7.sh を呼ぶ。xargs の並びと -P 4 は同じ。
+> xargs -d '\n' -P 4 -n 1 sh -c 'set -f; set -- $0; sh "'"$O"'/one7.sh" "$1" "$2" "$3" "$4"' < jobs7.txt
