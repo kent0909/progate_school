@@ -706,8 +706,8 @@
  },
  "www.jstage.jst.go.jp": {
   "verdict": "gray",
-  "basis": "J-STAGE。robots.txt は User-agent * に /*_pdf だけを禁止（記事の書誌・抄録の頁は許可）。利用規約に自動取得の明示の禁止なし。PDF は robots に従い取らない",
-  "checked": "2026-10-22"
+  "basis": "J-STAGE のオープンアクセスの論文（都市計画論文集）。J-STAGE の利用規約は個人の研究での閲覧を許す。robots.txt は research-fetch が確かめる。原文は入れず要約のみ",
+  "checked": "2026-12-09"
  },
  "www.nishiken.jp": {
   "verdict": "ok",
@@ -2306,13 +2306,13 @@
  },
  "www.inshokuten.com": {
   "verdict": "gray",
-  "basis": "飲食店ドットコム。robots.txt（2026-10-23 取得 r10-robots-www.inshokuten.com）は User-agent:* に /recruit/option/preview/ だけ、ClaudeBot の組は /signup/free だけ Disallow。2026-10-22 の判定と同じ gray。閲覧と要約のみ",
-  "checked": "2026-10-23"
+  "basis": "飲食店ドットコムの物件一覧（足立区・1階）。区ごとの店舗賃料の相場を作るため。前回 403（WANTED.md 2026-10-30）。原文は入れない",
+  "checked": "2026-12-09"
  },
  "san-tatsu.jp": {
   "verdict": "gray",
-  "basis": "サンタツ（さんたつ by 散歩の達人）。robots.txt（2026-10-23 取得 r10-robots-san-tatsu.jp）は空（制限なし）。規約に自動取得の明示的な禁止は確かめていない（目安どおり gray）。記事の単発の閲覧、転載しない",
-  "checked": "2026-10-23"
+  "basis": "さんたつ（散歩の達人の Web 版、交通新聞社）の公開記事。自動取得を明示に禁じる条項は見当たらない（robots.txt は research-fetch が確かめる）。少数を間隔を守って取る。原文は入れず要約のみ",
+  "checked": "2026-12-09"
  },
  "www.j-cast.com": {
   "verdict": "gray",
@@ -2466,8 +2466,8 @@
  },
  "www.city.itabashi.tokyo.jp": {
   "verdict": "gray",
-  "basis": "板橋区の公表統計（平成21年経済センサス基礎調査報告）。区の公表資料で自動取得を明示に禁じる条項は見当たらない。robots.txt は research-fetch が自動で確かめる。原文は入れず数字と要約のみ",
-  "checked": "2026-12-08"
+  "basis": "板橋区の公表統計（町丁目別人口表 平成21年7月1日）。区の公表資料で自動取得を明示に禁じる条項は見当たらない。robots.txt は research-fetch が確かめる。数字のみ使う",
+  "checked": "2026-12-09"
  },
  "www.pref.osaka.lg.jp": {
   "verdict": "gray",
@@ -2483,5 +2483,15 @@
   "verdict": "gray",
   "basis": "厚生労働科学研究成果データベース（国立保健医療科学院）の公開報告書PDF。自動取得を明示に禁じる条項は見当たらない（利用規約頁は未確認）。robots.txt は research-fetch が自動で確かめる。数字と要約のみ",
   "checked": "2026-12-08"
+ },
+ "corp.sbishinseibank.co.jp": {
+  "verdict": "gray",
+  "basis": "SBI新生銀行の公表プレスリリース（会社員のお小遣い調査）。自動取得を明示に禁じる条項は見当たらない。robots.txt は research-fetch が確かめる。原文は入れず数字と要約のみ",
+  "checked": "2026-12-09"
+ },
+ "repository.dl.itc.u-tokyo.ac.jp": {
+  "verdict": "gray",
+  "basis": "東京大学学術機関リポジトリのオープンアクセスの学位論文。自動取得を明示に禁じる条項は見当たらない。robots.txt は research-fetch が確かめる。原文は入れず要約のみ",
+  "checked": "2026-12-09"
  }
 }

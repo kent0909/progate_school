@@ -1,0 +1,10 @@
+{"t": "2026-12-09T15:30:00Z", "query": "準工業地域 町工場 飲食店 食堂 昼 工員 荒川区 OR 墨田区 OR 大田区 定食屋 ラーメン 町工場の町", "used": [], "note": "用途制限の行政資料だけ。町工場の町の飲食店の事例は出なかった"}
+{"t": "2026-12-09T15:30:00Z", "query": "会社員のお小遣い調査 昼食 外食 弁当持参 社員食堂 割合 2025", "used": ["https://corp.sbishinseibank.co.jp/ja/news/news/news20220627103048/main/0/link/220627_OkozukaiSurvey_j.pdf"], "note": "m2r の前提の確かめ。2022年版の昼食の内訳（回数の割合）を取った。業種の分けはない"}
+{"t": "2026-12-09T15:30:00Z", "query": "町工場 職人 昼 定食屋 老舗 大田区 糀谷 OR 蒲田 OR 東糀谷 町工場の街 食堂 記事", "used": [], "note": "蒲田の店の紹介は出たが、町工場で働く人の話はない。大田区の例は取れなかった"}
+{"t": "2026-12-09T15:30:00Z", "query": "住工混在地域 商店街 飲食店 工場従業者 利用 調査 論文 jstage 墨田 OR 大田 OR 荒川 OR 葛飾", "used": ["https://repository.dl.itc.u-tokyo.ac.jp/record/2006317/files/A37582.pdf"], "note": "J-STAGE の PDF は robots.txt で取れない（journalcpij 18_373 を飛ばした）。東大の博士論文を取った"}
+{"t": "2026-12-09T15:30:00Z", "query": "\"町工場\" \"職人\" 定食 ランチ 常連 東日暮里 OR 町屋 OR 東尾久 OR 南千住 食堂 取材", "used": ["https://san-tatsu.jp/articles/296220/", "https://san-tatsu.jp/articles/567556/", "https://san-tatsu.jp/articles/295259/"], "note": "荒川区2件・葛飾区1件の店の記事"}
+{"t": "2026-12-09T15:30:00Z", "query": "さんたつ 町工場 で働く人 食堂 大田区 OR 墨田区 OR 江戸川区 昼 創業", "used": ["https://san-tatsu.jp/collects/316715/"], "note": "墨田区の老舗食堂の記事は工場の話がなく使えなかった。江戸川区・大田区は見つからない"}
+{"t": "2026-12-09T15:30:00Z", "query": "東京23区 区別 店舗 賃料 坪単価 1階 荒川区 足立区 葛飾区 大田区 江戸川区 平均 2025", "used": [], "note": "mRent。飲食店ドットコムの物件一覧だけ（取得の道具に 403）。区ごとの相場の統計は見つからない"}
+{"t": "2026-12-09T15:30:00Z", "query": "アットホーム 貸店舗 募集家賃動向 首都圏 エリア 北千住 OR 蒲田 OR 錦糸町 OR 赤羽 坪単価 1階", "used": [], "note": "アットホームの調査は都心の9エリアだけで、M の区は入らない（既存の rent23 のノートと同じ）"}
+{"t": "2026-12-09T15:30:00Z", "query": "足立区 貸店舗 賃料相場 坪単価 区別 ランキング 23区 店舗 相場 一覧", "used": ["https://www.inshokuten.com/bukken/kanto/bukkens/list/local-23ward/region-11/floor-1"], "note": "物件一覧は 403。mRent の資料は取れなかった"}
+{"t": "2026-12-09T15:30:00Z", "query": "板橋区 町丁目別 世帯と人口 平成21年 OR 2009 住民基本台帳 PDF", "used": ["https://www.city.itabashi.tokyo.jp/kusei/shiryo/toukei/jinko/chocho/1009697.html"], "note": "決定㉓の数え直しのため、経済センサスと同じ日の町丁目の人口を取った"}

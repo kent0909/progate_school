@@ -648,6 +648,14 @@
      "expected": "ledger",
      "excluded": {},
      "parts": []
+    },
+    {
+     "id": "kojo7",
+     "desc": "出店の地図 DESIGN-STATIONMAP-KOJO 版0.7：住工混在の町で飲食店が成り立つ理由と事例（荒川・墨田・大田・板橋・葛飾・江戸川）、働く人の昼の外食の割合（m2r の前提）、区・町の型ごとの店舗賃料（mRent）、板橋の表の数え直し（決定㉓）",
+     "need_notes": true,
+     "expected": "ledger",
+     "excluded": {},
+     "parts": []
     }
    ]
   },

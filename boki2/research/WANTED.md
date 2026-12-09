@@ -47,3 +47,4 @@
 | 2026-11-17 | web/ramencount23/tabelog-or-townpage-ramen-by-station | 食べログ・iタウンページなどの「駅名＋ラーメン」の店の一覧の件数（23区の駅ごと） | 取りに行っていない（規約で自動取得を禁じるサイトが多い見込み。robots・規約は確かめていない）。OpenStreetMap のラーメン店の網羅は23区で経済センサスの76B の28%（ラーメン店だけなら推定で半分強）なので、件数の比べで網羅の偏りを確かめたい。オーナーが数駅（段1・段3・段8 を数駅ずつ）を開いて件数を控えてもらえれば、OSM の駅ごとの数の網羅を確かめられる | 未 |
 | 2026-11-17 | web/ramencount23/truck-driver-meal-place | （資料を見つけられなかった）トラックの運転手・倉庫の作業員が昼の食事をどこでとるか（店・弁当・社員食堂・コンビニ）の割合の調査 | 検索で見つからなかった（国交省・厚労省の調査は拘束時間・休憩の時間だけ）。工場・倉庫の候補地の「勝てる仕組み」の裏づけに要る。業界団体（全日本トラック協会）や物流会社の調査をご存じなら教えてほしい | 未 |
 | 2026-12-08 | web/kojo6/gendai-kawaguchi-machichuka | https://gendai.media/articles/-/165566 | robots.txt が禁じるパス（Disallow: /）。道具が自動で確かめた | 未 |
+| 2026-12-09 | web/kojo7/jstage-cpij-18-373 | https://www.jstage.jst.go.jp/article/journalcpij/18/0/18_373/_pdf/-char/ja | robots.txt が禁じるパス（Disallow: /*_pdf）。道具が自動で確かめた | 未 |
