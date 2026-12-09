@@ -48,10 +48,11 @@ const p13 = (x) => Math.min(...x.c13) >= 25;
 const lok = (v) => v != null && v >= 0.5 && v <= 1.5;
 const broke = (g, s, so, mode, R) => { const k = `${s}_${so}`; const b = baseRun(g, 'K0', k), r = runs[g][k]; if (!b || !r) return null; const bx = b.s7.read[R], rx = r.s7.read[R];
   const L = CHK.filter((c) => c !== '⑪5' && c !== '⑬' && b.passB[c] && !r.passB[c]);
-  if (bx.ok5 && !rx.ok5) L.push('⑪5');
+  if (bx.ok5 && !rx.ok5 && !NO115) L.push('⑪5');
   if (p13(bx) && !p13(rx)) { if (mode === 'as') L.push('⑬'); if (mode === 'tol2' && Math.min(...rx.c13) < Math.min(...bx.c13) - 1) L.push('⑬'); }
   if (mode === 'p13' && lok(bx.lift) && !lok(rx.lift)) L.push("⑬'");
   return L; };
+let NO115 = false; // 12章だけ true（⑪5 を壊れから外して数える。PLAN-after 13.C）
 const judge = (g, mode, R, w) => { const G = runs[g]; const sp = []; const det = [];
   for (const s of SPANS) { const aBr = broke(g, s, 6, mode, R); const nOk = SEEDS.filter((so) => ok4(G[`${s}_${so}`], R, w)).length; const nBr = SEEDS.filter((so) => { const b = broke(g, s, so, mode, R); return b && b.length; }).length;
     const pa = ok4(G[`${s}_6`], R, w) && aBr && !aBr.length, pb = nOk >= 3, pc = nBr <= 2 && aBr && !aBr.length; if (pa && pb && pc) sp.push(SPANL[s]); det.push(`${nOk}/${nBr}`); }
@@ -60,7 +61,7 @@ const judge = (g, mode, R, w) => { const G = runs[g]; const sp = []; const det =
   const v = sp.length === 4 && !/^壊す/.test(c12) ? '通る' : sp.length ? `しだい(${sp.join('・')})` : '通らない';
   return { v, sp, det: det.join(' '), c12, only214: sp.length === 3 && !sp.includes('2.14') };
 };
-const sym = (j) => (j.v === '通る' ? '○' : j.sp.length ? `△${j.sp.map((x) => x.replace('2.14', '2')).join('')}` : '×');
+const sym = (j) => (j.v === '通る' ? '○' : j.sp.length ? `△${j.sp.map((x) => x.replace('2.14', '2')).join(',')}` : '×');
 // 押し出し：工場でない5属性の上位30%の数の、同じ地図・同じ列・同じ並べ方の KO2 との差の負の部分の和
 const push = (g, R) => { const d = []; for (const [k, r] of Object.entries(runs[g])) { const b = baseRun(g, 'KO2', k); if (!b) continue; const rc = r.s7.read[R].c11, bc = b.s7.read[R].c11; d.push(Object.keys(AJ).reduce((t, a) => t + Math.min(0, (rc[a] || 0) - (bc[a] || 0)), 0)); } return d; };
 const attrDiff = (g, R, a) => { const d = []; for (const [k, r] of Object.entries(runs[g])) { const b = baseRun(g, 'KO2', k); if (b) d.push((r.s7.read[R].c11[a] || 0) - (b.s7.read[R].c11[a] || 0)); } return d; };
@@ -108,7 +109,7 @@ P(`- 作った時刻：${new Date().toISOString()}`);
 P('- 名：頭なし＝較正の形・元の地図／F_＝固定の形（P_ref を同じ列の KO2 に固定、M でない候補地は保存から）／T_＝駅を直した地図（決定㉖、out7/maps/tokyo23-stfix7.js）／V_＝版0.6 の組。');
 P('- 並べ方：T＝通し（版0.6 と同じ）／A＝打ち手（M は値段3×営業時間3の9通り、ほかは営業時間3通りの、世界ごとの良いほう。決定㉕）／B＝A に M だけ束（1,180円・量1.3倍）の3通りを足す（P5）。H（時間だけ）は 8章。');
 P('- 読み：上位＝⑪k・⑪m を上位30%で／黒字＝⑪k・⑪m を「12の世界の平均の利益＞0」で（H1m・H2m は上位30%のまま。決定㉑）。');
-P('- 当てはめの記号：○＝通る（4つの段の比で (a)〜(c) を満たし ⑫a を壊さない）／△＋段の比＝その段の比だけ満たす（2＝2.14）／×＝どの段の比も満たさない。1つの升に ⑬ の3通り（書き手のまま／余白2／⑬\'）を「/」で並べる。');
+P('- 当てはめの記号：○＝通る（4つの段の比で (a)〜(c) を満たし ⑫a を壊さない）／△＋段の比＝その段の比だけ満たす（2＝2.14。「,」で区切る）／×＝どの段の比も満たさない。1つの升に ⑬ の3通り（書き手のまま／余白2／⑬\'）を「/」で並べる。');
 P('');
 // ---- 自分の確かめ：T の並べ方で、SUMMARY7 から数えた4本・⑬・⑪5 が SUMMARY5 の pass5・passB と同じか
 { let n = 0, d4 = 0, d13 = 0, d5 = 0; const ex = []; for (const g of grps) for (const [k, r] of Object.entries(runs[g])) { n++; const x = r.s7.read.T;
@@ -147,6 +148,8 @@ for (const g of Object.keys(V)) { const all = Object.entries(V[g]).flatMap(([k, 
   const posOnly = MODES.flatMap((m, i) => READS.map((R) => V[g][`${R}pos`][i].v === '通る' && V[g][`${R}top`][i].v !== '通る')).filter(Boolean).length;
   P(`| ${g} | ${pass.length} | ${pass.length === 18 ? 'はい' : 'いいえ'} | ${all.every((x) => !x.j.sp.length) ? 'はい' : 'いいえ'} | ${V[g].Ttop.every((j) => j.v === '通る') ? 'はい' : 'いいえ'} | ${posOnly} | ${all.filter((x) => x.j.only214).length} |`); }
 P('');
+// ---- 12章（PLAN-after 13.C。出力を見たあとに足した数え。判定は変えない）：⑪5 を壊れから外すと「通る」の数がいくつ変わるか（6-9 ⑪5 の余白の材料）
+const sec12 = []; { NO115 = true; for (const g of Object.keys(V)) { let n0 = 0, n1 = 0; for (const R of READS) for (const w of WINS) MODES.forEach((m, i) => { if (V[g][`${R}${w}`][i].v === '通る') n0++; if (judge(g, m, R, w).v === '通る') n1++; }); sec12.push(`| ${g} | ${n0} | ${n1} | ${n1 - n0} |`); } NO115 = false; }
 P('## 4. 勝つ M の名（20列で上位30%に入った列の数。T と A）');
 P('');
 P('| 組 | T：名（列の数） | A：名（列の数） | T で入った名の数 |');
@@ -220,4 +223,6 @@ P('');
   for (const [a, b] of pairs) { let n = 0, same = 0; const diff = []; for (const s of SPANS) for (const so of SEEDS) { const x = rd(path.join(D7, `${a}_${s}_so${so}.txt`)), y = rd(path.join(DXR, `${b}_${s}_so${so}.txt`)); if (!x || !y) continue; n++; const cut = (t) => t.split('\n').filter((l) => !/^SUMMARY[67] /.test(l) && !/^地図全体の較正/.test(l)).join('\n'); if (cut(x) === cut(y)) same++; else diff.push(`${s}_${so}`); }
     P(`| ${a} | ${b} | ${n} | ${same} | ${diff.slice(0, 6).join('・') || '—'} |`); } }
 P('');
+P('## 12. ⑪5 の余白の材料（PLAN-after 13.C。出力を見たあとに足した数え。判定は 2・3章のまま）：18の数え方のうち「通る」の数を、⑪5 を壊れの検査から外して数え直す');
+P(''); P('| 組 | 通る／18（2章の判定） | ⑪5 を外すと | 差 |'); P('|---|---|---|---|'); for (const l of sec12) P(l); P('');
 process.stdout.write(out.join('\n') + '\n');
