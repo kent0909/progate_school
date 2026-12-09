@@ -51,6 +51,10 @@ const dataOf = (g) => {
   if (/mA_a08/.test(g)) L.push('a 0.8＝地図のメッシュ（M≈住宅地）');
   if (/mA_a05/.test(g)) L.push('a 0.5＝板橋区の町丁目の表');
   if (/mA_a07/.test(g)) L.push('a 0.7＝資料なし（間の点）');
+  // 条件つきの形（c4-cD＝m8・cW＝m2・cE＝m7）は名に m の番号がないので、ここで足す（出力を見たあとに直した：PLAN-after 12.C）
+  if (/_cD_/.test(g)) L.push('cD＝m8 を住む人の多い M だけ（day は地図のメッシュ）。強さ k の値は資料なし');
+  if (/_cW_/.test(g)) L.push('cW＝m2 を働き手の多い M だけ（W は地図のメッシュ）。b の値は資料なし');
+  if (/_cE_/.test(g)) L.push('cE＝m7 をラーメン店のない M だけ（OSM）。e の値は資料なし');
   if (/m8|m9/.test(g)) L.push('m8/m9：向き（M は住宅地に近い）は地図のメッシュにある。強さ k の値は資料なし');
   if (/m1(?!0)/.test(g)) L.push('m1：外で食べる約5〜15%（論文の図の目読み）。m_C の値とは結んでいない');
   if (/m2/.test(g)) L.push('m2：工場の中で食べる昼が多い（論文の図）。b の値は資料なし');
