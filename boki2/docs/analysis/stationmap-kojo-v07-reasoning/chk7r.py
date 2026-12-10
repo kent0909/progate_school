@@ -226,5 +226,16 @@ P('\n## 10. mJ1（元較正）の 4.5 の列ごとの壊れ（T・書き手の�
 for so in SEEDS:
     P(f'- s45 seed {so}：4本 T上位 {ok4(runs["mJ1"][("s45", so)], "T", "top")}、壊れ（書き手のまま）{broke("mJ1", ("s45", so), "as", "T")}、（余白2）{broke("mJ1", ("s45", so), "tol2", "T")}')
 
+
+# 11章：打ち手で救える名（A では10列以上、T では5列以下）。遊ぶ人の工夫が勝ち負けを分ける町の数
+out.append('\n## 11. 打ち手で救える M の名（A で10列以上入り、T では5列以下）と、M の上位30% の A−T（中央）')
+out.append('| 組 | 救える名の数 | 名（T 列→A 列） | M の上位30% T→A（中央） |')
+out.append('|---|---|---|---|')
+for g in ['KO2', 'T_KO2', 'mJ1', 'T_mJ1', 'P3a', 'T_P3a', 'P4b', 'T_P4b', 'm2r', 'T_m2r', 'm1r', 'T_m1r', 'mJo_F', 'V_C2_m8c_k075', 'T_V_C2_m8c_k075', 'V_C4_cD_k075', 'T_V_C4_cD_k075', 'V_A_m8_mid', 'T_V_A_m8_mid', 'V_C3_m4r07_m8k05', 'T_V_C3_m4r07_m8k05']:
+    if g not in runs: continue
+    t, a = winners(g, 'T'), winners(g, 'A')
+    sv = [(n, t.get(n, 0), a[n]) for n in a if a[n] >= 10 and t.get(n, 0) <= 5]
+    mt = st.median([runs[g][k]['s7']['read']['T']['mTop'] for k in runs[g]]); ma = st.median([runs[g][k]['s7']['read']['A']['mTop'] for k in runs[g]])
+    out.append(f'| {g} | {len(sv)} | {"・".join(f"{n} {x}→{y}" for n, x, y in sv) or "—"} | {mt:g}→{ma:g} |')
 if __name__ == '__main__':
     print('\n'.join(out))
