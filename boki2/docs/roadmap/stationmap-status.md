@@ -2,11 +2,11 @@
 
 ゴール：東京23区の駅エリアの地図から出店立地を選ぶ仕様を、オーナーの決定どおりに決めきり（設計書 DESIGN-STATIONMAP 版0.8）、データ・画面・測る道具を Codex が実装し、正本の測定で検査を通して boki2-quest に取り込む
 
-判定した時刻：2026-12-10T09:01:32.012Z（`node boki2/tools/roadmap.js` の出力。手で書き換えない）
+判定した時刻：2026-12-10T12:01:31.176Z（`node boki2/tools/roadmap.js` の出力。手で書き換えない）
 
 | # | 段 | 工程 | 担当 | 確かめる人 | 受け入れの基準 | 状態 | 判定の材料 |
 |---|---|---|---|---|---|---|---|
-| P1 | 版0.7 | out7 の試し 4,060本を全部回す | Opus 5.5（L7 担当 a27db5e571d1d01ee） | スクリプト | SUMMARY7 のある出力が jobs7.txt の行数と同じ・中身のある .err 0 | **いま** | check：出力 2744/4060・.err 0 |
+| P1 | 版0.7 | out7 の試し 4,060本を全部回す | Opus 5.5（L7 担当 a27db5e571d1d01ee） | スクリプト | SUMMARY7 のある出力が jobs7.txt の行数と同じ・中身のある .err 0 | **いま** | check：出力 3152/4060・.err 0 |
 | P2 | 版0.7 | 版0.7 の成果（表・指摘への答え evid7・設計書 0v7 章・依頼書2本の直し） | Opus 5.5（L7 担当） | スクリプト → Fable | 設計書に「## 0v7」の章・evid7-table.js が落ち0・report-check ✓・research-check エラー0 | 待ち | check |
 | P3 | 版0.7 | 司令塔の確かめ（table7 の再現・本数・PLAN 13章の先後・evid7・回し直し3本） | Fable 5.2（司令塔） | — | out7/fable-check7.md に7項目の結果と回し直した3本の名 | 待ち | check |
 | P4 | 版0.7 | 版0.7 の事実の判定と論証の検査（別の Opus 2人） | Opus 5.5 ×2（書き手と別・互いに別） | Fable（台本の抜き取り回し直し） | audit/STATIONMAP-KOJO-v07-judge.md と -v07-reasoning.md。根拠の行・台本つき | 待ち | check |
