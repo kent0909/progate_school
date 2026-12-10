@@ -129,3 +129,58 @@ const head = doc[hd].split('|').slice(1, -1).map(x => x.trim());
 const rowOf = k => doc.slice(hd, hd + 7).find(l => l.trim().startsWith('| ' + k)).split('|').slice(1, -1).map(x => parseFloat(x));
 const r15 = rowOf('15〜30%'), r5 = rowOf('5%未満');
 for (let i = 2; i < head.length; i++) p(`- ${head[i]}：${r15[i]} ÷ ${r5[i]} ＝ ${(r15[i] / r5[i]).toFixed(3)}`);
+p('');
+// 9章 押し出しの「差し引き」の意味（K19・K29）。上位30% の枠は 294 で決まっているので、M でない5属性の差の和＝−（工場25 の差）になるはず
+p('## 9章 差し引き＝−（工場25 の上位30% の KO2 との差）の確かめ（全部の組・列・並べ方 T・A）');
+{
+  let n = 0, bad = 0, tot = new Set();
+  for (const set of sets) for (const r of cols(set)) for (const X of ['T', 'A']) {
+    const k = row(L.ko2of(set), r.tier, r.seed);
+    if (!k || !r.rd[X] || !k.rd[X]) continue;
+    const s = Object.values(r.rd[X].c11).reduce((a, b) => a + b, 0); tot.add(s);
+    let net = 0; for (const a of L.NON_M5) net += r.rd[X].c11[a] - k.rd[X].c11[a];
+    const dk = r.rd[X].c11.kojo - k.rd[X].c11.kojo;
+    n++; if (net !== -dk) bad++;
+  }
+  p(`- 升（組×列×並べ方）${n}・差し引き≠−工場25の差 ${bad}・上位30% の合計の値 ${[...tot].join('・')}`);
+  p('- 工場25 の差＝M の差＋湾岸の差。湾岸の差は中央0（1章）なので、差し引きは「M が取った分」とほぼ同じ。減りだけ−差し引き＝M でない5属性どうしの入れかわり');
+}
+p('');
+// 10章 資料集め kojo7 の検索の文に出る区の名（K37・K60）
+p('## 10章 research/searches/kojo7.jsonl の検索の文に出る区の名（回数）');
+{
+  const lines = fs.readFileSync(path.join(__dirname, '..', '..', '..', 'research', 'searches', 'kojo7.jsonl'), 'utf8').trim().split('\n').map(l => JSON.parse(l));
+  const wards = ['千代田', '足立', '荒川', '江東', '江戸川', '台東', '品川', '大田', '北区', '墨田', '葛飾', '板橋'];
+  const mW = ['千代田', '足立', '荒川', '江東', '江戸川', '台東', '品川', '大田', '北区'];
+  p(`- 検索の行 ${lines.length}`);
+  for (const w of wards) {
+    const c = lines.filter(l => l.query.includes(w)).length;
+    p(`- ${w}${mW.includes(w) ? '（M の区）' : ''}：${c}`);
+  }
+}
+p('');
+// 11章 Afix（全部の世界で1つに決めた打ち手）の M の上位30% の中央（W27）
+p('## 11章 Afix の M の上位30%（20列の中央（最小〜最大））');
+for (const s of ['T_mJ1', 'T_P3a', 'T_P3b', 'T_P4a', 'T_P4b', 'T_m2r', 'T_m1r', 'T_V_A_m8_mid', 'T_V_C2_m8c_k075', 'T_V_C3_m4r07_m8k05', 'T_V_C4_cD_k075', 'T_V_C4_floor_m8k075', 'mJ1', 'P4b', 'm2r']) {
+  const c = cols(s); if (!c.length || !c[0].afix) { p(`- ${s}：—`); continue; }
+  p(`- ${s}：Afix ${rng(c.map(r => r.afix.mTop))}・A ${rng(c.map(r => r.rd.A.mTop))}`);
+}
+p('');
+// 12章 T_P3a の A（直した地図・較正）の 7.9 の列ごと（W26）
+p('## 12章 T_P3a・T_mJ1 の A：段の比ごとの4本（上位）と壊れ（書き手のまま）');
+for (const s of ['T_P3a', 'T_mJ1']) for (const t of L.TIERS) {
+  const parts = L.SEEDS.map(sd => { const r = row(s, t, sd); const f = L.four(r, 'A', 'top'); const b = L.brokeList(s, t, sd, 'A', 'w'); return `${sd}:${f.k ? 'k' : '-'}${f.m ? 'm' : '-'}${f.h1 ? '1' : '-'}${f.h2 ? '2' : '-'}${b.length ? '/' + b.join('+') : ''}`; });
+  p(`- ${s} ${L.TNAME[t]}：${parts.join(' ')}（k＝⑪k・m＝⑪m・1＝H1m・2＝H2m が ○、/ のあとは壊れ）`);
+}
+p('');
+// 13章 ⑪5 の ○ と「余白≧0」が列ごとに同じか（全部の組・列・並べ方 T・A。K55 の定義を依頼書に書く前の確かめ）
+p('## 13章 ⑪5 の ○ と 余白≧0 の列ごとの一致（全部の組×20列×T・A）');
+{
+  let n = 0, bad = 0;
+  for (const set of Object.keys(db).map(k => k.split('|')[0]).filter((v, i, a) => a.indexOf(v) === i)) for (const r of cols(set)) for (const X of ['T', 'A']) {
+    if (!r.rd[X]) continue;
+    const m = Math.min(...Object.keys(line).map(a => r.rd[X].c11[a] - line[a]));
+    n++; if ((m >= 0) !== !!r.rd[X].ok5) bad++;
+  }
+  p(`- 升 ${n}・食い違い ${bad}`);
+}
