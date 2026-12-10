@@ -34,9 +34,9 @@
     {
       "id": "P5", "phase": "版0.7", "title": "検査の指摘の直し（版0.7.1）と直りの確かめ",
       "owner": "Opus 5.5（書き手・検査役と別）", "verifier": "Fable",
-      "accept": "設計書に「## 0v71」の章・指摘の全部に1行ずつ・report-check ✓",
+      "accept": "設計書に「## 0v71」の章・指摘の全部に1行ずつ・report-check ✓・試し out71 の420本が全部出て .tmp 0・司令塔の確かめ fable-check71.md",
       "deps": ["P4"],
-      "check": "grep -q '^## 0v71' boki2/docs/DESIGN-STATIONMAP-KOJO.md && node boki2/tools/report-check.js boki2/docs/DESIGN-STATIONMAP-KOJO.md >/dev/null"
+      "check": "grep -q '^## 0v71' boki2/docs/DESIGN-STATIONMAP-KOJO.md && node boki2/tools/report-check.js boki2/docs/DESIGN-STATIONMAP-KOJO.md >/dev/null && test $(ls boki2/docs/analysis/stationmap-kojo-v071/out71/*.txt | wc -l) -ge 420 && ! ls boki2/docs/analysis/stationmap-kojo-v071/out71/*.tmp >/dev/null 2>&1 && test -s boki2/docs/analysis/stationmap-kojo-v071/fable-check71.md"
     },
     {
       "id": "P6", "phase": "決める", "title": "司令塔が決める（D10・D11・⑬の数え方・「勝てる」の読み・mJ の採否・「出せない」の規則）",
