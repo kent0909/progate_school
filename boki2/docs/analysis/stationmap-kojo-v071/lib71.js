@@ -18,14 +18,14 @@ const k0of = set => (isT(set) ? 'T_K0' : 'K0');
 const ko2of = set => (isT(set) ? 'T_KO2' : 'KO2');
 
 // 4本（⑪k・⑪m・H1m・H2m）。rdg＝'top'（上位）か 'pos'（黒字）
-function four(r, X, rdg) {
+function four(r, X, rdg, opt = {}) {
   const x = r.rd[X];
   const k = rdg === 'top' ? x.kTop : x.kPos;
   const m = rdg === 'top' ? x.mTop : x.mPos;
   const h2 = x.H2 && x.H2.F != null && x.H2.W != null && x.H2.F < 0.85 && x.H2.W < 0.85;
-  return { k: k >= 3, m: m >= 2, h1: x.mTop <= Math.floor(r.mN / 2), h2: !!h2 };
+  return { k: k >= 3, m: m >= 2, h1: x.mTop <= (opt.h1max != null ? opt.h1max : Math.floor(r.mN / 2)), h2: !!h2 };
 }
-const fourOk = (r, X, rdg) => { const f = four(r, X, rdg); return f.k && f.m && f.h1 && f.h2; };
+const fourOk = (r, X, rdg, opt = {}) => { const f = four(r, X, rdg, opt); return f.k && f.m && f.h1 && f.h2; };
 
 // 壊れ：同じ段の比・seed・地図・並べ方の K0 で○の検査が、組で×
 function brokeList(set, t, s, X, mode, opt = {}) {
@@ -46,8 +46,8 @@ function brokeList(set, t, s, X, mode, opt = {}) {
 // 段の比ごとの当てはめ (a)〜(d)
 function tierOk(set, t, X, rdg, mode, opt = {}) {
   const r6 = row(set, t, 6);
-  const a = fourOk(r6, X, rdg) && brokeList(set, t, 6, X, mode, opt).length === 0;
-  const b = SEEDS.filter(s => fourOk(row(set, t, s), X, rdg)).length >= 3;
+  const a = fourOk(r6, X, rdg, opt) && brokeList(set, t, 6, X, mode, opt).length === 0;
+  const b = SEEDS.filter(s => fourOk(row(set, t, s), X, rdg, opt)).length >= 3;
   const c = brokeList(set, t, 6, X, mode, opt).length === 0 && SEEDS.filter(s => brokeList(set, t, s, X, mode, opt).length > 0).length <= 2;
   let d = true;
   if (t === '79') {
