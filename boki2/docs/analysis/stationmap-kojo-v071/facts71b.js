@@ -120,3 +120,12 @@ for (const s of ['K0', 'KO2', 'mJ1', 'T_K0', 'T_mJ1', 'P4b', 'm2r']) {
   const okT = cols(s).filter(r => r.rd.T.ok5).length;
   p(`- ${s}：T ${rng(m)}（⑪5 ○ ${okT}/20、余白≧0 ${m.filter(v => v >= 0).length}/20）・A ${rng(a)}`);
 }
+p('');
+// 8章 板橋の表（設計書 0v7.2.1 の表）の 15〜30% ÷ 5%未満の比（K34）。設計書の表の升から数える
+p('## 8章 板橋の表の比（15〜30% の中央 ÷ 5%未満の中央。設計書 0v7.2.1 の表の升から）');
+const doc = fs.readFileSync(path.join(__dirname, '..', '..', 'DESIGN-STATIONMAP-KOJO.md'), 'utf8').split('\n');
+const hd = doc.findIndex(l => l.startsWith('  | 製造業の割合'));
+const head = doc[hd].split('|').slice(1, -1).map(x => x.trim());
+const rowOf = k => doc.slice(hd, hd + 7).find(l => l.trim().startsWith('| ' + k)).split('|').slice(1, -1).map(x => parseFloat(x));
+const r15 = rowOf('15〜30%'), r5 = rowOf('5%未満');
+for (let i = 2; i < head.length; i++) p(`- ${head[i]}：${r15[i]} ÷ ${r5[i]} ＝ ${(r15[i] / r5[i]).toFixed(3)}`);
