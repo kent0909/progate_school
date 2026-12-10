@@ -190,3 +190,29 @@ p('## 14章 H1m の線（M の上位30% ≦ x）を 9・10・11 にしたとき�
 for (const s of ['T_mJ1', 'T_P4a', 'T_P4b', 'T_P3a', 'T_m2r', 'T_V_A_m8_mid']) {
   p(`- ${s}：` + [9, 10, 11].map(h => `≦${h} ` + L.MODES.map(m => L.cell(s, 'A', 'top', m, { h1max: h })).join('/')).join('｜'));
 }
+
+// 15章 面白さの2つの数（救える名・いつも勝つ名）と、H1m の線が A の升をいくつ落とすか（0v71.9 の材料）
+p('');
+p('## 15章 救える名・いつも勝つ名と、H1m（≦9）が落とす A の升（A の6升＝上位・黒字×⑬ 3通り。「線なし」は H1m を外した数え。判定は線ありのまま）');
+p('| 形の組 | 救える | いつも | A の○ 線あり/6 | A の○ 線なし/6 | 線で落ちる升 | A で M が9を越える列/20 |');
+p('|---|---|---|---|---|---|---|');
+for (const s of ['mJ1', 'T_mJ1', 'P3a', 'T_P3a', 'P4b', 'T_P4b', 'P4a', 'T_P4a', 'm2r', 'T_m2r', 'm1r', 'T_m1r', 'V_A_m8_mid', 'T_V_A_m8_mid', 'V_C2_m8c_k075', 'T_V_C2_m8c_k075', 'V_C3_m4r07_m8k05', 'T_V_C3_m4r07_m8k05', 'V_C4_cD_k075', 'T_V_C4_cD_k075', 'V_C4_floor_m8k075', 'T_V_C4_floor_m8k075']) {
+  if (!L.has(s)) { p(`| ${s} | — | — | — | — | — | — |`); continue; }
+  const t = L.nameCols(s, 'T'), a = L.nameCols(s, 'A');
+  const always = Object.values(t).filter(v => v === 20).length;
+  const names = new Set([...Object.keys(t), ...Object.keys(a)]);
+  const rescue = [...names].filter(n => (a[n] || 0) >= 10 && (t[n] || 0) <= 5).length;
+  const on = L.passCount(s, ['A']), off = L.passCount(s, ['A'], ['top', 'pos'], L.MODES, { h1max: 99 });
+  const over = L.cols(s).filter(r => r.rd.A.mTop > Math.floor(r.mN / 2)).length;
+  p(`| ${s} | ${rescue} | ${always} | ${on} | ${off} | ${off - on} | ${over} |`);
+}
+
+// 16章 直した地図の A で落ちる理由の分け（H1m＝勝ちすぎ・H2m＝暗記。どちらも面白さの理由で置いた線）。A の6升の ○ の数
+p('');
+p('## 16章 A の6升の ○ の数：線の外し方ごと（両方あり／H1m なし／H2m なし／両方なし。判定は両方ありのまま）');
+for (const s of ['mJ1', 'T_mJ1', 'P4a', 'T_P4a', 'P4b', 'T_P4b', 'P3a', 'T_P3a', 'm2r', 'T_m2r', 'T_V_A_m8_mid', 'm1r', 'T_m1r', 'V_A_m8_mid', 'KO2', 'T_KO2']) {
+  const n = o => L.passCount(s, ['A'], ['top', 'pos'], L.MODES, o);
+  const c = L.cols(s);
+  const h2f = c.filter(r => !L.four(r, 'A', 'top').h2).length;
+  p(`- ${s}：${n({})}／${n({ h1max: 99 })}／${n({ h2off: true })}／${n({ h1max: 99, h2off: true })}｜A で H2m が × の列 ${h2f}/20`);
+}
