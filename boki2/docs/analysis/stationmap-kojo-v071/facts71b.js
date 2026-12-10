@@ -216,3 +216,12 @@ for (const s of ['mJ1', 'T_mJ1', 'P4a', 'T_P4a', 'P4b', 'T_P4b', 'P3a', 'T_P3a',
   const h2f = c.filter(r => !L.four(r, 'A', 'top').h2).length;
   p(`- ${s}：${n({})}／${n({ h1max: 99 })}／${n({ h2off: true })}／${n({ h1max: 99, h2off: true })}｜A で H2m が × の列 ${h2f}/20`);
 }
+
+// 17章 黒字の読みの4本の中身（K54：工場25 の黒字の数 kPos と M の黒字の数 mPos。lib71.js four は rdg='pos' で kPos≧3・mPos≧2）
+p('');
+p('## 17章 黒字の読み：工場25 の黒字の数（kPos）と M の黒字の数（mPos）の20列の中央（最小〜最大）と、kPos≧3 の列（T）');
+for (const s of ['KO2', 'T_KO2', 'mJ1', 'T_mJ1', 'm2r', 'V_A_m8_mid']) {
+  const c = L.cols(s);
+  const r3 = a => { const m = L.median(a); return `${m}（${Math.min(...a)}〜${Math.max(...a)}）`; };
+  p(`- ${s}：kPos ${r3(c.map(r => r.rd.T.kPos))}・kPos≧3 の列 ${c.filter(r => r.rd.T.kPos >= 3).length}/20｜mPos ${r3(c.map(r => r.rd.T.mPos))}`);
+}

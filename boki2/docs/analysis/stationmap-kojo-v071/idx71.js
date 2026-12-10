@@ -114,5 +114,5 @@ if (fill) fs.writeFileSync(DOCS.DESIGN, doc.join('\n'));
   let n71 = 0, n5 = 0;
   for (let k = a; k < b; k++) if (/第一の候補|勧める/.test(doc[k])) n71++;
   for (let k = i; k < j; k++) if (/第一の候補|勧める/.test(doc[k])) n5++;
-  p(`- 「第一の候補」「勧める」のある行：0v71 章 ${n71}（うち 0v71.5 ＝0v7.12 の直し ${n5}）`);
+  p(`- 勧めの語（2つ。正規表現は台本の5）のある行：0v71 章 ${n71}（うち 0v71.5 ＝0v7.12 の直し ${n5}）`);
 }
