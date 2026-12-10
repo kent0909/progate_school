@@ -97,6 +97,7 @@
     |---|---|---|---|---|
     | L7 | 版0.7（検査の直し・mJ の詰め・探し直し out7/） | Opus 5.5（版0.6 の書き手・検査役と別） | 上のとおり。evid7 落ち0・回していない本数0・PLAN 13章が先 | Fable（表の再現・回し直し3本）→ 別の Opus 2人 |
     | G | データと画面の直し | ChatGPT（Codex） | 依頼書（版0.7 で直す） | Fable。検査と決定のあと |
+    - **12/10 工程表と見回りの自動化**（オーナーの依頼「本案件のプロジェクト工程表作って、ゴールに向かって自走・管理自動化してほしい」）：工程表は `docs/roadmap/STATIONMAP-ROADMAP.md`（P1〜P11）、正本は `stationmap.json`。状態は `node boki2/tools/roadmap.js --write` が道具で判定する（manual の工程は `stationmap-state.json` のコミットの実在で判定）。定期の見回り（3時間ごと、trig_01Jgu3zchbdZaYeABakU2GBi）が NEXT の工程に手を打つ。オーナー待ちは P7・P9・P11。12/10 にオーナーの「ステイ」→「解除」があった。同じ日に、この会話のモデルがオーナーの操作で Opus 5.5 に替わった。
     | B | 道具の作業と正本の測定 | ChatGPT（Codex。オーナーが文面を渡す） | 依頼書＋ADD1 | Fable → 別の Opus 2人。まだ始まっていない |
 
     - **11/25 作業 F の成果（コミット 737d59e。検査中）**：`DESIGN-STATIONMAP-KOJO.md` 版0.3、依頼書の案 `CODEX-TASK-stationmap-data-kojo.md`、試し `analysis/stationmap-kojo-draft/out3/`（324本）。司令塔が回し直して一致：規則の表（`rulesk.js`）・地図 L_P2a・表（`tablek3.js`）・試し A_KO_s79。report-check ✓、research-check エラー0。**都合の悪い結果**：オーナーが選んだ組（昼の働き手 m_C 1.93＋競合の空白＋広い店＋夜勤の夜）では、上位3割の工場は 1/25（東雲2丁目だけ、段の比4つとも。7.9 の seed 5つで 1〜2）。湾岸を別の種類にした線 ⑪w（2か所以上）は今の地図で8列とも 1/7。「出せない」の規則9案のうち A（法令＋文）・U（全部）は湾岸が1・0か所になり2つの決定と両立しない。入れ替え先のない駅（新木場・辰巳・東京ビッグサイト・台場）がある。**いま**：別の Opus 2人が検査中（事実の判定 → `audit/STATIONMAP-KOJO-v03-judge.md`、論証の検査 → `audit/STATIONMAP-KOJO-v03-reasoning.md`。版0.2 の再検査も兼ねる）。**次**：検査書を司令塔が確かめる → 直し（別の Opus）→ 司令塔が決めること（規則・入れ替えの手順・データの持ち方・種類の名・⑪w の線）と、オーナーに聞くこと（勝つ工場が1か所でよいか等）を分けて、オーナーに問う → 作業 G を Codex に
