@@ -1,0 +1,122 @@
+// facts71b.js — 判定役の軽い行（K3・K20・K24・K28・K32・K66 など）を自分で数える。
+// 使い方：node parse71.js && node facts71b.js > facts71b.md
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const L = require('./lib71.js');
+const { db, has, cols, median, row } = L;
+const p = s => console.log(s);
+const rng = a => `${median(a)}（${Math.min(...a)}〜${Math.max(...a)}）`;
+p('# facts71b（版0.7.1 の直し役の台本 facts71b.js の出力）');
+
+// 1章 湾岸の上位30% の差（T・A）が0でない列を持つ組（K3）
+p('## 1章 湾岸の上位30% の KO2 との差：中央が0でない組と、0でない列のある組（T・A）');
+const sets = [...new Set(Object.values(db).map(r => r.set))].filter(s => !/K0$|KO2$/.test(s));
+const nz = [], medNz = [];
+for (const s of sets) {
+  const c = cols(s), k = cols(L.ko2of(s));
+  for (const X of ['T', 'A']) {
+    const d = c.map((r, i) => r.rd[X].wTop - k[i].rd[X].wTop);
+    if (median(d) !== 0) medNz.push(`${s}${X}`);
+    if (d.some(v => v !== 0)) { nz.push(s); break; }
+  }
+}
+p(`- 差の中央が0でない（組×並べ方）：${medNz.length}`);
+p(`- 0でない列のある組：${nz.length}（うち P6 ${nz.filter(s => /P6/.test(s)).length}）：${nz.join('・')}`);
+p('');
+
+// 2章 属性ごとの差（P6_mJ1_s030 の商業など。K20）
+p('## 2章 属性ごとの上位30% の KO2 との差（T、20列の中央）');
+for (const s of ['mJ1', 'P6_mJ1_s030', 'P6_KO2_s030']) {
+  const c = cols(s), k = cols(L.ko2of(s));
+  p(`- ${s}：` + L.NON_M5.map(a => `${a} ${median(c.map((r, i) => r.rd.T.c11[a] - k[i].rd.T.c11[a]))}`).join('・'));
+}
+p('');
+
+// 3章 暗記 (i)：seed 6 で上位30% の世界がいちばん多い2か所を覚え、seed 18〜54 で当たり
+// 同じ数で2か所が決まらないときは、当たりの最小と最大を両方出す（平均の利益の順は出力にないため）
+p('## 3章 暗記 (i)（T の top30 から。段の比ごと、%。同じ数の決まらない所は最小〜最大）');
+const cnt = ch => parseInt(ch, 36);
+function memo(set, t, g) {
+  const r6 = row(set, t, 6);
+  const idx = [...r6.grp].map((c, i) => (c === g ? i : -1)).filter(i => i >= 0);
+  const vals = idx.map(i => ({ i, v: cnt(r6.top30[i]) })).sort((a, b) => b.v - a.v);
+  if (vals.length < 2) return null;
+  const v2 = vals[1].v;
+  const sure = vals.filter(x => x.v > v2), tie = vals.filter(x => x.v === v2);
+  const need = 2 - sure.length;
+  const combos = [];
+  const pick = (start, acc) => { if (acc.length === need) { combos.push(acc); return; } for (let j = start; j < tie.length; j++) pick(j + 1, [...acc, tie[j]]); };
+  pick(0, []);
+  if (combos.length > 200) combos.length = 200;
+  const hits = combos.map(cb => {
+    const ch = [...sure, ...cb].map(x => x.i);
+    const per = [18, 30, 42, 54].map(s => { const r = row(set, t, s); return ch.reduce((a, i) => a + cnt(r.top30[i]), 0) / 24; });
+    return 100 * per.reduce((a, b) => a + b, 0) / 4;
+  });
+  return [Math.min(...hits), Math.max(...hits)];
+}
+const f1 = x => (x == null ? '—' : x[0].toFixed(0) === x[1].toFixed(0) ? x[0].toFixed(0) : `${x[0].toFixed(0)}〜${x[1].toFixed(0)}`);
+const ATT = { w: '湾岸', o: '事務所', s: '商業', t: '商店街', j: '住宅地', h: '繁華街' };
+for (const base of ['KO2', 'T_KO2']) {
+  p(`- ${base} の基準（M 以外の6属性）：` + L.TIERS.map(t => `${L.TNAME[t]}：` + Object.keys(ATT).map(g => `${ATT[g]} ${f1(memo(base, t, g))}`).join('・')).join('｜'));
+}
+const mid = x => (x[0] + x[1]) / 2;
+const diffRow = set => L.TIERS.map(t => { const m = memo(set, t, 'm'); if (!m) return '—'; const b = median(Object.keys(ATT).map(g => mid(memo(L.ko2of(set), t, g)))); return `${f1(m)}（差 ${(mid(m) - b).toFixed(0)}）`; }).join('・');
+const V6 = sets.filter(s => /^V_/.test(s));
+for (const s of ['KO2', 'mJ1', 'T_mJ1', 'm2r', 'P4b', 'P6_mJ1_s010', 'P6_mJ1_s020', 'P6_mJ1_s030']) p(`- ${s} の M（2.14・4.5・6.5・7.9）：${diffRow(s)}`);
+// 差が正になる組（元較正の57行の対象：V_ と新しい組）
+const posList = [];
+let allNeg = 0, anyPos = 0;
+const rows57 = ['KO2', 'mJ1', 'm1r', 'm2r', 'm1m2r', 'P3a', 'P3b', 'P4a', 'P4b', ...V6, 'P6_KO2_s010', 'P6_KO2_s020', 'P6_KO2_s030', 'P6_mJ1_s010', 'P6_mJ1_s020', 'P6_mJ1_s030', ...['C', 'F', 'P', 'R', 'X'].flatMap(x => ['mJo_' + x, 'mJx_' + x])];
+for (const s of rows57) {
+  const d = L.TIERS.map(t => { const m = memo(s, t, 'm'); const b = median(Object.keys(ATT).map(g => mid(memo(L.ko2of(s), t, g)))); return mid(m) - b; });
+  const pos = d.map((v, i) => (v > 0 ? L.TNAME[L.TIERS[i]] : null)).filter(Boolean);
+  if (pos.length) { anyPos++; posList.push(`${s}（${pos.join(',')}）`); } else allNeg++;
+}
+p(`- 表の57行で、4つとも負（0以下）：${allNeg}・正が1つ以上：${anyPos}：${posList.join('・')}`);
+p('');
+
+// 4章 hitM（無作為に M を1つ選んで上位30% に入る割合）
+p('## 4章 hitM（SUMMARY5、%）');
+for (const s of ['mJ1', 'T_mJ1']) { const c = cols(s); p(`- ${s}：全列 ${rng(c.map(r => r.hitM))}・seed 6 の4列 ${c.filter(r => r.seed === 6).map(r => r.hitM).join('・')}`); }
+p('');
+
+// 5章 P_ref の比（較正の形の組 ÷ 同じ地図・列の KO2）
+p('## 5章 P_ref の比（較正の形の組 ÷ 同じ地図・列の KO2）');
+const ratios = [];
+for (const s of sets.filter(s => !/^F_/.test(s))) { const c = cols(s), k = cols(L.ko2of(s)); for (let i = 0; i < 20; i++) ratios.push({ s, v: c[i].Pref / k[i].Pref }); }
+const vs = ratios.map(x => x.v);
+p(`- 全部の較正の形の組：${Math.min(...vs).toFixed(4)}〜${Math.max(...vs).toFixed(4)}`);
+for (const s of ['mJ1', 'T_mJ1', 'P4b', 'm2r', 'P3a']) { const v = ratios.filter(x => x.s === s).map(x => x.v); p(`- ${s}：${Math.min(...v).toFixed(4)}〜${Math.max(...v).toFixed(4)}`); }
+p('');
+
+// 6章 jobs7.txt に版0.6 の打ち手の4組の置き値の組があるか（K31）
+const jobs = fs.readFileSync(path.join(__dirname, '..', 'stationmap-kojo-draft', 'out7', 'jobs7.txt'), 'utf8');
+p('## 6章 jobs7.txt の中身（K31）');
+p(`- 行に "C4_act" を含む：${(jobs.match(/C4_act/g) || []).length}`);
+const single = {};
+for (const l of jobs.split('\n').filter(x => x.trim())) {
+  const name = l.split(' ')[0].replace(/_s\d+_so\d+$/, '').replace(/^(F_)?(T_)?/, '');
+  const j = JSON.parse(l.slice(l.indexOf('{')));
+  const mix = j.mix || (j.kojo && j.kojo.mix) || {};
+  if (Object.keys(mix).length === 1) { const k = JSON.stringify(mix) + ' ' + name; single[k] = (single[k] || 0) + 1; }
+}
+p('- 仕組みが1つだけの組（置き値と名、本数）：');
+for (const [k, v] of Object.entries(single).sort()) p(`  - ${k}：${v}本`);
+p('- 版0.6 の打ち手の4組（C4_act）の置き値＝m4 r 0.7・m7 e 0.5・m8 k 0.5 の単独の組：' + ['{"m4":{"r":0.7}}', '{"m7":{"e":0.5}}', '{"m8":{"k":0.5}}'].map(k => `${k} ${Object.keys(single).filter(x => x.startsWith(k)).length}組`).join('・'));
+p('');
+// 7章 ⑪5 の余白の量（K55）：5属性それぞれの「上位30% の数 − 線 max(2, ⌈0.1×その属性の候補地の数⌉)」の最小。allk7.js 431行の ok5 と同じ線
+p('## 7章 ⑪5 の余白の量の案（5属性の「上位30% の数−線」の最小。線＝max(2, ⌈0.1×属性の数⌉)）');
+const r0 = row('KO2', '45', 6);
+const nAt = { shogyo: 0, shoten: 0, jutaku: 0, office: 0, hanka: 0 };
+const G = { s: 'shogyo', t: 'shoten', j: 'jutaku', o: 'office', h: 'hanka' };
+for (const c of r0.grp) if (G[c]) nAt[G[c]]++;
+const line = Object.fromEntries(Object.entries(nAt).map(([k, v]) => [k, Math.max(2, Math.ceil(0.1 * v))]));
+p(`- 属性の数：${JSON.stringify(nAt)}・線：${JSON.stringify(line)}`);
+const marg = (s, X) => cols(s).map(r => Math.min(...Object.keys(line).map(a => r.rd[X].c11[a] - line[a])));
+for (const s of ['K0', 'KO2', 'mJ1', 'T_K0', 'T_mJ1', 'P4b', 'm2r']) {
+  const m = marg(s, 'T'), a = marg(s, 'A');
+  const okT = cols(s).filter(r => r.rd.T.ok5).length;
+  p(`- ${s}：T ${rng(m)}（⑪5 ○ ${okT}/20、余白≧0 ${m.filter(v => v >= 0).length}/20）・A ${rng(a)}`);
+}
