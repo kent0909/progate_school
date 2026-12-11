@@ -706,8 +706,8 @@
  },
  "www.jstage.jst.go.jp": {
   "verdict": "gray",
-  "basis": "J-STAGE。robots.txt は User-agent * に /*_pdf だけを禁止（記事の書誌・抄録の頁は許可）。利用規約に自動取得の明示の禁止なし。PDF は robots に従い取らない",
-  "checked": "2026-10-22"
+  "basis": "J-STAGE のオープンアクセスの論文（都市計画論文集）。J-STAGE の利用規約は個人の研究での閲覧を許す。robots.txt は research-fetch が確かめる。原文は入れず要約のみ",
+  "checked": "2026-12-09"
  },
  "www.nishiken.jp": {
   "verdict": "ok",
@@ -1511,8 +1511,8 @@
  },
  "bunshun.jp": {
   "verdict": "gray",
-  "basis": "robots.txt は記事を許可（検索のみ禁止）。文春オンライン利用規約（bunshun.jp/list/terms）に自動取得の禁止条項なし",
-  "checked": "2026-10-22"
+  "basis": "文春オンラインの記事1本。自動取得を明示に禁じる条項は確認できていない（規約頁は未確認）。robots.txt は research-fetch が自動で確かめる。転載せず要約のみ",
+  "checked": "2026-12-08"
  },
  "news.mynavi.jp": {
   "verdict": "gray",
@@ -1976,8 +1976,8 @@
  },
  "gendai.media": {
   "verdict": "gray",
-  "basis": "robots.txt で取得を許可。規約に自動取得の明示の禁止は見つけていない（規約ページは確認していない）。1ページのみ・間隔を守って取得",
-  "checked": "2026-10-22"
+  "basis": "講談社 現代ビジネスの記事1本。自動取得を明示に禁じる条項は確認できていない（規約頁は未確認）。robots.txt は research-fetch が自動で確かめる。転載せず要約のみ",
+  "checked": "2026-12-08"
  },
  "news.livedoor.com": {
   "verdict": "gray",
@@ -2016,8 +2016,8 @@
  },
  "www.hotpepper.jp": {
   "verdict": "gray",
-  "basis": "hotpepper.jp/robots.txt は /ggs/ を禁止していない。外食総研の公開レポートPDF。規約に自動取得の明示の禁止は見つけていない（2026-10-22）",
-  "checked": "2026-10-22"
+  "basis": "ホットペッパーグルメ外食総研の公開調査PDF。自動取得を明示に禁じる条項は見当たらない（規約頁は未確認）。robots.txt は research-fetch が自動で確かめる。調査1本のみ、数字と要約だけ",
+  "checked": "2026-12-08"
  },
  "hovgaardgames.com": {
   "verdict": "gray",
@@ -2306,13 +2306,13 @@
  },
  "www.inshokuten.com": {
   "verdict": "gray",
-  "basis": "飲食店ドットコム。robots.txt（2026-10-23 取得 r10-robots-www.inshokuten.com）は User-agent:* に /recruit/option/preview/ だけ、ClaudeBot の組は /signup/free だけ Disallow。2026-10-22 の判定と同じ gray。閲覧と要約のみ",
-  "checked": "2026-10-23"
+  "basis": "飲食店ドットコムの物件一覧（足立区・1階）。区ごとの店舗賃料の相場を作るため。前回 403（WANTED.md 2026-10-30）。原文は入れない",
+  "checked": "2026-12-09"
  },
  "san-tatsu.jp": {
   "verdict": "gray",
-  "basis": "サンタツ（さんたつ by 散歩の達人）。robots.txt（2026-10-23 取得 r10-robots-san-tatsu.jp）は空（制限なし）。規約に自動取得の明示的な禁止は確かめていない（目安どおり gray）。記事の単発の閲覧、転載しない",
-  "checked": "2026-10-23"
+  "basis": "さんたつ（散歩の達人の Web 版、交通新聞社）の公開記事。自動取得を明示に禁じる条項は見当たらない（robots.txt は research-fetch が確かめる）。少数を間隔を守って取る。原文は入れず要約のみ",
+  "checked": "2026-12-09"
  },
  "www.j-cast.com": {
   "verdict": "gray",
@@ -2428,5 +2428,70 @@
   "verdict": "gray",
   "basis": "東京メトロ：robots.txt を含めて取得の道具に 403（Akamai の Access Denied）を返す。規約の確認もできないので取らない（WANTED.md）。2026-10-30",
   "checked": "2026-10-30"
+ },
+ "www.toukei.metro.tokyo.lg.jp": {
+  "verdict": "gray",
+  "basis": "東京都の統計（総務局統計部）。robots.txt は research-fetch が自動で確かめる。都の公表統計で自動取得を明示に禁じる条項は見当たらない（利用案内の頁は未確認のため gray）。少数・間隔を守る（2026-11-17）",
+  "checked": "2026-11-17"
+ },
+ "overpass-api.de": {
+  "verdict": "gray",
+  "basis": "Overpass API（overpass-api.de、OpenStreetMap のデータの読み出し窓口）。自動の問い合わせのための API で、公開インスタンスの使い方の目安（1日1万回・1GB 未満）を守る。データは ODbL（出典 © OpenStreetMap contributors を書く）。robots.txt は research-fetch が自動で確かめる。1回だけ問い合わせる（2026-11-17）",
+  "checked": "2026-11-17"
+ },
+ "overpass.kumi.systems": {
+  "verdict": "gray",
+  "basis": "Overpass API の公開の写し（overpass.kumi.systems、OpenStreetMap のデータの読み出し窓口）。自動の問い合わせのための API で使い方の目安を守る。データは ODbL（© OpenStreetMap contributors）。robots.txt は research-fetch が自動で確かめる。1回だけ（2026-11-17）",
+  "checked": "2026-11-17"
+ },
+ "www.toshiseibi.metro.tokyo.lg.jp": {
+  "verdict": "gray",
+  "basis": "東京都都市整備局。robots.txt は research-fetch が自動で確かめる。都の公表ページで自動取得を明示に禁じる条項は見当たらない（利用規約の頁は未確認のため gray）。少数・間隔を守る（2026-11-25）",
+  "checked": "2026-11-25"
+ },
+ "www.jil.go.jp": {
+  "verdict": "gray",
+  "basis": "労働政策研究・研修機構の公表報告書。robots.txt は research-fetch が自動で確かめる。自動取得を明示に禁じる条項は見当たらない（利用規約の頁は未確認のため gray）。原文は入れず要約と数字のみ（2026-12-08）",
+  "checked": "2026-12-08"
+ },
+ "www.city.ota.tokyo.jp": {
+  "verdict": "gray",
+  "basis": "大田区の公表調査報告。robots.txt は research-fetch が自動で確かめる。自動取得を明示に禁じる条項は見当たらない（サイトポリシーの頁は未確認のため gray）。原文は入れず要約と数字のみ（2026-12-08）",
+  "checked": "2026-12-08"
+ },
+ "ocu-omu.repo.nii.ac.jp": {
+  "verdict": "gray",
+  "basis": "大阪公立大学の機関リポジトリ（オープンアクセスの学位論文）。robots.txt は research-fetch が自動で確かめる。原文は入れず要約のみ（2026-12-08）",
+  "checked": "2026-12-08"
+ },
+ "www.city.itabashi.tokyo.jp": {
+  "verdict": "gray",
+  "basis": "板橋区の公表統計（町丁目別人口表 平成21年7月1日）。区の公表資料で自動取得を明示に禁じる条項は見当たらない。robots.txt は research-fetch が確かめる。数字のみ使う",
+  "checked": "2026-12-09"
+ },
+ "www.pref.osaka.lg.jp": {
+  "verdict": "gray",
+  "basis": "大阪府の公表調査報告。府の公表資料で自動取得を明示に禁じる条項は見当たらない。robots.txt は research-fetch が自動で確かめる。原文は入れず要約のみ",
+  "checked": "2026-12-08"
+ },
+ "www.city.sumida.lg.jp": {
+  "verdict": "gray",
+  "basis": "墨田区の都市計画マスタープラン改定の公表資料。自動取得を明示に禁じる条項は見当たらない。robots.txt は research-fetch が自動で確かめる。原文は入れず要約のみ",
+  "checked": "2026-12-08"
+ },
+ "mhlw-grants.niph.go.jp": {
+  "verdict": "gray",
+  "basis": "厚生労働科学研究成果データベース（国立保健医療科学院）の公開報告書PDF。自動取得を明示に禁じる条項は見当たらない（利用規約頁は未確認）。robots.txt は research-fetch が自動で確かめる。数字と要約のみ",
+  "checked": "2026-12-08"
+ },
+ "corp.sbishinseibank.co.jp": {
+  "verdict": "gray",
+  "basis": "SBI新生銀行の公表プレスリリース（会社員のお小遣い調査）。自動取得を明示に禁じる条項は見当たらない。robots.txt は research-fetch が確かめる。原文は入れず数字と要約のみ",
+  "checked": "2026-12-09"
+ },
+ "repository.dl.itc.u-tokyo.ac.jp": {
+  "verdict": "gray",
+  "basis": "東京大学学術機関リポジトリのオープンアクセスの学位論文。自動取得を明示に禁じる条項は見当たらない。robots.txt は research-fetch が確かめる。原文は入れず要約のみ",
+  "checked": "2026-12-09"
  }
 }

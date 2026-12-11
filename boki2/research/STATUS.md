@@ -2,7 +2,7 @@
 
 `node boki2/tools/research-check.js --write` が生成。手で編集しない。
 
-取得記録 5156 行・読了ノート 2346 本（うち docs から出典として引かれていない 921 本）
+取得記録 5241 行・読了ノート 2393 本（うち docs から出典として引かれていない 935 本）
 
 ## 利用規約
 - 商工会議所の検定試験（日本商工会議所）（kentei）：規約 確認済み・問題なし（2026-10-20）。robots.txt は /wp/wp-admin/ のみ禁止。自動取得を禁じる規約ページは見当たらない。ただしサンプル問題のページに「著作権は日本商工会議所に帰属、無断転載・無断の営利利用を厳禁」と明記されている。原文はリポジトリに入れず、転載しない（分析・数字と設定を変えたオリジナル問題のみ）
@@ -28,21 +28,24 @@
 | cpa-learning:texts2 | 2級講座の教材PDF（教科書・問題集・模擬試験） | — | 14 | 0 | 14 | 14 | 0 | 2 | 9 |
 | cpa-learning:column | 簿記・経理のコラム（post-sitemap.xml の全記事：boki 95・keiri 135・technique 9・career 13） | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | cpa-learning:videos | 講義動画 | — | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
-| law:primary | EPISODES.md・scenario.js の法令・制度の記述を照合した一次資料 | — | 349 | 0 | 344 | 328 | 0 | 141 | 327 |
+| law:primary | EPISODES.md・scenario.js の法令・制度の記述を照合した一次資料 | — | 354 | 0 | 349 | 332 | 2 | 143 | 329 |
 | web:learnsci | 理解されやすい教え方・伝え方の研究（学習科学・認知心理・教育工学・ゲーム学習、〜2026年10月） | — | 168 | 0 | 154 | 107 | 0 | 28 | 107 |
 | web:acctedu | 簿記・会計教育の研究と実践報告（国内外） | — | 107 | 0 | 107 | 81 | 0 | 18 | 81 |
 | web:boki2content | 簿記2級の教材・講座・アプリ・動画の教え方と見せ方、学習者の声 | — | 53 | 0 | 53 | 36 | 0 | 1 | 36 |
 | web:simgames | 既存の会計・財務・経営シミュレーションゲーム（ボードゲーム・研修ゲーム・デジタルゲーム・教育用シミュレーション） | — | 528 | 0 | 502 | 354 | 0 | 200 | 352 |
 | web:uiux | UI・UX デザインのセオリー（ヒューリスティック・アクセシビリティ・ガイドライン）と、学習アプリ・ゲーム・業務ソフトの UI・UX の成功事例 | — | 97 | 0 | 97 | 75 | 0 | 27 | 75 |
 | web:bizmkt | マーケティングの打ち手（チラシ・SNS・インフルエンサー・値付け・販促・口コミ）の効果と費用の事例・調査・数字 | — | 105 | 0 | 105 | 70 | 0 | 41 | 70 |
-| web:bizmgmt | 小さな店・中小企業の経営の定石と数字（損益分岐・粗利・在庫・人・設備投資・需要の変動・競合） | — | 289 | 0 | 283 | 184 | 1 | 82 | 182 |
-| web:ramen | ラーメン（歴史・文化・業界・店の経営・製麺とスープの製造・多店舗化とFC・物販やアパレル・通販）の資料 | — | 367 | 0 | 358 | 258 | 3 | 154 | 251 |
+| web:bizmgmt | 小さな店・中小企業の経営の定石と数字（損益分岐・粗利・在庫・人・設備投資・需要の変動・競合） | — | 289 | 0 | 283 | 184 | 0 | 82 | 183 |
+| web:ramen | ラーメン（歴史・文化・業界・店の経営・製麺とスープの製造・多店舗化とFC・物販やアパレル・通販）の資料 | — | 367 | 0 | 358 | 258 | 0 | 154 | 254 |
 | web:bizgrowth | 外食・ラーメン会社の成長の分かれ道（多店舗・本部・工場・FC・M&A・上場・不動産・多角化・海外）の判断と結果。有価証券報告書・決算説明資料・統計・研究・加盟店の声 | — | 163 | 0 | 160 | 114 | 0 | 92 | 113 |
 | web:bizlaw | ラーメン屋・外食の経営の打ち手にかかる法律と会計（物件・FC・労務・許認可・資金・上場・M&A・ライバル・倒産・消費税）の実務者の解説・事例・判例・統計・反対意見 | — | 93 | 0 | 82 | 39 | 0 | 32 | 39 |
 | web:restaurant | 小さな飲食店（ラーメン店）の開業後の黒字化の時期と費用の内訳（公的統計・公的調査。1年目の釣り合いと固定費の範囲の根拠、オーナーの問い 10/24） | — | 8 | 0 | 8 | 3 | 0 | 3 | 3 |
-| web:rent23 | 東京23区の1階の小さな飲食店の坪家賃・保証金の月数・居抜きの造作譲渡の相場と、家賃と地価・人通りの関係（出店の地図の候補地の家賃、DESIGN-STATIONMAP 4.4。2026-10-30） | — | 19 | 0 | 19 | 17 | 17 | 15 | 0 |
-| web:footfall23 | 東京23区の駅・候補地の人通り（乗り換えの二重の数えのない数）と昼と夜の強さの資料：国交省の全国の人流オープンデータ（1kmメッシュ）・大都市交通センサス・経済センサスと国勢調査の小地域・各社の乗換人員（出店の地図 DESIGN-STATIONMAP 5章・4.5 段2、BIZ-FOOTFALL23） | — | 48 | 0 | 45 | 21 | 21 | 5 | 0 |
-| geo:geospec | 各データの説明ページ（使用許諾・属性の定義）と利用規約 | — | 7 | 0 | 7 | 7 | 7 | 4 | 0 |
+| web:rent23 | 東京23区の1階の小さな飲食店の坪家賃・保証金の月数・居抜きの造作譲渡の相場と、家賃と地価・人通りの関係（出店の地図の候補地の家賃、DESIGN-STATIONMAP 4.4。2026-10-30） | — | 19 | 0 | 19 | 17 | 0 | 15 | 17 |
+| web:footfall23 | 東京23区の駅・候補地の人通り（乗り換えの二重の数えのない数）と昼と夜の強さの資料：国交省の全国の人流オープンデータ（1kmメッシュ）・大都市交通センサス・経済センサスと国勢調査の小地域・各社の乗換人員（出店の地図 DESIGN-STATIONMAP 5章・4.5 段2、BIZ-FOOTFALL23） | — | 48 | 0 | 45 | 21 | 5 | 5 | 16 |
+| web:ramencount23 | 東京23区の駅のまわりのラーメン店の数（駅の大きさ別）・立地別の1店あたりの売上・工場と倉庫の町の昼の外食の資料：経済センサス（e-Stat・東京都の統計）の産業小分類・細分類と立地環境特性別、OpenStreetMap のラーメン店の点、業界・公的の調査（出店の地図 DESIGN-STATIONMAP 版0.7.3 の 4.1・4.3・9章(e)(b)、BIZ-RAMENCOUNT23） | — | 33 | 0 | 32 | 27 | 4 | 15 | 23 |
+| web:kojo5 | 町工場の町（住工混在・準工業地域）の昼の外食に効く仕組みの資料：小さな工場の従業者の規模と社員食堂の有無、昼の食事の時間帯、準工業地域で飲食店が建てられるか、住工混在の町の店と暮らし（出店の地図 DESIGN-STATIONMAP-KOJO 版0.5 の仕組み m1〜m10、オーナーの問い 12/4「残りの工場にも勝てる所を探す」） | — | 6 | 0 | 6 | 6 | 6 | 5 | 0 |
+| web:kojo6 | 住工混在の町（準工業地域・町工場の町）の人通り・昼の外食・飲食店の数は、工場の値と住宅地の値のどちらに近いか（出店の地図 DESIGN-STATIONMAP-KOJO 版0.6 の決定⑯）。町工場の町でラーメン店がうまくいく理由・事例、店舗の家賃の実データ | — | 8 | 0 | 7 | 7 | 7 | 6 | 0 |
+| geo:geospec | 各データの説明ページ（使用許諾・属性の定義）と利用規約 | — | 7 | 0 | 7 | 7 | 0 | 4 | 7 |
 | geo:geodata | データ本体（zip）。加工して boki2/js/data/ の駅・候補地のデータを作る。原文（zip）はリポジトリに入れず、加工の手順は tools/stations-build.py に残す | — | 7 | 0 | 7 | 0 | 0 | 0 | 0 |
 
 ## 検索の記録
@@ -53,8 +56,11 @@
 - searches/calib.jsonl：検索 28 回、採用したURL 14 件（うち取得済み 0）
 - searches/fill-calib.jsonl：検索 56 回、採用したURL 34 件（うち取得済み 0）
 - searches/fill-ramen.jsonl：検索 96 回、採用したURL 28 件（うち取得済み 0）
+- searches/kojo5.jsonl：検索 6 回、採用したURL 6 件（うち取得済み 6）
+- searches/kojo6.jsonl：検索 14 回、採用したURL 10 件（うち取得済み 7）
 - searches/learnsci.jsonl：検索 31 回、採用したURL 40 件（うち取得済み 37）
 - searches/ramen.jsonl：検索 31 回、採用したURL 54 件（うち取得済み 52）
+- searches/ramencount23.jsonl：検索 7 回、採用したURL 6 件（うち取得済み 6）
 - searches/robots-replace.jsonl：検索 46 回、採用したURL 15 件（うち取得済み 15）
 - searches/simgames.jsonl：検索 57 回、採用したURL 91 件（うち取得済み 89）
 
@@ -79,7 +85,7 @@
 | docs/analysis/sim-games.md | web 52本 | 既存の会計・財務シミュレーションゲームの分析と取り入れる要素 |
 | docs/DESIGN-REVISION.md | web 62本・kentei 14本・cpa-learning 16本 | 全分析を統合した設計改訂案（Fable、2026-10-20） |
 
-## 検査結果：エラー 0・注意 5471
+## 検査結果：エラー 0・注意 5750
 - △ kentei:kouhyou2: 一覧ページの原文が手元にないので、取りこぼしの照合ができない
 - △ kentei:kubun2027: 一覧ページの原文が手元にないので、取りこぼしの照合ができない
 - △ kentei:kubun2027: 2027kubunhyo_fixed は一部だけ読了（第二 諸取引の4（その他の債権と債務）・8（顧客への移転）・10〜21（固定資産・リース・税金・税効果）の2級と1級の列・1〜4頁のうち商業簿記・会計学の欄（固定資産・リース・外貨建取引・税効果・会計上の変更・決算・株式会社会計・本支店会計・連結会計）。工業簿記の欄は BIZ-GROWTH の会計の列に使う範囲（工業簿記の全体が2級）だけ見た）
@@ -246,6 +252,9 @@
 - △ law:primary: r9-robots-www.nta.go.jp は取得したが読まない（利用規約・robots.txt の確認のためだけに取得した。分析の資料ではないので読了ノートは書かない）。根拠にしない
 - △ law:primary: r9-robots-www.soumu.go.jp は取得したが読まない（利用規約・robots.txt の確認のためだけに取得した。分析の資料ではないので読了ノートは書かない）。根拠にしない
 - △ law:primary: r9-robots-www.zenginkyo.or.jp は取得したが読まない（利用規約・robots.txt の確認のためだけに取得した。分析の資料ではないので読了ノートは書かない）。根拠にしない
+- △ law:primary: r10-kenchiku-kijunho-egov は一部だけ読了（第48条（用途地域等。1〜17項）・第49条の頭・別表第二の（る）（を）（わ）（か）項）
+- △ law:primary: r10-ryutsu-gyomu-shigaichi-egov は一部だけ読了（目次・第1条〜第8条（総則・基本方針・流通業務地区と流通業務団地）と末尾の附則）
+- △ law:primary: r10-ryutsu-laws-search-egov は取得したが読まない（法令の番号（law_id）を探すための検索の一覧。分析の資料ではないので読了ノートは書かない（12/4、施行規則の番号 342M50004000003 を得た））。根拠にしない
 - △ law:primary: nta-sozei-taino-r7 は一部だけ読了（1〜3ページ、7ページ（主要税目別の表））
 - △ law:primary: nta-release-index は一部だけ読了（報道発表資料の一覧から滞納状況のリンクのみ）
 - △ law:primary: courts-tokyo-min20 は一部だけ読了（「事件の受付」「申立ての費用」の項とリンク）
@@ -1939,6 +1948,43 @@
 - △ web:footfall23: census13-hatsunori-saishu は取得したが読まない（データ本体（第13回の一件明細調査の初乗り・最終降車駅間移動人員、首都圏725,828行）。台本 docs/analysis/footfall23-count.py が全行を読んで駅ごとに集計した（出力 footfall23-count.out.txt）。表の定義は census13-report のノート。原文が大きく、読了ノートの転載検査（30字の断片の集合）が道具の上限を超えるのでノートでは照合しない）。根拠にしない
 - △ web:footfall23: estat-census13-teiki-list は取得したが読まない（PDF・データの所在（URL・統計表の番号）を探すためだけに開いた一覧・資源のページ。内容は取った先の資料の読了ノートに書いた。分析の根拠にはしない）。根拠にしない
 - △ web:footfall23: census13-teiki-kaisetsu は取得したが読まない（データ本体（第13回の定期券発売実績調査の CSV、146MB。取得のときの doc 名は kaisetsu だが中身は CSV）。台本 docs/analysis/footfall23-count.py が全行を読んで駅ごとに集計した。表の定義は census13-teiki-csv（解説の PDF）と census13-report のノート。原文が大きく、読了ノートの転載検査が道具の上限を超えるのでノートでは照合しない）。根拠にしない
+- △ web:ramencount23: tokyo-census21-index は取得に失敗した（404・skipped）。読んでいないので根拠にしない
+- △ web:ramencount23: estat-search-chuka-shikuchoson は一部だけ読了（検索結果の5件の表の名と説明（ページの見出し・絞り込みの欄は読んでいない））
+- △ web:ramencount23: estat-files-9-1A は取得したが読まない（検索の条件（tstat）を誤り0件の結果の頁しか取れなかった。中身のない殻なので読まない（同じ表は estat-files-2016-tokyo-t9 の結果から見つけた））。根拠にしない
+- △ web:ramencount23: estat-files-chuka-shikuchoson は取得したが読まない（検索結果の一覧（917件、1頁目は平成28年の都道府県別の第9表ばかり）。同じことを estat-files-2016-tokyo-t9 の結果で読み直したので、この頁は根拠にしない）。根拠にしない
+- △ web:ramencount23: estat-files-2021-tokyo-shobunrui は一部だけ読了（検索結果の2件の表の名と説明（ページの見出し・絞り込みの欄は読んでいない））
+- △ web:ramencount23: estat-ricchi-000040186981 は一部だけ読了（表の頭書き・注と、東京都の23区の行（商店街ごとの飲食サービス業の列）を台本で読んだ。他の道府県の行は形を見ただけ）
+- △ web:ramencount23: estat-files-2016-tokyo-t9 は一部だけ読了（検索結果の1頁目（66件のうち表示された約20件の表の名と説明）。2頁目以降は取っていない）
+- △ web:ramencount23: estat-census21-t9-1a は一部だけ読了（表の頭書き（産業小分類の並び）と、東京都の特別区部・23区の行の、M・76・76B・762・E・H の列を台本で読んだ。他の地域・他の列は読んでいない）
+- △ web:ramencount23: osm-overpass-eat23 は取得できず、理由つきで飛ばした（overpass-api.de への接続が途中で切れ（取得の道具の上の通信の中継が閉じた、0バイト）、取れなかった。同じ問い合わせを公開の写し overpass.kumi.systems で取った（osm-overpass-kumi-eat23））。根拠には使っていないこと
+- △ web:ramencount23: osm-overpass-kumi-eat23 は一部だけ読了（全34,772行を台本で集計した。人の目では店名だけで拾った点の抜き取り40本と、各所の数十行だけ）
+- △ web:ramencount23: mhlw-001534442 は一部だけ読了（平成25年度 一般食堂の結果の概要（甲票）の前半（一般的事項・経営に関する事項の客数と単価）。後半（従業者・設備・サービス・地域との共生）は流し読み）
+- △ web:ramencount23: mhlw-seiei-toukei-index は取得したが読まない（案内（目次）だけのページで、資料の中身はない。報告書の場所を探す道筋として開いただけで、根拠にしない（一覧は mhlw-seiei-chousa で読んだ））。根拠にしない
+- △ web:ramencount23: mhlw-seiei-top は取得したが読まない（案内（目次）だけのページで、資料の中身はない。報告書の場所を探す道筋として開いただけで、根拠にしない（一覧は mhlw-seiei-chousa で読んだ））。根拠にしない
+- △ web:ramencount23: mhlw-seiei-chousa-h26 は取得したが読まない（案内（目次）だけのページで、資料の中身はない。報告書の場所を探す道筋として開いただけで、根拠にしない（一覧は mhlw-seiei-chousa で読んだ））。根拠にしない
+- △ web:ramencount23: mhlw-seiei-chousa は一部だけ読了（平成13〜29年度の調査ごとの業種名と報告書の一覧（ページの見出し・案内の欄は読んでいない））
+- △ web:ramencount23: mhlw-chuka-h26-kohyo は一部だけ読了（甲票の表の題（38の表の頭書き）と、第6表（立地条件の内訳）・第13表（1日平均客数）・第14表（客単価）・第22表（設備）の全行。ほかの表は題だけ）
+- △ web:ramencount23: mhlw-chuka-h26-otsuhyo は一部だけ読了（乙票の表の題（21表の頭書き）と第1表（1施設当たり売上と当期純利益）の全行。ほかの表は題だけ）
+- △ web:ramencount23: mhlw-chuka-h26-hosaku は一部だけ読了（目次・中華料理店の特性（ラーメン専門店の動向・市場規模）・実態調査の結果の要約（立地条件別の施設数と客数）・経営改善の方策の前半。後半の振興計画・融資制度・献立の例は流し読み）
+- △ web:ramencount23: jstage-eiyo-83-78 は一部だけ読了（J-STAGE の論文のページの抄録だけ（本文の PDF は取っていない））
+- △ web:ramencount23: jstage-eiyo-80-139 は一部だけ読了（J-STAGE の論文のページの抄録だけ（本文の PDF は取っていない））
+- △ web:ramencount23: mhlw-shokudo-h25-kohyo は一部だけ読了（甲票の第6表・第13表・第14表の立地の行（台本で読んだ）と、各表の題）
+- △ web:ramencount23: tokyo-kubu-ryutsu-danti は一部だけ読了（本文（1 概要・2 機能更新の取り組み・都市計画変更の状況・最新のお知らせ）。前後のサイト共通の見出し・案内は読んでいない）
+- △ web:kojo5: jilpt-203-fukuri は一部だけ読了（調査の概要の図表（福利厚生の実施割合）、第2章4節「福利厚生制度・施策の実施についての従業員規模比較」と「今後充実させたい割合」の文、付属の企業調査の集計表「問１４－８（１）：食堂【施策の有無】」の行（全体・業種・従業員規模））
+- △ web:kojo5: stat-shakai-2016-gaiyou3 は一部だけ読了（調査の概要・目次、1 同時行動（表1-1・表1-2）、2 スマートフォン等の時間帯別の行動者率（図2-1の説明）、主要統計表の「昼食」「食事」の行（第2-1表ほか、年齢別の総平均時間））
+- △ web:kojo5: ota-monodukuri-r6-gaiyo は一部だけ読了（調査の概要、産業の現況（図表1 従業者規模・図表10〜12 業務活動・受注・延床面積・図表13 移転意向）、人材の章のガイドブックの紹介、区の支援策（立地継続補助））
+- △ web:kojo5: omu-jukou-konzai-thesis は一部だけ読了（第1章の表1−1（アンケート調査の概要）の前後、第4章 4−2−3「血縁の特性」（PDFの136〜137ページ、本のページ133〜134）の本文と図4−19・図4−20。図は pdftoppm で画像にして目で読んだ（図の中の文字は PDF から文字として取れない）・目次、第1章（研究の方法・研究対象地区の概要）、職住一致の町工場21件の間取りと住まい方の事例の章（昼食・休憩・喫茶店に触れる事例）。本文の抽出は pdfminer で行った（pdftotext は日本語の言語パックがなく一部の字を落とす））
+- △ web:kojo5: tokyo-tochiriyo-kubu-keiryo は一部だけ読了（Ⅱ 計量・解析 の 1 土地利用面積、土地利用比率（区部・区別）、宅地利用の内訳（事務所建築物・独立住宅・集合住宅・専用工場・住居併用工場の区別の文））
+- △ web:kojo6: osaka-jyukokonzai は取得に失敗した（408）。読んでいないので根拠にしない
+- △ web:kojo6: inshokuten-arakawa-floor1 は取得に失敗した（403）。読んでいないので根拠にしない
+- △ web:kojo6: inshokuten-foodist-lunch-4281 は取得に失敗した（403）。読んでいないので根拠にしない
+- △ web:kojo6: itabashi-h21-census-chocho は一部だけ読了（目次、調査結果の概要（第Ⅰ表・第Ⅱ表）、第3表「町丁目別産業中分類別事業所数及び従業者数」の全部の頁（文字の抜き出しは pdftotext -layout と pdfminer。表は台本 boki2/docs/analysis/stationmap-kojo-draft/out6/data6/parse-itabashi.py で読み、区の総数と4つの行で一致を確かめた）。第4表より後ろ（経営組織別・開設時期別）は読んでいない）
+- △ web:kojo6: sumida-master-siryou4-2 は一部だけ読了（文字として抜き出せた部分（人口・世帯・外国人・白鬚団地の節と、「土地利用変化」の節の文）。図（用途地域区分・指定容積率・土地利用現況分類図）の中の数は画像で、読んでいない）
+- △ web:kojo6: nihonu-sumida-jukou-4056 は一部だけ読了（4ページ。文は pdfminer で抜き出して1〜2ページ目の本文を読んだ。検査の道具（pdftotext）とこの環境の画像化（pdftoppm）は日本語の字形を持たず、図表の中の日本語は見えない）
+- △ web:kojo6: jstage-aijt-31-939-abst は一部だけ読了（論文の書誌と抄録の頁だけ（J-STAGE の robots.txt は PDF を禁じるので本文は読んでいない））
+- △ web:kojo6: mhlw-grants-jigyosho-kyushoku は一部だけ読了（研究要旨、研究方法（対象と回収）、結果のうち事業所の業務内容（事務系・工場系・両方）の分け方と、表13「事業所の業務内容による食堂利用率の把握」。栄養成分表示・帳票の分担の節の細かい表は読んでいない）
+- △ web:kojo6: gendai-kawaguchi-machichuka は取得できず、理由つきで飛ばした（robots.txt が禁じるパス（Disallow: /）。道具が自動で確かめた）。根拠には使っていないこと
+- △ web:kojo6: bunshun-kogyodanchi-lunch は一部だけ読了（記事の2ページ目の本文（ナビ・広告・関連記事は読んでいない）・記事の3ページ目の本文（ナビ・広告・関連記事は読んでいない）・記事の1ページ目（このノート）。2・3ページ目は #p2・#p3 のノート。4ページ目は取っていない・読んでいない）
 - △ geo:geospec: N03-2026 は一部だけ読了（説明と属性の部分（ページの後ろの大部分は年度・都道府県ごとのダウンロードの一覧で、東京都の2026年の行だけ見た））
 - △ geo:geospec: A29-2019 は一部だけ読了（説明・属性・注意事項の部分（後ろの大部分はダウンロードの一覧））
 - △ geo:geospec: L01-2026 は一部だけ読了（説明と属性の部分（L01_001〜L01_051 の定義まで）。後ろの大部分はダウンロードの一覧）
@@ -1958,6 +2004,8 @@
 - △ 出典の語句: BIZ-CALIB.md の web:bizmgmt:r10-rr-ideas-busso-galiani：原文が手元にないので語句を照合できない
 - △ 出典の語句: BIZ-CALIB.md の web:bizmgmt:r4-mgmt-jfc-shihyou：原文が手元にないので語句を照合できない
 - △ 出典の語句: BIZ-CALIB.md の web:bizmgmt:r4-mgmt-jfc-shihyou：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-CALIB.md の web:bizmgmt:r4-calib-jfc-shihyou-08a：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-CALIB.md の web:bizmgmt:r4-calib-jfc-shihyou-08a：原文が手元にないので語句を照合できない
 - △ 出典の語句: BIZ-CALIB.md の web:bizmgmt:r5-cal-jfc-shihyou-202008-08a：原文が手元にないので語句を照合できない
 - △ 出典の語句: BIZ-CALIB.md の web:bizmgmt:r4-calib-jfc-shihyou-07a：原文が手元にないので語句を照合できない
 - △ 出典の語句: BIZ-CALIB.md の web:bizmgmt:r5-cal-jfc-shihyou-202008-07a：原文が手元にないので語句を照合できない
@@ -2088,6 +2136,8 @@
 - △ 出典の語句: BIZ-CALIB.md の law:primary:nta-6375：原文が手元にないので語句を照合できない
 - △ 出典の語句: BIZ-CALIB.md の law:primary:nta-hikisage-leaflet：原文が手元にないので語句を照合できない
 - △ 出典の語句: BIZ-CALIB.md の law:primary:nta-hikisage-leaflet：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-CALIB.md の web:ramen:r6-fill-athome-kashitenpo-2025h2：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-CALIB.md の web:ramen:r6-fill-athome-kashitenpo-2025h2：原文が手元にないので語句を照合できない
 - △ 出典の語句: BIZ-CALIB.md の web:ramen:r6-cal-reinet-tenpo-2013spring：原文が手元にないので語句を照合できない
 - △ 出典の語句: BIZ-CALIB.md の web:ramen:r6-cal-reinet-tenpo-2013spring：原文が手元にないので語句を照合できない
 - △ 出典の語句: BIZ-CALIB.md の web:ramen:r6-cal-reinet-tenpo-2013spring：原文が手元にないので語句を照合できない
@@ -2097,6 +2147,7 @@
 - △ 出典の語句: BIZ-CALIB.md の web:bizmgmt:r5-cal-estat-census2016-inshoku：原文が手元にないので語句を照合できない
 - △ 出典の語句: BIZ-CALIB.md の web:bizmgmt:r6-cal-stat-census2016-yogo-serviceb：原文が手元にないので語句を照合できない
 - △ 出典の語句: BIZ-CALIB.md の web:bizmgmt:r6-cal-js-suitai-kaigyo：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-CALIB.md の web:ramen:r5-cal-athome-kashitenpo24h1：原文が手元にないので語句を照合できない
 - △ 出典の語句: BIZ-CALIB.md の law:primary:r6-cal-mhlw-minwage-pref2026：原文が手元にないので語句を照合できない
 - △ 出典の語句: BIZ-CALIB.md の web:bizmgmt:r6-cal-estat-kouri-2025nen：原文が手元にないので語句を照合できない
 - △ 出典の語句: BIZ-CALIB.md の web:bizmgmt:r6-cal-estat-kouri-2025nen：原文が手元にないので語句を照合できない
@@ -2118,6 +2169,7 @@
 - △ 出典の語句: BIZ-CALIB.md の web:bizmgmt:r4-mgmt-jma-drug：原文が手元にないので語句を照合できない
 - △ 出典の語句: BIZ-CALIB.md の web:bizmgmt:r4-mgmt-stat-2014q3：原文が手元にないので語句を照合できない
 - △ 出典の語句: BIZ-CALIB.md の web:bizmgmt:r4-mgmt-jma-drink：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-CALIB.md の web:ramen:r5-cal-athome-kashitenpo24h1：原文が手元にないので語句を照合できない
 - △ 出典の語句: BIZ-CALIB.md の web:bizmgmt:r4-mgmt-luca-yelp：原文が手元にないので語句を照合できない
 - △ 出典の語句: BIZ-CALIB.md の web:bizmgmt:r10-rr-ideas-busso-galiani：原文が手元にないので語句を照合できない
 - △ 出典の語句: BIZ-CALIB.md の web:bizmgmt:r5-cal-tms-portugal-entry-pdf：原文が手元にないので語句を照合できない
@@ -2125,11 +2177,13 @@
 - △ 出典の語句: BIZ-CALIB.md の web:ramen:r4-ramen-yamaokaya-setsumei2603：原文が手元にないので語句を照合できない
 - △ 出典の語句: BIZ-CALIB.md の web:bizmgmt:r4-mgmt-stockout-regensburg：原文が手元にないので語句を照合できない
 - △ 出典の語句: BIZ-CALIB.md の web:bizmgmt:r6-fc-estat-kakei-hibetsu-202508：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-CALIB.md の web:bizmgmt:r4-calib-jfc-shihyou-08a：原文が手元にないので語句を照合できない
 - △ 出典の語句: BIZ-CALIB.md の web:bizmgmt:r4-calib-jfc-shihyou-08c：原文が手元にないので語句を照合できない
 - △ 出典の語句: BIZ-CALIB.md の web:ramen:r4-ramen-jnet21-guide：原文が手元にないので語句を照合できない
 - △ 出典の語句: BIZ-CALIB.md の web:bizmgmt:r5-cal-jfc-panel-inoue：原文が手元にないので語句を照合できない
 - △ 出典の語句: BIZ-CALIB.md の law:primary:r4-mgmt-mhlw-chuka：原文が手元にないので語句を照合できない
 - △ 出典の語句: BIZ-CALIB.md の law:primary:r4-mgmt-mhlw-chuka：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-CALIB.md の web:bizmgmt:r4-calib-jfc-shihyou-08a：原文が手元にないので語句を照合できない
 - △ 出典の語句: BIZ-CALIB.md の web:bizmgmt:r4-calib-jfc-shihyou-07a：原文が手元にないので語句を照合できない
 - △ 出典の語句: BIZ-CALIB.md の law:primary:r4-mgmt-mhlw-chuka：原文が手元にないので語句を照合できない
 - △ 出典の語句: BIZ-CALIB.md の web:bizmkt:r4-mkt-refprice-loyalty：原文が手元にないので語句を照合できない
@@ -2590,6 +2644,7 @@
 - △ 出典の語句: BIZ-FILL-CALIB.md の web:bizmgmt:r6-fc-estat-census-000040186980：原文が手元にないので語句を照合できない
 - △ 出典の語句: BIZ-FILL-CALIB.md の web:bizmgmt:r7-fc-js-chiba-census2024：原文が手元にないので語句を照合できない
 - △ 出典の語句: BIZ-FILL-CALIB.md の web:bizmgmt:r7-fc-js-ricchi-henka2019：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-FILL-CALIB.md の web:ramen:r5-cal-athome-kashitenpo24h1：原文が手元にないので語句を照合できない
 - △ 出典の語句: BIZ-FILL-CALIB.md の web:ramen:r6-fc-kourakuen-yuho2023：原文が手元にないので語句を照合できない
 - △ 出典の語句: BIZ-FILL-CALIB.md の web:ramen:r6-fc-kourakuen-yuho2023：原文が手元にないので語句を照合できない
 - △ 出典の語句: BIZ-FILL-CALIB.md の web:ramen:r6-fc-monogatari-yuho2025：原文が手元にないので語句を照合できない
@@ -2680,12 +2735,14 @@
 - △ 出典の語句: BIZ-FILL-RAMEN.md の web:ramen:r5-rmn-paper-tachikawa-b：原文が手元にないので語句を照合できない
 - △ 出典の語句: BIZ-FILL-RAMEN.md の web:ramen:r5-rmn-paper-tachikawa-b：原文が手元にないので語句を照合できない
 - △ 出典の語句: BIZ-FILL-RAMEN.md の web:ramen:r6-fill-prtimes-inshokuten-rent2025h2：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-FILL-RAMEN.md の web:ramen:r6-fill-athome-kashitenpo-2025h2：原文が手元にないので語句を照合できない
 - △ 出典の語句: BIZ-FILL-RAMEN.md の web:ramen:r6-fill-jfc-shihyo-08c：原文が手元にないので語句を照合できない
 - △ 出典の語句: BIZ-FILL-RAMEN.md の web:ramen:r6-fill-jfc-shihyo-08c：原文が手元にないので語句を照合できない
 - △ 出典の語句: BIZ-FILL-RAMEN.md の web:ramen:r6-fill-mhlw-minwage-r8：原文が手元にないので語句を照合できない
 - △ 出典の語句: BIZ-FILL-RAMEN.md の web:ramen:r6-fill-yamaguchi-ramen-density：原文が手元にないので語句を照合できない
 - △ 出典の語句: BIZ-FILL-RAMEN.md の web:ramen:r5-rmn-pres-ishido-tsuburenikui-p2：原文が手元にないので語句を照合できない
 - △ 出典の語句: BIZ-FILL-RAMEN.md の web:ramen:r5-rmn-pres-ishido-tsuburenikui-p2：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-FILL-RAMEN.md の web:ramen:r6-fill-jfc-shihyo-08a：原文が手元にないので語句を照合できない
 - △ 出典の語句: BIZ-FILL-RAMEN.md の web:ramen:r5-rmn-pres-ishido-tsuburenikui：原文が手元にないので語句を照合できない
 - △ 出典の語句: BIZ-FILL-RAMEN.md の web:ramen:r5-rmn-pres-ishido-tsuburenikui：原文が手元にないので語句を照合できない
 - △ 出典の語句: BIZ-FILL-RAMEN.md の web:ramen:r6-fill-jfc-keiei-advice-repeat：原文が手元にないので語句を照合できない
@@ -2741,7 +2798,46 @@
 - △ 出典の語句: BIZ-FILL-RAMEN.md の web:ramen:r4-ramen-yamaokaya-setsumei2603：原文が手元にないので語句を照合できない
 - △ 出典の語句: BIZ-FILL-RAMEN.md の web:ramen:r6-fill-jfc-shihyo-08c：原文が手元にないので語句を照合できない
 - △ 出典の語句: BIZ-FILL-RAMEN.md の web:ramen:r5-rmn-pres-ishido-tsuburenikui-p3：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-FILL-RAMEN.md の web:ramen:r6-fill-athome-kashitenpo-2025h2：原文が手元にないので語句を照合できない
 - △ 出典の語句: BIZ-FILL-RAMEN.md の web:ramen:r8-fill-js-census-chiba：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-FOOTFALL23.md の web:footfall23:jinryu-dataset：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-FOOTFALL23.md の web:footfall23:jinryu-license：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-FOOTFALL23.md の web:footfall23:jinryu-tokyo-mesh-page：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-FOOTFALL23.md の web:footfall23:jinryu-definition：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-FOOTFALL23.md の web:footfall23:jinryu-dataset：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-FOOTFALL23.md の web:footfall23:jinryu-definition：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-FOOTFALL23.md の web:footfall23:jinryu-definition：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-FOOTFALL23.md の web:footfall23:jinryu-dataset：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-FOOTFALL23.md の web:footfall23:jinryu-definition：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-FOOTFALL23.md の web:footfall23:jinryu-example：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-FOOTFALL23.md の web:footfall23:jinryu-kobai：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-FOOTFALL23.md の web:footfall23:jinryu-definition：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-FOOTFALL23.md の web:footfall23:jinryu-dataset：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-FOOTFALL23.md の web:footfall23:jinryu-definition：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-FOOTFALL23.md の web:footfall23:jinryu-license：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-FOOTFALL23.md の web:footfall23:jinryu-license：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-FOOTFALL23.md の web:footfall23:aigid-account-terms：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-FOOTFALL23.md の web:footfall23:aigid-account-terms：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-FOOTFALL23.md の web:footfall23:aigid-account-terms：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-FOOTFALL23.md の web:footfall23:jinryu-tokyo-mesh-page：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-FOOTFALL23.md の web:footfall23:census13-gaiyo：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-FOOTFALL23.md の web:footfall23:census13-report：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-FOOTFALL23.md の web:footfall23:census13-teiki-csv：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-FOOTFALL23.md の web:footfall23:census13-report：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-FOOTFALL23.md の web:footfall23:census13-report：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-FOOTFALL23.md の web:footfall23:census-shiryohen：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-FOOTFALL23.md の web:footfall23:census13-report：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-FOOTFALL23.md の web:footfall23:census12-shuto-kohan：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-FOOTFALL23.md の web:footfall23:estat-def-T001141：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-FOOTFALL23.md の web:footfall23:estat-def-T001162：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-FOOTFALL23.md の web:footfall23:estat-def-T001140：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-FOOTFALL23.md の web:footfall23:estat-def-T001157：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-FOOTFALL23.md の web:footfall23:jinryu-kobai：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-FOOTFALL23.md の web:footfall23:census13-report：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-FOOTFALL23.md の web:footfall23:jinryu-kobai：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-FOOTFALL23.md の web:footfall23:census13-gaiyo：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-FOOTFALL23.md の web:footfall23:jinryu-dataset：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-FOOTFALL23.md の web:footfall23:jinryu-kobai：原文が手元にないので語句を照合できない
 - △ 出典の語句: BIZ-FUNVISUAL.md の web:simgames:r5-fv-gamesasylum-startup：原文が手元にないので語句を照合できない
 - △ 出典の語句: BIZ-FUNVISUAL.md の web:simgames:r5-fv-gamesasylum-startup：原文が手元にないので語句を照合できない
 - △ 出典の語句: BIZ-FUNVISUAL.md の web:simgames:r5-fv-pocketgamer-lemonadetycoon：原文が手元にないので語句を照合できない
@@ -4720,6 +4816,8 @@
 - △ 出典の語句: BIZ-RAMEN.md の web:ramen:r5-rmn-pres-fukuoka-tonkotsu-p3：原文が手元にないので語句を照合できない
 - △ 出典の語句: BIZ-RAMEN.md の web:ramen:r4-ramen-gift-yuho2025：原文が手元にないので語句を照合できない
 - △ 出典の語句: BIZ-RAMEN.md の web:ramen:r5-rmn-paper-kitakata-psm：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RAMEN.md の web:ramen:r5-cal-athome-kashitenpo24h1：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RAMEN.md の web:ramen:r5-cal-athome-kashitenpo24h1：原文が手元にないので語句を照合できない
 - △ 出典の語句: BIZ-RAMEN.md の web:ramen:r4-ramen-yamaokaya-setsumei2603：原文が手元にないので語句を照合できない
 - △ 出典の語句: BIZ-RAMEN.md の web:ramen:r4-ramen-tsr-2024：原文が手元にないので語句を照合できない
 - △ 出典の語句: BIZ-RAMEN.md の web:ramen:r4-ramen-tsr-2026h1：原文が手元にないので語句を照合できない
@@ -4728,7 +4826,9 @@
 - △ 出典の語句: BIZ-RAMEN.md の web:ramen:r4-ramen-gift-yuho2025：原文が手元にないので語句を照合できない
 - △ 出典の語句: BIZ-RAMEN.md の web:ramen:r4-ramen-tdb-tosan2025：原文が手元にないので語句を照合できない
 - △ 出典の語句: BIZ-RAMEN.md の web:ramen:r6-fill-kouri-toshi-b0011-202607：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RAMEN.md の web:ramen:r6-fill-athome-kashitenpo-2025h2：原文が手元にないので語句を照合できない
 - △ 出典の語句: BIZ-RAMEN.md の web:ramen:r6-fill-prtimes-inshokuten-rent2025h2：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RAMEN.md の web:ramen:r6-fill-jfc-shihyo-08a：原文が手元にないので語句を照合できない
 - △ 出典の語句: BIZ-RAMEN.md の web:ramen:r5-rmn-pres-ishido1-p4：原文が手元にないので語句を照合できない
 - △ 出典の語句: BIZ-RAMEN.md の web:ramen:r5-rmn-pres-ishido1-p3：原文が手元にないので語句を照合できない
 - △ 出典の語句: BIZ-RAMEN.md の web:ramen:r5-rmn-pres-ishido1-p4：原文が手元にないので語句を照合できない
@@ -4817,6 +4917,166 @@
 - △ 出典の語句: BIZ-RAMEN.md の web:ramen:r4-ramen-tsr-2024：原文が手元にないので語句を照合できない
 - △ 出典の語句: BIZ-RAMEN.md の web:ramen:r4-ramen-tdb-tosan26q3：原文が手元にないので語句を照合できない
 - △ 出典の語句: BIZ-RAMEN.md の web:ramen:r4-ramen-yamaokaya-setsumei2603：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RAMENCOUNT23.md の web:ramencount23:estat-census21-t9-1a：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RAMENCOUNT23.md の web:ramencount23:estat-ricchi-000040186980：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RAMENCOUNT23.md の web:ramencount23:estat-ricchi-000040186981：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RAMENCOUNT23.md の web:ramencount23:osm-overpass-kumi-eat23：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RAMENCOUNT23.md の web:ramencount23:mhlw-chuka-h26-gaiyo：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RAMENCOUNT23.md の web:ramencount23:mhlw-chuka-h26-kohyo：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RAMENCOUNT23.md の web:ramencount23:mhlw-chuka-h26-otsuhyo：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RAMENCOUNT23.md の web:ramencount23:mhlw-chuka-h26-kekka：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RAMENCOUNT23.md の web:ramencount23:mhlw-shokudo-h25-gaiyo：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RAMENCOUNT23.md の web:ramencount23:mhlw-shokudo-h25-kohyo：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RAMENCOUNT23.md の web:ramencount23:mhlw-001534442：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RAMENCOUNT23.md の web:ramencount23:jstage-eiyo-83-78：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RAMENCOUNT23.md の web:ramencount23:jstage-eiyo-80-139：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RAMENCOUNT23.md の web:ramencount23:estat-def-T001167：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RAMENCOUNT23.md の web:ramencount23:estat-search-chuka-shikuchoson：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RAMENCOUNT23.md の web:ramencount23:estat-files-2016-tokyo-t9：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RAMENCOUNT23.md の web:ramencount23:mhlw-chuka-h26-hosaku：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RAMENCOUNT23.md の web:ramencount23:estat-def-T001167：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RAMENCOUNT23.md の web:ramencount23:estat-files-2016-tokyo-t9：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RAMENCOUNT23.md の web:ramencount23:estat-search-chuka-shikuchoson：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RAMENCOUNT23.md の web:ramencount23:estat-ricchi-000040186981：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RAMENCOUNT23.md の web:ramencount23:estat-ricchi-000040186980：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RAMENCOUNT23.md の web:ramencount23:estat-ricchi-000040186980：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RAMENCOUNT23.md の web:ramencount23:mhlw-chuka-h26-kekka：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RAMENCOUNT23.md の web:ramencount23:mhlw-chuka-h26-yogo：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RAMENCOUNT23.md の web:ramencount23:estat-ricchi-000040186980：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RAMENCOUNT23.md の web:ramencount23:mhlw-chuka-h26-hosaku：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RAMENCOUNT23.md の web:ramencount23:mhlw-001534442：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RAMENCOUNT23.md の web:ramencount23:jstage-eiyo-83-78：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RAMENCOUNT23.md の web:ramencount23:jstage-eiyo-80-139：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の geo:geospec:L01-2026：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の geo:geospec:L02-2026：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の geo:geospec:L01-2026：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:reinet-tenpo-2026spring：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:reinet-tenpo-2026spring：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:reinet-tenpo-2026spring：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:athome-kashitenpo-2024h1：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:athome-kashitenpo-2024h1：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:athome-kashitenpo-2025h2：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:reinet-tenpo-2026spring：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:reinet-tenpo-2026spring：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:reinet-tenpo-2026spring：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:reinet-tenpo-2026spring：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:reinet-tenpo-2026spring：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:reinet-tenpo-2026spring：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:reinet-tenpo-2026spring：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:reinet-tenpo-2026spring：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:reinet-tenpo-2026spring：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:reinet-tenpo-2026spring：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:reinet-tenpo-2026spring：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:reinet-tenpo-2026spring：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:reinet-tenpo-2026spring：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:reinet-tenpo-2026spring：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:reinet-tenpo-2026spring：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:reinet-tenpo-2026spring：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:reinet-tenpo-2026spring：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:reinet-tenpo-2026spring：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:reinet-tenpo-2026spring：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:reinet-tenpo-2026spring：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:prtimes-inshoku-ekirent-2025h2：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:reinet-tenpo-2026spring：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:reinet-tenpo-2026spring：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:batonz-ramen-20642：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:batonz-ramen-20642：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:prtimes-inshoku-ekirent-2025h2：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:prtimes-inshoku-ekirent-2025h2：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:mlit-hokosha-guideline：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:mlit-hokosha-guideline：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:mlit-hokosha-guideline：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:mlit-hokosha-guideline：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:jstage-shimokita-rent-gps：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:mlit-kanteikijun：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:mlit-kanteikijun：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:mf-inuki-kaigyo：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:mf-inuki-kaigyo：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:jpx-tenpoinnov-2024q1：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:jpx-tenpoinnov-2024q1：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:jpx-tenpoinnov-2024q1：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:jpx-tenpoinnov-2024q1：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:mf-inuki-kaigyo：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:batonz-ramen-19947：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:batonz-ramen-19947：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:batonz-ramen-19947：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:batonz-ramen-20642：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:batonz-ramen-20642：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:batonz-ramen-20642：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:jpx-tenpoinnov-2017：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:jpx-tenpoinnov-2017：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:jpx-tenpoinnov-2017：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:reinet-tenpo-2026spring：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:reinet-tenpo-2026spring：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:reinet-tenpo-2026spring：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:reinet-tenpo-2026spring：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:athome-kashitenpo-2025h2：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:reinet-tenpo-2026spring：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:reinet-tenpo-2026spring：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:reinet-tenpo-2026spring：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:reinet-tenpo-2026spring：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:reinet-tenpo-2026spring：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:reinet-tenpo-2026spring：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:reinet-tenpo-2026spring：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:reinet-tenpo-2026spring：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:reinet-tenpo-2026spring：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:reinet-tenpo-2026spring：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:reinet-tenpo-2026spring：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:reinet-tenpo-2026spring：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:reinet-tenpo-2026spring：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:reinet-tenpo-2026spring：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:reinet-tenpo-2026spring：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:reinet-tenpo-2026spring：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:reinet-tenpo-2026spring：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:reinet-tenpo-2026spring：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:reinet-tenpo-2026spring：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:prtimes-inshoku-ekirent-2025h2：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:prtimes-inshoku-ekirent-2025h2：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:jstage-shimokita-rent-gps：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:reinet-tenpo-2026spring：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:mlit-hokosha-guideline：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:mlit-hokosha-guideline：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:mlit-hokosha-guideline：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:mlit-hokosha-guideline：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:jfc-shihyo-08a：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:jfc-shihyo-08a：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:jfc-shihyo-08a：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:athome-kashitenpo-2025h2：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:athome-kashitenpo-2024h1：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:tokyo-shotengai-2025：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:tokyo-shotengai-2025：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:tokyo-shotengai-2025：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:tokyo-shotengai-2025：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:jpx-tenpoinnov-2024q1：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:jpx-tenpoinnov-2024q1：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:tsr-ramen-tosan-2025fy：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:tsr-ramen-tosan-2025fy：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:tsr-ramen-tosan-2025fy：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:tsr-ramen-tosan-2025fy：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:tokyo-shotengai-2025：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:tokyo-shotengai-2025：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:mf-inuki-kaigyo：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:mf-inuki-kaigyo：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:reinet-tenpo-2026spring：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:mlit-hokosha-guideline：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:mlit-kanteikijun：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:tokyo-shotengai-2025：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:tokyo-shotengai-2025：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:mlit-hokosha-guideline：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:athome-kashitenpo-2024h1：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:athome-kashitenpo-2024h1：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:athome-kashitenpo-2025h2：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の geo:geospec:L02-2026：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:mlit-hokosha-guideline：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:tokyo-shotengai-2025：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:athome-kashitenpo-2024h1：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:mf-inuki-kaigyo：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:athome-kashitenpo-2025h2：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:reinet-tenpo-2026spring：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の geo:geospec:L02-2026：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:mlit-hokosha-guideline：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:reinet-tenpo-2026spring：原文が手元にないので語句を照合できない
+- △ 出典の語句: BIZ-RENT23.md の web:rent23:batonz-ramen-20642：原文が手元にないので語句を照合できない
 - △ 出典の語句: BIZ-REPLAY.md の web:simgames:r5-fv-applion-gamedevstory-p2：原文が手元にないので語句を照合できない
 - △ 出典の語句: BIZ-REPLAY.md の web:simgames:r5-fv-applion-gamedevstory：原文が手元にないので語句を照合できない
 - △ 出典の語句: BIZ-REPLAY.md の web:simgames:r5-fv-applion-gamedevstory：原文が手元にないので語句を照合できない
@@ -5450,6 +5710,10 @@
 - △ 出典の語句: BIZ-SIMDESIGN.md の web:simgames:r10-rr-4gamer-twom-gdc2015：原文が手元にないので語句を照合できない
 - △ 出典の語句: BIZ-SIMDESIGN.md の web:simgames:designer-papersplease-gd2014：原文が手元にないので語句を照合できない
 - △ 出典の語句: BIZ-SIMDESIGN.md の web:simgames:r4-sim-mcv-ingold-replay：原文が手元にないので語句を照合できない
+- △ 出典の語句: CODEX-TASK-stationmap-data-kojo.md の law:primary:r10-kenchiku-kijunho-egov：原文が手元にないので語句を照合できない
+- △ 出典の語句: CODEX-TASK-stationmap-data-kojo.md の law:primary:r10-ryutsu-shikorei-egov：原文が手元にないので語句を照合できない
+- △ 出典の語句: CODEX-TASK-stationmap-data-kojo.md の web:ramencount23:tokyo-kubu-ryutsu-danti：原文が手元にないので語句を照合できない
+- △ 出典の語句: CODEX-TASK-stationmap-data-kojo.md の web:ramencount23:tokyo-kubu-ryutsu-danti：原文が手元にないので語句を照合できない
 - △ 出典の語句: DESIGN-JOURNAL-UX.md の web:uiux:r11-ju-hig-dragdrop：原文が手元にないので語句を照合できない
 - △ 出典の語句: DESIGN-JOURNAL-UX.md の web:uiux:r11-ju-hig-dragdrop：原文が手元にないので語句を照合できない
 - △ 出典の語句: DESIGN-JOURNAL-UX.md の web:uiux:r11-ju-nng-dragdrop：原文が手元にないので語句を照合できない
@@ -5542,12 +5806,33 @@
 - △ 出典の語句: DESIGN-JOURNAL-UX.md の web:simgames:r11-ju-reigns-gigazine：原文が手元にないので語句を照合できない
 - △ 出典の語句: DESIGN-JOURNAL-UX.md の web:learnsci:r11-ju-berney2016-anim-meta：原文が手元にないので語句を照合できない
 - △ 出典の語句: DESIGN-JOURNAL-UX.md の web:uiux:r11-ju-wcag-dragging：原文が手元にないので語句を照合できない
+- △ 出典の語句: DESIGN-MANAGER.md の web:bizgrowth:r5-growth-creator-tagawa-itmedia5：原文が手元にないので語句を照合できない
+- △ 出典の語句: DESIGN-MANAGER.md の web:bizgrowth:r5-growth-creator-tagawa-itmedia5：原文が手元にないので語句を照合できない
+- △ 出典の語句: DESIGN-MANAGER.md の web:simgames:r5-cinc-applizm-jinjibu：原文が手元にないので語句を照合できない
+- △ 出典の語句: DESIGN-MANAGER.md の web:simgames:r5-cinc-applizm-jinjibu：原文が手元にないので語句を照合できない
+- △ 出典の語句: DESIGN-MANAGER.md の web:simgames:r4-cinc-applizm-inc2-tentyou：原文が手元にないので語句を照合できない
 - △ 出典の語句: DESIGN-RAMEN.md の web:simgames:r10-rr-pcgamer-itb-preview：原文が手元にないので語句を照合できない
 - △ 出典の語句: DESIGN-RAMEN.md の web:simgames:r10-rr-pcgamer-itb-preview：原文が手元にないので語句を照合できない
+- △ 出典の語句: DESIGN-STATIONMAP-KOJO.md の web:ramencount23:tokyo-kubu-ryutsu-danti：原文が手元にないので語句を照合できない
+- △ 出典の語句: DESIGN-STATIONMAP-KOJO.md の web:ramencount23:tokyo-kubu-ryutsu-danti：原文が手元にないので語句を照合できない
+- △ 出典の語句: DESIGN-STATIONMAP-KOJO.md の web:ramencount23:tokyo-kubu-ryutsu-danti：原文が手元にないので語句を照合できない
+- △ 出典の語句: DESIGN-STATIONMAP-KOJO.md の law:primary:r10-kenchiku-kijunho-egov：原文が手元にないので語句を照合できない
+- △ 出典の語句: DESIGN-STATIONMAP-KOJO.md の law:primary:r10-kenchiku-kijunho-egov：原文が手元にないので語句を照合できない
+- △ 出典の語句: DESIGN-STATIONMAP-KOJO.md の law:primary:r10-ryutsu-shikorei-egov：原文が手元にないので語句を照合できない
+- △ 出典の語句: DESIGN-STATIONMAP-KOJO.md の web:ramencount23:tokyo-kubu-ryutsu-danti：原文が手元にないので語句を照合できない
+- △ 出典の語句: DESIGN-STATIONMAP-KOJO.md の web:ramencount23:tokyo-kubu-ryutsu-danti：原文が手元にないので語句を照合できない
+- △ 出典の語句: analysis/stationmap-kojo-draft/PLAN-after.md の law:primary:r10-kenchiku-kijunho-egov：原文が手元にないので語句を照合できない
+- △ 出典の語句: analysis/stationmap-kojo-draft/PLAN-after.md の law:primary:r10-ryutsu-shikorei-egov：原文が手元にないので語句を照合できない
+- △ 出典の語句: analysis/stationmap-kojo-draft/PLAN-after.md の web:ramencount23:tokyo-kubu-ryutsu-danti：原文が手元にないので語句を照合できない
 - △ 出典の語句: audit/DESIGN-STATIONMAP-v04-audit.md の web:simgames:r4-cinc-4gamer：原文が手元にないので語句を照合できない
+- △ 出典の語句: audit/STATIONMAP-KOJO-v03-judge.md の law:primary:r10-kenchiku-kijunho-egov：原文が手元にないので語句を照合できない
+- △ 出典の語句: audit/STATIONMAP-KOJO-v03-judge.md の law:primary:r10-kenchiku-kijunho-egov：原文が手元にないので語句を照合できない
+- △ 出典の語句: audit/STATIONMAP-KOJO-v03-judge.md の law:primary:r10-ryutsu-shikorei-egov：原文が手元にないので語句を照合できない
+- △ 出典の語句: audit/STATIONMAP-KOJO-v03-judge.md の web:ramencount23:tokyo-kubu-ryutsu-danti：原文が手元にないので語句を照合できない
 - △ 検索: searches/calib.jsonl：採用したURL 14 件のうち 14 件に取得記録がない
 - △ 検索: searches/fill-calib.jsonl：採用したURL 34 件のうち 34 件に取得記録がない
 - △ 検索: searches/fill-ramen.jsonl：採用したURL 28 件のうち 28 件に取得記録がない
+- △ 検索: searches/kojo6.jsonl：採用したURL 10 件のうち 3 件に取得記録がない
 - △ 検索: searches/learnsci.jsonl：採用したURL 40 件のうち 3 件に取得記録がない
 - △ 検索: searches/ramen.jsonl：採用したURL 54 件のうち 2 件に取得記録がない
 - △ 検索: searches/simgames.jsonl：採用したURL 91 件のうち 2 件に取得記録がない

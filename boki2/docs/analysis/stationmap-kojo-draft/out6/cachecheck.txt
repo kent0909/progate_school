@@ -1,0 +1,6 @@
+# CACHE の確かめ（PLAN.md 12.7）。2026-12-08T20:25:15Z 終わり。組 F_A_m8_mid_s214_so6
+環境（CACHE あり）：DAYNULL1=1 CALFIX=cache/S_KO2_s214_so6.json CACHE=cache/S_KO2_s214_so6.json
+環境（CACHE なし）：DAYNULL1=1 CALFIX=cache/S_KO2_s214_so6.json
+全文：違う（違うのは78行目の SUMMARY6 の "cache" の印だけ。CACHE を読んだかどうかの印で、数ではない）
+SUMMARY6 の "cache" の印（true／false）を除くと：同じ（md5 が一致）
+行数：78・78

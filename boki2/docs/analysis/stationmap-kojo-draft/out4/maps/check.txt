@@ -1,0 +1,3 @@
+none：元の tokyo23.js とバイト一致
+X5_P2a：out3/maps とバイト一致
+L_P2a：out3/maps とバイト一致

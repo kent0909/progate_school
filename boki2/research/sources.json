@@ -624,6 +624,38 @@
      "expected": "ledger",
      "excluded": {},
      "parts": []
+    },
+    {
+     "id": "ramencount23",
+     "desc": "東京23区の駅のまわりのラーメン店の数（駅の大きさ別）・立地別の1店あたりの売上・工場と倉庫の町の昼の外食の資料：経済センサス（e-Stat・東京都の統計）の産業小分類・細分類と立地環境特性別、OpenStreetMap のラーメン店の点、業界・公的の調査（出店の地図 DESIGN-STATIONMAP 版0.7.3 の 4.1・4.3・9章(e)(b)、BIZ-RAMENCOUNT23）",
+     "need_notes": true,
+     "expected": "ledger",
+     "excluded": {},
+     "parts": []
+    },
+    {
+     "id": "kojo5",
+     "desc": "町工場の町（住工混在・準工業地域）の昼の外食に効く仕組みの資料：小さな工場の従業者の規模と社員食堂の有無、昼の食事の時間帯、準工業地域で飲食店が建てられるか、住工混在の町の店と暮らし（出店の地図 DESIGN-STATIONMAP-KOJO 版0.5 の仕組み m1〜m10、オーナーの問い 12/4「残りの工場にも勝てる所を探す」）",
+     "need_notes": true,
+     "expected": "ledger",
+     "excluded": {},
+     "parts": []
+    },
+    {
+     "id": "kojo6",
+     "desc": "住工混在の町（準工業地域・町工場の町）の人通り・昼の外食・飲食店の数は、工場の値と住宅地の値のどちらに近いか（出店の地図 DESIGN-STATIONMAP-KOJO 版0.6 の決定⑯）。町工場の町でラーメン店がうまくいく理由・事例、店舗の家賃の実データ",
+     "need_notes": true,
+     "expected": "ledger",
+     "excluded": {},
+     "parts": []
+    },
+    {
+     "id": "kojo7",
+     "desc": "出店の地図 DESIGN-STATIONMAP-KOJO 版0.7：住工混在の町で飲食店が成り立つ理由と事例（荒川・墨田・大田・板橋・葛飾・江戸川）、働く人の昼の外食の割合（m2r の前提）、区・町の型ごとの店舗賃料（mRent）、板橋の表の数え直し（決定㉓）",
+     "need_notes": true,
+     "expected": "ledger",
+     "excluded": {},
+     "parts": []
     }
    ]
   },

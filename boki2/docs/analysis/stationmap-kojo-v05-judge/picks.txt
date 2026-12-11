@@ -1,0 +1,8 @@
+A_m7_mid_s45_so6
+A_m7_mid_s79_so30
+A_m4_lo_s65_so6
+A_m1_lo_s45_so18
+B_m1m9_mid_s79_so54
+B_all_hi_s79_so6
+B_m4m8_mid_s79_so18
+B_m4m9_mid_s45_so54

@@ -1,0 +1,152 @@
+{
+  "name": "出店の地図（工場の町）",
+  "goal": "東京23区の駅エリアの地図から出店立地を選ぶ仕様を、オーナーの決定どおりに決めきり（設計書 DESIGN-STATIONMAP 版0.8）、データ・画面・測る道具を Codex が実装し、正本の測定で検査を通して boki2-quest に取り込む",
+  "note": "check は リポジトリの根から sh -c で回す。終わり＝終了コード0。manual の工程は state.json に証拠（コミット）がある時だけ済。owner_gate はオーナーの答えが要る工程で、自動では進めない。",
+  "steps": [
+    {
+      "id": "P1",
+      "phase": "版0.7",
+      "title": "out7 の試し 4,060本を全部回す",
+      "owner": "Opus 5.5（L7 担当 a27db5e571d1d01ee）",
+      "verifier": "スクリプト",
+      "accept": "SUMMARY7 のある出力が jobs7.txt の行数と同じ・中身のある .err 0",
+      "deps": [],
+      "check": "cd boki2/docs/analysis/stationmap-kojo-draft/out7 && n=$(grep -l SUMMARY7 *_so*.txt 2>/dev/null | wc -l) && j=$(grep -c . jobs7.txt) && e=$(find . -name '*.err' -size +0 | wc -l) && echo \"出力 $n/$j・.err $e\" && [ \"$n\" -eq \"$j\" ] && [ \"$e\" -eq 0 ]"
+    },
+    {
+      "id": "P2",
+      "phase": "版0.7",
+      "title": "版0.7 の成果（表・指摘への答え evid7・設計書 0v7 章・依頼書2本の直し）",
+      "owner": "Opus 5.5（L7 担当）",
+      "verifier": "スクリプト → Fable",
+      "accept": "設計書に「## 0v7」の章・evid7-table.js が落ち0・report-check ✓・research-check エラー0",
+      "deps": [
+        "P1"
+      ],
+      "check": "grep -q '^## 0v7' boki2/docs/DESIGN-STATIONMAP-KOJO.md && node boki2/tools/report-check.js boki2/docs/DESIGN-STATIONMAP-KOJO.md >/dev/null && node boki2/tools/research-check.js >/dev/null"
+    },
+    {
+      "id": "P3",
+      "phase": "版0.7",
+      "title": "司令塔の確かめ（table7 の再現・本数・PLAN 13章の先後・evid7・回し直し3本）",
+      "owner": "Fable 5.2（司令塔）",
+      "verifier": "—",
+      "accept": "out7/fable-check7.md に7項目の結果と回し直した3本の名",
+      "deps": [
+        "P2"
+      ],
+      "check": "test -s boki2/docs/analysis/stationmap-kojo-draft/out7/fable-check7.md"
+    },
+    {
+      "id": "P4",
+      "phase": "版0.7",
+      "title": "版0.7 の事実の判定と論証の検査（別の Opus 2人）",
+      "owner": "Opus 5.5 ×2（書き手と別・互いに別）",
+      "verifier": "Fable（台本の抜き取り回し直し）",
+      "accept": "audit/STATIONMAP-KOJO-v07-judge.md と -v07-reasoning.md。根拠の行・台本つき",
+      "deps": [
+        "P3"
+      ],
+      "check": "test -s boki2/docs/audit/STATIONMAP-KOJO-v07-judge.md && test -s boki2/docs/audit/STATIONMAP-KOJO-v07-reasoning.md"
+    },
+    {
+      "id": "P5",
+      "phase": "版0.7",
+      "title": "検査の指摘の直し（版0.7.1）と直りの確かめ",
+      "owner": "Opus 5.5（書き手・検査役と別）",
+      "verifier": "Fable",
+      "accept": "設計書に「## 0v71」の章・指摘の全部に1行ずつ・report-check ✓・試し out71 の420本が全部出て .tmp 0・司令塔の確かめ fable-check71.md",
+      "deps": [
+        "P4"
+      ],
+      "check": "grep -q '^## 0v71' boki2/docs/DESIGN-STATIONMAP-KOJO.md && node boki2/tools/report-check.js boki2/docs/DESIGN-STATIONMAP-KOJO.md >/dev/null && test $(ls boki2/docs/analysis/stationmap-kojo-v071/out71/*.txt | wc -l) -ge 420 && ! ls boki2/docs/analysis/stationmap-kojo-v071/out71/*.tmp >/dev/null 2>&1 && test -s boki2/docs/analysis/stationmap-kojo-v071/fable-check71.md"
+    },
+    {
+      "id": "P5b",
+      "phase": "版0.7",
+      "title": "版0.7.1 の判定と論証の検査（別の Opus 2人）と、その指摘の直し（版0.7.2）",
+      "owner": "Opus 5.5（検査2人・直し役）",
+      "verifier": "Fable",
+      "accept": "audit の v071-judge・v071-reasoning・設計書に「## 0v72」・report-check ✓・司令塔の確かめ fable-check72.md",
+      "deps": [
+        "P5"
+      ],
+      "check": "test -s boki2/docs/audit/STATIONMAP-KOJO-v071-judge.md && test -s boki2/docs/audit/STATIONMAP-KOJO-v071-reasoning.md && grep -q '^## 0v72' boki2/docs/DESIGN-STATIONMAP-KOJO.md && node boki2/tools/report-check.js boki2/docs/DESIGN-STATIONMAP-KOJO.md >/dev/null && test -s boki2/docs/analysis/stationmap-kojo-v072/fable-check72.md"
+    },
+    {
+      "id": "P6",
+      "phase": "決める",
+      "title": "司令塔が決める（D10・D11・⑬の数え方・「勝てる」の読み・mJ の採否・「出せない」の規則）",
+      "owner": "Fable 5.2",
+      "verifier": "論証の検査役（Opus）",
+      "accept": "HANDOFF に決定の番号と理由（理由は学習効果・面白さ・正しさ・規約のどれか）",
+      "deps": [
+        "P5b"
+      ],
+      "manual": true
+    },
+    {
+      "id": "P7",
+      "phase": "決める",
+      "title": "オーナーへ報告と問い（東雲の形・人通りの差・(d)・「勝てる」の読み 等）",
+      "owner": "Fable 5.2 → オーナー",
+      "verifier": "論証の検査役が問いの文を先に検査",
+      "accept": "OWNER-WORDS.md に答えの原文",
+      "deps": [
+        "P6"
+      ],
+      "manual": true,
+      "owner_gate": true
+    },
+    {
+      "id": "P8",
+      "phase": "版0.8",
+      "title": "決定を設計書本体へ（DESIGN-STATIONMAP 版0.8）と依頼書の直し（data-kojo 版5・sim-2・ADD1）",
+      "owner": "Opus 5.5",
+      "verifier": "別の Opus 2人 → Fable",
+      "accept": "DESIGN-STATIONMAP.md の頭が版0.8・report-check ✓・依頼書の受け入れ基準が数で書いてある",
+      "deps": [
+        "P7"
+      ],
+      "check": "head -3 boki2/docs/DESIGN-STATIONMAP.md | grep -q '版0.8' && node boki2/tools/report-check.js boki2/docs/DESIGN-STATIONMAP.md >/dev/null"
+    },
+    {
+      "id": "P9",
+      "phase": "実装",
+      "title": "Codex へ依頼を渡す（作業 G：データと画面／作業 B：道具と正本の測定）",
+      "owner": "オーナー（Codex に文面を渡す）",
+      "verifier": "Fable",
+      "accept": "origin に Codex のブランチ（G・B）ができている",
+      "deps": [
+        "P8"
+      ],
+      "owner_gate": true,
+      "check": "git ls-remote --heads origin | grep -q 'codex/stationmap-data' && git ls-remote --heads origin | grep -q 'codex/stationmap-sim-2'"
+    },
+    {
+      "id": "P10",
+      "phase": "実装",
+      "title": "Codex の PR の確かめ（回し直し）と判定・論証の検査",
+      "owner": "Fable（回し直し）→ Opus 5.5 ×2",
+      "verifier": "Fable",
+      "accept": "依頼書の基準を全部・回し直しで出力一致・検査2本",
+      "deps": [
+        "P9"
+      ],
+      "manual": true
+    },
+    {
+      "id": "P11",
+      "phase": "取り込み",
+      "title": "boki2-quest への取り込み（PR #16 と Codex の PR）",
+      "owner": "オーナーの確認 → Fable",
+      "verifier": "オーナー",
+      "accept": "PR が boki2-quest に取り込まれている",
+      "deps": [
+        "P10"
+      ],
+      "owner_gate": true,
+      "manual": true
+    }
+  ]
+}

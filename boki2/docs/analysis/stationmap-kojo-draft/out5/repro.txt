@@ -1,0 +1,14 @@
+# out5 の再現の確かめ（allk5.js で over を空にした Z と out4 の P の行を比べる）
+# 台本: for 各組; diff <(grep '^SUMMARY ' out5/Z_x.txt) <(grep '^SUMMARY ' out4/P_x_so6.txt) …（SUMMARY・SUMMARY3・SUMMARY4）
+out5/Z_K0_s79.txt vs out4/P_K0_s79_so6.txt SUMMARY: 同じ
+out5/Z_K0_s79.txt vs out4/P_K0_s79_so6.txt SUMMARY3: 同じ
+out5/Z_K0_s79.txt vs out4/P_K0_s79_so6.txt SUMMARY4: 同じ
+out5/Z_KO2_s79.txt vs out4/P_KO2_s79_so6.txt SUMMARY: 同じ
+out5/Z_KO2_s79.txt vs out4/P_KO2_s79_so6.txt SUMMARY3: 同じ
+out5/Z_KO2_s79.txt vs out4/P_KO2_s79_so6.txt SUMMARY4: 同じ
+out5/Z_K0_s214.txt vs out4/P_K0_s214_so6.txt SUMMARY: 同じ
+out5/Z_K0_s214.txt vs out4/P_K0_s214_so6.txt SUMMARY3: 同じ
+out5/Z_K0_s214.txt vs out4/P_K0_s214_so6.txt SUMMARY4: 同じ
+out5/Z_KO2_s214.txt vs out4/P_KO2_s214_so6.txt SUMMARY: 同じ
+out5/Z_KO2_s214.txt vs out4/P_KO2_s214_so6.txt SUMMARY3: 同じ
+out5/Z_KO2_s214.txt vs out4/P_KO2_s214_so6.txt SUMMARY4: 同じ

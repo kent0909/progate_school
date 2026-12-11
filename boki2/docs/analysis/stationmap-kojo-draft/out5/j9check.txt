@@ -1,0 +1,13 @@
+# 判定 J9 の確かめ（2026-12-08。research-fetch で取り直した。sha256 は 11/25 の取得の記録と同じ）
+d02680ef94d4527cf89694363eba0f05d547090a08c8cb4a3d04eb8e8186cddf  tokyo-hokubu-ryutsu-keikakusho_pdf.pdf
+bb6e1f600437fe6fe5b135211b8ff271bd0cfede851f42ef8dfad4555e3a3b68  tokyo-nanbu-ryutsu-keikakusho_pdf.pdf
+657084d9425693fe5be9b0d0ef44e263c8ee21737ee1e60a79eb12069406c997  tokyo-seihokubu-ryutsu-keikakusho_pdf.pdf
+39bd2e425c34a993e76b066584f03022fa74d6d1b9d36b17cf63ed09e5fce1fa  tokyo-tobu-ryutsu-keikakusho_pdf.pdf
+== tokyo-hokubu-ryutsu-keikakusho_pdf.pdf（pdftotext -layout の4行目）
+ 位        置    足立区入谷一丁目、入谷五丁目、入谷六丁目、入谷七丁目及び舎人公園各地内
+== tokyo-nanbu-ryutsu-keikakusho_pdf.pdf（pdftotext -layout の4行目）
+ 位        置   大田区平和島二丁目、平和島三丁目及び平和島六丁目各地内
+== tokyo-seihokubu-ryutsu-keikakusho_pdf.pdf（pdftotext -layout の4行目）
+ 位        置    板橋区高島平六丁目及び高島平七丁目各地内
+== tokyo-tobu-ryutsu-keikakusho_pdf.pdf（pdftotext -layout の4行目）
+ 位         置    江戸川区臨海町二丁目、臨海町三丁目及び臨海町四丁目各地内
