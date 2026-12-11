@@ -8,7 +8,7 @@ const path = require('path');
 const D = path.join(__dirname, '..', '..');
 const rows = fs.readFileSync(path.join(__dirname, 'qverify.tsv'), 'utf8').trim().split('\n').slice(1).map(l => l.split('\t'));
 const cache = {};
-const lineOf = (f, n) => { if (!cache[f]) cache[f] = fs.readFileSync(path.join(D, f), 'utf8').split('\n'); return cache[f][n - 1] || ''; };
+const lineOf = (f, n) => { if (!cache[f]) cache[f] = require('./qgit.js')(f).split('\n'); return cache[f][n - 1] || ''; };
 const out = ['# qverify（抜き取った数の当て先の確かめ。`node qverify.js`）', '', '| 番 | 設計書の行 | 数 | 行に数の字 | 当て先 | 当て先の行に語句 | 判定 |', '|---|---|---|---|---|---|---|'];
 let miss = 0, ng = 0, word = 0;
 for (const [id, dl, tok, f, sl, phrase, judge] of rows) {

@@ -1,0 +1,38 @@
+番	設計書の行	数	当て先のファイル（docs からの道）	当て先の行	当て先の語句	判定	検査役の注
+S1	33	39	OWNER-WORDS.md	177	40通りの条件のうち39で上位3割に0か所	一致	12/4 にお伝えした数
+S2	35	20	analysis/stationmap-kojo-v074/facts74.md	49	V_C3_m4r07_m8k05：20	一致	32通りの H の1つ
+S3	40	2	OWNER-WORDS.md	164	約8倍と約2倍の両方を測る	一致	約2倍＝いまのゲーム（PLAN:55）
+S4	41	0/6	analysis/stationmap-kojo-v073/facts73.md	48	A 0/6（上位 0/3・黒字 0/3）	一致	B 直した地図の工夫あり
+S5	41	4/6	analysis/stationmap-kojo-v073/facts73.md	48	J7 の読み T 4/6・A 0/6	一致	B の別の見方
+S6	41	5	analysis/stationmap-kojo-v074/facts74.md	5	約2倍（いまのゲーム） 5・4.5 4・6.5 4・7.9 4	一致	B 工夫なし
+S7	41	4	analysis/stationmap-kojo-v074/facts74.md	5	約2倍（いまのゲーム） 5・4.5 4・6.5 4・7.9 4	一致	同上
+S8	42	4/6	analysis/stationmap-kojo-v073/facts73.md	51	T 4/6（上位 2/3・黒字 2/3）｜A 4/6	一致	B2 いまの地図
+S9	42	4/6	analysis/stationmap-kojo-v073/facts73.md	50	J7 の読み T 4/6・A 4/6	一致	B2 の別の見方
+S10	42	1	analysis/stationmap-kojo-v074/facts74.md	34	いつも勝つ町 1（町屋1丁目）	一致	
+S11	43	4/6	analysis/stationmap-kojo-v073/facts73.md	55	A 4/6（上位 2/3・黒字 2/3）	一致	昼の外食 いまの地図 工夫あり
+S12	43	4/6	analysis/stationmap-kojo-v073/facts73.md	56	J7 の読み T 4/6・A 0/6	一致	弁当・出前の別の見方
+S13	44	0/6	analysis/stationmap-kojo-v073/facts73.md	60	A 0/6（上位 0/3・黒字 0/3）	一致	D 直した地図の工夫あり
+S14	47	3	OWNER-WORDS.md	177	勝てる工場は3〜4か所	一致	湾岸の町
+S15	47	40	OWNER-WORDS.md	177	40通りの条件のうち39	一致	
+S16	48	5	analysis/stationmap-kojo-v072/facts72.md	91	6→5	一致	22の置き方の工夫ありの分かれ（直較正）。22 のうち3は直した地図で回していない（「回していない→3」）を書いていない
+S17	48	0/6	analysis/stationmap-kojo-v072/facts72.md	91	0→9	一致	同上
+S18	48	1/5	analysis/stationmap-kojo-v072/facts72.md	117	m8 の5組 1/5	一致	
+S19	48	3	analysis/stationmap-kojo-v074/facts74.md	22	約2倍（いまのゲーム） 3・4.5 3	一致（言い方に漏れ）	H 工夫ありは 4.5 でもちょうど3回。書いていない（B2 も同じ漏れ）
+S20	49	0/6	analysis/stationmap-kojo-v074/facts74.md	63	束の並べ方 0/6・別の読み 0/6	一致	
+S21	52	20	analysis/stationmap-kojo-v072/facts72.md	43	4/20	一致	束と組んだ H（いまの地図）の勝ちすぎの試し
+S22	58	1	analysis/stationmap-kojo-v073/facts73.md	100	そのまま・直した地図：1（T_mJx_P）	一致	
+S23	60	1	analysis/stationmap-kojo-v073/facts73.md	104	暗記の線を外す・直した地図：5	一致（言い方に傷）	5つのうち3つ（T_V_C3_m7e0・T_V_C3_m7e1・T_V_X）は道の表にない置き方。どれが増えるかを書いていない
+S24	60	10	analysis/stationmap-kojo-v074/facts74.md	63	暗記の線を越える試し 20回のうち 10回	一致	
+S25	61	5	analysis/stationmap-kojo-v073/facts73.md	106	両方を外す・直した地図：5	一致	
+N1	41	3	analysis/stationmap-kojo-v074/facts74.md	33	いつも勝つ町 3	一致	
+N2	42	4/6	analysis/stationmap-kojo-v073/facts73.md	50	J7 の読み T 4/6・A 4/6	一致	
+N3	42	3	analysis/stationmap-kojo-v074/facts74.md	7	約2倍（いまのゲーム） 3・4.5 5	一致（言い方に漏れ）	工夫なしの線ぎわ。同じ行の「最小 1（1回・約2倍）」（上から3割の工場の町が1か所の試し）を書いていない。H の欄には同じ種の事実（1か所以下の試し）を書いた
+N4	42	9	analysis/stationmap-kojo-v074/facts74.md	8	最大 9（2回・6.5・7.9）	一致	
+N5	42	2	analysis/stationmap-kojo-v074/facts74.md	8	最大 9（2回・6.5・7.9）	一致	
+N6	43	0/6	analysis/stationmap-kojo-v073/facts73.md	56	J7 の読み T 4/6・A 0/6	一致	
+N7	43	2	analysis/stationmap-kojo-v074/facts74.md	36	工夫で勝ち負けが変わる町 2	一致	
+N8	44	0/6	analysis/stationmap-kojo-v073/facts73.md	60	J7 の読み T 4/6・A 0/6	一致	
+N9	44	3	analysis/stationmap-kojo-v074/facts74.md	38	いつも勝つ町 3	一致	
+N10	48	0	analysis/stationmap-kojo-v074/facts74.md	41	工夫で勝ち負けが変わる町 0	一致	
+N11	50	2	analysis/stationmap-kojo-v073/facts73.md	85	両方 6/6・いまの地図・較正：1	一致	「2つほど」は見込みの数。B2（直した地図 F73:84）と H の1つ（いまの地図 F73:85）で2
+N12	52	10	analysis/stationmap-kojo-v072/facts72.md	45	10/20	一致	束と組んだ H の勝ちすぎの試し（10は2組：39・45行）

@@ -4,7 +4,7 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
-const all = fs.readFileSync(path.join(__dirname, '..', '..', 'DESIGN-STATIONMAP-KOJO.md'), 'utf8').split('\n');
+const all = require('./qgit.js')('DESIGN-STATIONMAP-KOJO.md').split('\n');
 const s = all.findIndex(l => l.startsWith('### 0v73.1'));
 const e = all.findIndex((l, i) => i > s && l.startsWith('#### 根拠の表'));
 const toks = [];

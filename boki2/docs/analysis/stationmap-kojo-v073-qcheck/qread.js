@@ -5,7 +5,7 @@
 const fs = require('fs');
 const path = require('path');
 const DOC = path.join(__dirname, '..', '..', 'DESIGN-STATIONMAP-KOJO.md');
-const all = fs.readFileSync(DOC, 'utf8').split('\n');
+const all = require('./qgit.js')('DESIGN-STATIONMAP-KOJO.md').split('\n');
 const s = all.findIndex(l => l.startsWith('### 0v73.1'));
 const e = all.findIndex((l, i) => i > s && l.startsWith('#### 根拠の表'));
 const Q = [];
@@ -113,7 +113,7 @@ const rel = nonEmpty.filter(q => /小問[0-9（(]|小問（/.test(strip(q.t)));
 p(`- 道の表の中で小問を指す升のある行：${rel.filter(q => q.t.startsWith('|')).map(q => q.n).join('・')}`);
 console.log(out.join('\n'));
 // 5 これまでの問いの長さ（OWNER-WORDS.md に控えた、選択肢で答えてもらった問い）との比べ
-const OW = fs.readFileSync(path.join(__dirname, '..', '..', 'OWNER-WORDS.md'), 'utf8').split('\n');
+const OW = require('./qgit.js')('OWNER-WORDS.md').split('\n');
 const owLen = (a, b) => OW.slice(a - 1, b).reduce((x, l) => x + [...l.replace(/\s/g, '')].length, 0);
 const rows5 = [['11/17 の4つの問い（163〜167行）', 163, 167], ['11/25 の2つの問い（168〜171行）', 168, 171], ['11/25（2回目）の問い（172〜175行。司令塔の読みの行を含む）', 172, 175], ['12/4 の問い（176〜178行）', 176, 178]];
 const o5 = ['', '## 5 これまでの問い（OWNER-WORDS.md の控え。答えと注を含む）との字数の比べ', '| 問い | 字数 |', '|---|---|'];

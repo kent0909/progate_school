@@ -8,7 +8,7 @@
 const fs = require('fs');
 const path = require('path');
 const D = path.join(__dirname, '..', '..');
-const all = fs.readFileSync(path.join(D, 'DESIGN-STATIONMAP-KOJO.md'), 'utf8').split('\n');
+const all = require('./qgit.js')('DESIGN-STATIONMAP-KOJO.md').split('\n');
 const s = all.findIndex(l => l.startsWith('### 0v73.1'));
 const e = all.findIndex((l, i) => i > s && l.startsWith('#### 根拠の表'));
 const Q = [];
@@ -60,7 +60,7 @@ for (const q of Q) {
 // (4) J7 の読みを書いた道と、facts73.md の J7 の数
 p('');
 p('## 4 判定役の別の読み（J7）の数を書いた道 と facts73.md の J7 の数（直した地図）');
-const F = fs.readFileSync(path.join(D, 'analysis', 'stationmap-kojo-v073', 'facts73.md'), 'utf8').split('\n');
+const F = require('./qgit.js')('analysis/stationmap-kojo-v073/facts73.md').split('\n');
 const pick = (lab) => { const l = F.find(x => x.startsWith(`- 直した地図・${lab}`)); const m = l && l.match(/T (\d)\/6（[^）]*）｜A (\d)\/6[^｜]*｜I \d\/6｜J7 の読み T (\d)\/6・A (\d)\/6/); return m ? `T ${m[1]}/6→${m[3]}/6・A ${m[2]}/6→${m[4]}/6` : '?'; };
 const map = { B: 'B（mJ1）', B2: 'B2（mJx_P）', 'C 昼の外食': 'C（m1r）', 'C 弁当・出前': 'C（m2r）', D: 'D（P4b）', E: 'E（P3a）', H: 'H（V_A_m8_mid）' };
 const rowText = r => (roadT.find(x => x.t.split('|')[1].trim().startsWith(r + '.')) || { t: '' }).t;
@@ -75,7 +75,7 @@ for (const [k, lab] of Object.entries(map)) {
 // (5) いつも勝つ町・救える町（工夫で勝ち負けが変わる町）を書いた道
 p('');
 p('## 5 「いつも勝つ町」「工夫で勝ち負けが変わる町」を書いた道（facts72.md 8章の数と並べる）');
-const F2 = fs.readFileSync(path.join(D, 'analysis', 'stationmap-kojo-v072', 'facts72.md'), 'utf8').split('\n');
+const F2 = require('./qgit.js')('analysis/stationmap-kojo-v072/facts72.md').split('\n');
 const g8 = set => { const l = F2.find(x => x.startsWith(`- ${set}：いつも`)); const m = l && l.match(/いつも (\d+)（[^）]*）・救える (\d+)/); return m ? `いつも ${m[1]}・救える ${m[2]}` : '—'; };
 const m8 = { B: 'T_mJ1', B2: 'T_mJx_P', C: 'T_m1r', D: 'T_P4b', E: 'T_P3a', H: 'T_V_A_m8_mid', 'H（V_C3）': 'T_V_C3_m4r07_m8k05' };
 p('| 道 | facts72 8章（直した地図） | 行に「いつも勝つ」 | 行に「勝ち負けが変わる」 |');

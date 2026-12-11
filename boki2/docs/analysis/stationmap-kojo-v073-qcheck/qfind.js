@@ -4,7 +4,8 @@
 const fs = require('fs');
 const path = require('path');
 const D = path.join(__dirname, '..', '..');
-const L = (f, n) => (fs.readFileSync(path.join(D, f), 'utf8').split('\n')[n - 1] || '').trim();
+const readDoc = require('./qgit.js');
+const L = (f, n) => (readDoc(f).split('\n')[n - 1] || '').trim();
 const show = (f, n, a, b) => { const t = L(f, n); const i = t.indexOf(a); const ok = i >= 0; return `  - ${f}:${n}${ok ? '' : '（語句なし！）'}「${ok ? t.slice(i, b ? t.indexOf(b, i) + b.length : i + a.length + 40) : a}」`; };
 const Q = 'DESIGN-STATIONMAP-KOJO.md';
 const out = ['# qfind（問いの下書きの言い方の誤りの証拠。`node qfind.js`）'];
