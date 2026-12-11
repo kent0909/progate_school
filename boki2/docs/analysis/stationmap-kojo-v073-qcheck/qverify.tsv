@@ -1,0 +1,41 @@
+番	設計書の行	数	当て先のファイル（docs からの道）	当て先の行	当て先の語句	判定	検査役の注
+S1	30	2	analysis/stationmap-kojo-v071/lib71.js	26	m: m >= 2	一致	上位も黒字も「M の数が2以上」。上位は PLAN.md 294 行の ⑪m と同じ
+S2	32	40	OWNER-WORDS.md	177	40通りの条件のうち39で上位3割に0か所	一致	12/4 にお伝えした数（版0.4 の地図）。いまの設定の数ではない
+S3	35	7	analysis/stationmap-kojo-v072/facts72.md	146	T_V_C3_m4r07_m8k05 のいつも勝つ名：南千住7丁目	一致	7 は町名の一部。直した地図でも南千住7丁目がいつも勝つ（facts72 8章で T_mJ1・T_P4b・T_P3a などにも出る）
+S4	39	2.14	analysis/stationmap-kojo-v073/facts73.md	95	T_mJx_P・2.14・seed 6：T の M の上位30% ＝ 2	一致	margin.md の「2/6:2」とも同じ
+S5	39	6	analysis/stationmap-kojo-v073/facts73.md	95	2.14・seed 6	一致	seed 6 は世界の名（専門語）
+S6	47	3/3	analysis/stationmap-kojo-v073/facts73.md	48	T 6/6（上位 3/3・黒字 3/3）	一致	B（mJ1）・直した地図
+S7	47	3/3	analysis/stationmap-kojo-v073/facts73.md	48	上位 3/3・黒字 3/3	一致	同上（黒字の 3/3）
+S8	47	0/6	analysis/stationmap-kojo-v073/facts73.md	48	｜A 0/6（上位 0/3・黒字 0/3）	一致	B の A
+S9	47	6/6	analysis/stationmap-kojo-v073/facts73.md	48	直した地図・B（mJ1）：T 6/6	一致	表の「駅を直した地図の T と A」の升
+S10	47	3	DESIGN-STATIONMAP-KOJO.md	75	**小問（3）常連が付きやすくなる直しは	一致	指す先の小問が常連の問いであること
+S11	50	4/6	analysis/stationmap-kojo-v073/facts73.md	61	いまの地図・D（P4b）：T 4/6（上位 2/3・黒字 2/3）｜A 0/6	一致	D のいまの地図
+S12	51	2	DESIGN-STATIONMAP-KOJO.md	47	11/17 (b)・12/4：住宅地の数へ寄せる直しで	一致	B のぶつかりは「11/17 (b)・12/4」と「11/25・11/25（2回目）」の2つ
+S13	52	2	analysis/stationmap-kojo-v071/lib71.js	24	const m = rdg === 'top' ? x.mTop : x.mPos;	一致	黒字は M の黒字の数（mPos）で、26 行で2以上
+S14	53	4	OWNER-WORDS.md	177	勝てる工場は3〜4か所になりましたが、勝てるのは湾岸の町だけでした	一致	12/4 の数。いまの設定（直した地図・較正）での湾岸の数ではない
+S15	53	39	OWNER-WORDS.md	177	40通りの条件のうち39で上位3割に0か所	一致	S2 と同じ
+S16	54	0/3	analysis/stationmap-kojo-v073/facts73.md	68	T 3/6（上位 0/3・黒字 3/3）	一致（言い方は食い違い）	数は合う。ただし同じ facts73.md 30 行の升は「△4.5,6.5,7.9」で、4つの段の比のうち3つでは上位を満たす。下書きの「上位を1つも満たしません」は「人通りの差の4つの置き方のうち、2.14 の1つで満たさない」と読める所を、0か所と読ませる
+S17	54	1/5	analysis/stationmap-kojo-v072/facts72.md	117	A で 6/6 は mJ系 0/5・m8 の5組 1/5	一致	facts73.md 69・71・73・75・77 行で V_C3 だけが A 6/6
+S18	55	1	analysis/stationmap-kojo-draft/PLAN.md	417	束の1通り＝値段 1,180円	一致	束は1通りの選べる手
+S19	55	3/6	analysis/stationmap-kojo-v073/facts73.md	62	｜I 3/6	一致	直した地図・λ だけ＋束
+S20	55	1	analysis/stationmap-kojo-draft/PLAN.md	417	束の1通り	一致	S18 と同じ
+S21	57	2	analysis/stationmap-kojo-v073/facts73.md	58	直した地図・C＋C（m1m2r）：T 0/6	一致	C の2つ＝昼の外食と弁当・出前
+S22	65	3	analysis/stationmap-kojo-v073/facts73.md	105	暗記の線を外す・いまの地図：3	一致	h2off.md「H2m を外す・元較正：T と A の両方 6/6 ＝ 3」とも同じ
+S23	66	1	DESIGN-STATIONMAP-KOJO.md	171	Q1エ-悪-1	一致（根拠の当て先が足りない）	数（良 1・悪 1）は根拠の表の行の数と合う。ただし Q1エ-悪-1「勝ちすぎの線を足して外しても5つのまま」の当て先は F73:104（暗記だけ外す）だけで、比べる相手の F73:106（両方を外す 5）を引いていない
+S24	80	1	DESIGN-STATIONMAP-KOJO.md	181	Q3イ-良-1	一致	根拠の表の行の数
+S25	87	1	DESIGN-STATIONMAP-KOJO.md	186	Q4イ-悪-1	一致	根拠の表の行の数
+R1	47	4/6	analysis/stationmap-kojo-v073/facts73.md	49	いまの地図・B（mJ1）：T 4/6	一致	—
+R2	49	4/6	analysis/stationmap-kojo-v073/facts73.md	55	いまの地図・C（m1r）：T 2/6（上位 0/3・黒字 2/3）｜A 4/6	一致	—
+R3	49	2/6	analysis/stationmap-kojo-v073/facts73.md	54	直した地図・C（m1r）：T 3/6（上位 0/3・黒字 3/3）｜A 2/6	一致	—
+R4	50	6/6	analysis/stationmap-kojo-v073/facts73.md	60	直した地図・D（P4b）：T 6/6	一致	—
+R5	50	4/6	analysis/stationmap-kojo-v073/facts73.md	61	いまの地図・D（P4b）：T 4/6	一致	—
+R6	51	0/20	analysis/stationmap-kojo-v072/facts72.md	182	A で9越え 0/20	一致	E（P3a）。P3b も 0/20（184 行）
+R7	51	0/6	analysis/stationmap-kojo-v073/facts73.md	64	直した地図・E（P3a）：T 6/6（上位 3/3・黒字 3/3）｜A 0/6	一致	—
+R8	52	0/3	analysis/stationmap-kojo-v073/facts73.md	46	直した地図・なし（KO2）：T 0/6（上位 0/3・黒字 0/3）｜A 0/6（上位 0/3・黒字 0/3）	一致	いまの地図も 47 行で同じ
+R9	54	4/5	analysis/stationmap-kojo-v072/facts72.md	117	T で 6/6 は mJ系 0/5・m8 の5組 4/5	一致	—
+R10	54	6/6	analysis/stationmap-kojo-v073/facts73.md	73	いまの地図・H（V_C3_m4r07_m8k05）：T 6/6（上位 3/3・黒字 3/3）｜A 6/6	一致	—
+R11	55	0/6	analysis/stationmap-kojo-v073/facts73.md	46	｜I 0/6	一致	—
+R12	55	10/20	analysis/stationmap-kojo-v072/facts72.md	58	T_KO2：H1m 0/20・H2m 10/20	一致	直した地図の数。いまの地図は 3/20（facts72.md 57 行）で、下書きは大きいほうだけを出す
+R13	55	3/6	analysis/stationmap-kojo-v073/facts73.md	62	｜I 3/6	一致	—
+R14	64	17/20	analysis/stationmap-kojo-v072/facts72.md	168	A で9越え 17/20	一致	—
+R15	72	0/6	analysis/stationmap-kojo-v073/facts73.md	56	直した地図・C（m2r）：T 6/6（上位 3/3・黒字 3/3）｜A 0/6	一致	I だけの 0/6 は facts73.md 46 行
